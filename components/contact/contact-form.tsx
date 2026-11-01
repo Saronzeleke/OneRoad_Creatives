@@ -98,7 +98,7 @@ export function ContactForm() {
               id="phone"
               name="phone"
               type="tel"
-              placeholder="+1 (555) 123-4567"
+              placeholder="+251990929367"
               disabled={isSubmitting}
               className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
             />

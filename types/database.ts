@@ -79,6 +79,9 @@ export interface Database {
           sort_order: number;
           created_at: string;
           updated_at: string;
+          media_type: 'image' | 'video' | null;
+          media_path: string | null;
+          video_poster_path: string | null;
         };
         Insert: {
           id?: string;
@@ -91,6 +94,9 @@ export interface Database {
           sort_order?: number;
           created_at?: string;
           updated_at?: string;
+          media_type?: 'image' | 'video' | null;
+          media_path?: string | null;
+          video_poster_path?: string | null;
         };
         Update: {
           id?: string;
@@ -103,6 +109,9 @@ export interface Database {
           sort_order?: number;
           created_at?: string;
           updated_at?: string;
+          media_type?: 'image' | 'video' | null;
+          media_path?: string | null;
+          video_poster_path?: string | null;
         };
       };
       bookings: {
@@ -247,6 +256,47 @@ export interface Database {
           collaboration_type?: 'client' | 'partner' | 'vendor' | 'featured';
           is_active?: boolean;
           sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      team_members: {
+        Row: {
+          id: string;
+          name: string;
+          role: string;
+          bio: string | null;
+          photo_path: string;
+          email: string | null;
+          social_links: Json | null;
+          sort_order: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          role: string;
+          bio?: string | null;
+          photo_path: string;
+          email?: string | null;
+          social_links?: Json | null;
+          sort_order?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          role?: string;
+          bio?: string | null;
+          photo_path?: string;
+          email?: string | null;
+          social_links?: Json | null;
+          sort_order?: number;
+          is_active?: boolean;
           created_at?: string;
           updated_at?: string;
         };
