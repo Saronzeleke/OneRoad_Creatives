@@ -26,8 +26,40 @@ const config: Config = {
         input: "var(--input)",
         ring: "var(--ring)",
         gold: "var(--gold)",
-        'gold-light': "var(--gold-light)",
-        'gold-dark': "var(--gold-dark)",
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      letterSpacing: {
+        'widest-xl': '0.2em',
+      },
+      transitionTimingFunction: {
+        'luxury': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+      transitionDuration: {
+        '280': '280ms',
+        '320': '320ms',
+      },
+      keyframes: {
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(24px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'fade-in': 'fade-in 0.5s ease forwards',
+      },
+      boxShadow: {
+        'luxury-sm': '0 2px 8px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.03) inset',
+        'luxury': '0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.35)',
+        'luxury-lg': '0 20px 60px rgba(0,0,0,0.6), 0 8px 24px rgba(0,0,0,0.4)',
+        'glow-primary': '0 0 32px rgba(139,124,246,0.25), 0 4px 16px rgba(139,124,246,0.15)',
+        'glow-primary-sm': '0 0 16px rgba(139,124,246,0.2)',
       },
     },
   },

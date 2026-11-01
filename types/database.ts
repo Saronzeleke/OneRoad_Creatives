@@ -213,6 +213,44 @@ export interface Database {
           sent_at?: string | null;
         };
       };
+      collaborators: {
+        Row: {
+          id: string;
+          company_name: string;
+          logo_path: string;
+          website_url: string | null;
+          description: string | null;
+          collaboration_type: 'client' | 'partner' | 'vendor' | 'featured';
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          company_name: string;
+          logo_path: string;
+          website_url?: string | null;
+          description?: string | null;
+          collaboration_type: 'client' | 'partner' | 'vendor' | 'featured';
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          company_name?: string;
+          logo_path?: string;
+          website_url?: string | null;
+          description?: string | null;
+          collaboration_type?: 'client' | 'partner' | 'vendor' | 'featured';
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
     };
     Views: {
       [_ in never]: never;

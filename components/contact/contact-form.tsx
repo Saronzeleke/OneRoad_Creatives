@@ -39,9 +39,9 @@ export function ContactForm() {
 
   if (submitStatus === 'success') {
     return (
-      <Card>
+      <Card className="border-border bg-card">
         <CardContent className="p-6 text-center">
-          <h3 className="mb-2 text-xl font-semibold text-green-600">Message Sent!</h3>
+          <h3 className="mb-2 text-xl font-semibold text-white">Message Sent!</h3>
           <p className="text-muted-foreground">
             Thank you for contacting us. We'll get back to you soon.
           </p>
@@ -58,62 +58,85 @@ export function ContactForm() {
   }
 
   return (
-    <Card>
+    <Card className="border-border bg-card">
       <CardContent className="p-6">
         <form action={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Name *</Label>
+            <Label htmlFor="name" className="text-white font-semibold">
+              Name <span className="text-primary">*</span>
+            </Label>
             <Input
               id="name"
               name="name"
               required
+              aria-required="true"
               placeholder="Your name"
               disabled={isSubmitting}
+              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email">Email *</Label>
+            <Label htmlFor="email" className="text-white font-semibold">
+              Email <span className="text-primary">*</span>
+            </Label>
             <Input
               id="email"
               name="email"
               type="email"
               required
+              aria-required="true"
               placeholder="your@email.com"
               disabled={isSubmitting}
+              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="phone">Phone</Label>
+            <Label htmlFor="phone" className="text-white font-semibold">Phone</Label>
             <Input
               id="phone"
               name="phone"
               type="tel"
               placeholder="+1 (555) 123-4567"
               disabled={isSubmitting}
+              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="message">Message *</Label>
+            <Label htmlFor="message" className="text-white font-semibold">
+              Message <span className="text-primary">*</span>
+            </Label>
             <Textarea
               id="message"
               name="message"
               required
+              aria-required="true"
               placeholder="Tell us about your project or inquiry..."
               rows={6}
               disabled={isSubmitting}
+              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
             />
           </div>
 
           {submitStatus === 'error' && (
-            <div className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
+            <div 
+              className="rounded-md bg-destructive/10 p-3 text-sm text-destructive"
+              role="alert"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               {errorMessage}
             </div>
           )}
 
-          <Button type="submit" className="w-full" disabled={isSubmitting}>
+          <Button 
+            type="submit" 
+            className="w-full bg-primary hover:bg-primary/90 text-white font-semibold" 
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
             {isSubmitting ? 'Sending...' : 'Send Message'}
           </Button>
         </form>

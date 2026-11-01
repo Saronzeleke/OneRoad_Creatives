@@ -1,100 +1,210 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Services', href: '/services' },
+    { name: 'Collaborators', href: '/collaborators' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="container mx-auto flex items-center justify-between px-4 py-4">
-        <Link href="/" className="text-xl font-bold">
-          <span className="text-gold">OneRod</span> Photography
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-500 ${
+        scrolled
+          ? 'border-b border-border/60 bg-background/90 backdrop-blur-2xl shadow-luxury-sm'
+          : 'border-b border-transparent bg-background/40 backdrop-blur-xl'
+      }`}
+    >
+      {/* ── Skip to Main Content ─────────────────────────── */}
+      <a
+        href="#main-content"
+        className="absolute -top-12 left-0 z-50 bg-primary text-primary-foreground px-4 py-2 rounded font-bold text-sm focus:top-0 transition-all"
+      >
+        Skip to Main Content
+      </a>
+      <nav className="container mx-auto flex items-center justify-between px-6 py-4">
+        
+        {/* ── Logo ─────────────────────────────────────────── */}
+        <Link href="/" className="group flex items-center focus:outline-none">
+          {/* 
+            IMPORTANT: Save your uploaded logo as `oneroad-logo.png` inside your `public/images/` folder.
+            If you use the black-background version, the transparent background of your PNG will blend seamlessly.
+          */}
+          <Image
+            src="/images/oneroad-logo.png"
+            alt="ONEROAD CREATIVES Logo"
+            width={180}
+            height={60}
+            priority
+            sizes="180px"
+            className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex md:items-center md:gap-6">
+        {/* ── Desktop Navigation ───────────────────────────── */}
+        <div className="hidden lg:flex lg:items-center lg:gap-8">
           {navigation.map((item) => (
             <Link
               key={item.name}
               href={item.href}
-              className="text-sm font-medium transition-colors hover:text-gold"
+              className={`relative text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 ${
+                pathname === item.href
+                  ? 'text-primary'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
             >
               {item.name}
+              {pathname === item.href && (
+                <motion.div
+                  layoutId="nav-indicator"
+                  className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-primary"
+                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                />
+              )}
             </Link>
           ))}
-          <Button
-            variant="ghost"
-            size="icon"
+        </div>
+
+        {/* ── Desktop Actions ──────────────────────────────── */}
+        <div className="hidden lg:flex lg:items-center lg:gap-4">
+          <button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
-          </Button>
-          <Button asChild className="bg-gold hover:bg-gold-dark text-white">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={theme}
+                initial={{ opacity: 0, rotate: -45, scale: 0.8 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 45, scale: 0.8 }}
+                transition={{ duration: 0.18 }}
+              >
+                {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+              </motion.div>
+            </AnimatePresence>
+          </button>
+
+          <div className="h-5 w-px bg-border/80" />
+
+          <Button
+            asChild
+            size="sm"
+            className="bg-primary text-primary-foreground shadow-glow-primary-sm hover:shadow-glow-primary hover:bg-primary/90 transition-all duration-300 text-[11px] font-bold uppercase tracking-widest px-6 h-10"
+          >
             <Link href="/book">Book Now</Link>
           </Button>
         </div>
 
-        {/* Mobile Menu Button */}
-        <div className="flex items-center gap-2 md:hidden">
-          <Button
-            variant="ghost"
-            size="icon"
+        {/* ── Mobile Controls ──────────────────────────────── */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
             onClick={toggleTheme}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-all"
             aria-label="Toggle theme"
           >
-            {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
-          </Button>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={theme}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.15 }}
+              >
+                {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+              </motion.div>
+            </AnimatePresence>
+          </button>
           <button
-            className="p-2"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground hover:bg-secondary transition-all"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={mobileMenuOpen ? 'close' : 'open'}
+                initial={{ opacity: 0, rotate: -30 }}
+                animate={{ opacity: 1, rotate: 0 }}
+                exit={{ opacity: 0, rotate: 30 }}
+                transition={{ duration: 0.15 }}
+              >
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </motion.div>
+            </AnimatePresence>
           </button>
         </div>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* ── Mobile Navigation ──────────────────────────────── */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t"
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-2xl overflow-hidden"
           >
-            <div className="container mx-auto space-y-4 px-4 py-4">
-              {navigation.map((item) => (
-                <Link
+            <div className="container mx-auto px-6 py-6 space-y-1">
+              {navigation.map((item, i) => (
+                <motion.div
                   key={item.name}
-                  href={item.href}
-                  className="block text-sm font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.04, duration: 0.22 }}
                 >
-                  {item.name}
-                </Link>
+                  <Link
+                    href={item.href}
+                    className={`flex items-center py-3 text-sm font-bold uppercase tracking-widest transition-colors border-b border-border/40 last:border-0 ${
+                      pathname === item.href
+                        ? 'text-primary'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  >
+                    {item.name}
+                    {pathname === item.href && (
+                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary" />
+                    )}
+                  </Link>
+                </motion.div>
               ))}
-              <Button asChild className="w-full bg-gold hover:bg-gold-dark text-white">
-                <Link href="/book" onClick={() => setMobileMenuOpen(false)}>
-                  Book Now
-                </Link>
-              </Button>
+              
+              {/* Mobile CTA */}
+              <div className="pt-6">
+                <Button asChild className="w-full bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] font-bold uppercase tracking-widest h-12">
+                  <Link href="/book" onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}>Book Now</Link>
+                </Button>
+              </div>
             </div>
           </motion.div>
         )}

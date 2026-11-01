@@ -34,7 +34,7 @@ export async function requireAuth() {
 
 export async function requireAdmin() {
   const profile = await getUserProfile();
-  if (!profile || profile.role !== 'admin') {
+  if (!profile || (profile as any).role !== 'admin') {
     redirect('/');
   }
   return profile;
@@ -42,5 +42,5 @@ export async function requireAdmin() {
 
 export async function isAdmin() {
   const profile = await getUserProfile();
-  return profile?.role === 'admin';
+  return (profile as any)?.role === 'admin';
 }

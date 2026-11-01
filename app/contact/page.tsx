@@ -6,11 +6,11 @@ import { Card, CardContent } from '@/components/ui/card';
 export default function ContactPage() {
   return (
     <PageLayout>
-      <div className="container mx-auto px-4 py-12">
-        <div className="mb-12 text-center">
-          <h1 className="mb-4 text-4xl font-bold">Contact Us</h1>
+      <div className="container mx-auto px-6 py-32">
+        <div className="mb-16 text-center">
+          <h1 className="mb-4 text-4xl font-bold text-white">Contact Us</h1>
           <p className="text-muted-foreground">
-            Have a question or want to book a session? Get in touch with us.
+             Get in touch with us.
           </p>
         </div>
 
@@ -20,66 +20,61 @@ export default function ContactPage() {
           </div>
 
           <div className="space-y-6">
-            <Card className="border-gold/30">
+            <Card className="border-border bg-card hover:border-primary/50 transition-colors">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 flex-shrink-0">
-                    <Mail className="h-5 w-5 text-gold" />
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 flex-shrink-0">
+                    <Mail className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-semibold">Email</h3>
-                    <p className="text-muted-foreground">studio@onerod.com</p>
+                    <h3 className="mb-1 font-semibold text-white">Email</h3>
+                    <p className="text-muted-foreground">amanuelendashaw75@gmail.com</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-gold/30">
+            <Card className="border-border bg-card hover:border-primary/50 transition-colors">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 flex-shrink-0">
-                    <Phone className="h-5 w-5 text-gold" />
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 flex-shrink-0">
+                    <Phone className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-semibold">Phone</h3>
-                    <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                    <h3 className="mb-1 font-semibold text-white">Phone</h3>
+                    <p className="text-muted-foreground">0931153813</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-gold/30">
+            <Card className="border-border bg-card hover:border-primary/50 transition-colors">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 flex-shrink-0">
-                    <MapPin className="h-5 w-5 text-gold" />
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 flex-shrink-0">
+                    <MapPin className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-semibold">Address</h3>
+                    <h3 className="mb-1 font-semibold text-white">Address</h3>
                     <p className="text-muted-foreground">
-                      123 Photography Lane
-                      <br />
-                      City, State 12345
+                      Addis Abeba,Ethiopia.
+                    
                     </p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-gold/30">
+            <Card className="border-border bg-card hover:border-primary/50 transition-colors">
               <CardContent className="p-6">
                 <div className="flex items-start gap-4">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 flex-shrink-0">
-                    <Clock className="h-5 w-5 text-gold" />
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 flex-shrink-0">
+                    <Clock className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-semibold">Business Hours</h3>
+                    <h3 className="mb-1 font-semibold text-white">Business Hours</h3>
                     <p className="text-muted-foreground">
-                      Monday - Friday: 9am - 6pm
-                      <br />
-                      Saturday: 10am - 4pm
-                      <br />
-                      Sunday: Closed
+                      Monday - Sunday: 24/7 
                     </p>
                   </div>
                 </div>

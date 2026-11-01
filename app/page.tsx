@@ -1,195 +1,475 @@
+'use client';
+
 import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
+import { FeaturedReels, type VideoReel } from '@/components/video/featured-reels';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Camera, Sparkles, Award } from 'lucide-react';
+import { Camera, Sparkles, Users, ArrowRight, Play, Aperture, Video, Images } from 'lucide-react';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { getFeaturedVideos } from '@/lib/video/video-manager';
+
+const fadeUp: any = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
+// Featured reels data - showcase key videos
+const featuredReels: VideoReel[] = [
+  {
+    id: 'reel-1',
+    title: 'Wedding Highlights Reel',
+    description: 'Cinematic capture of love and celebration',
+    videoUrl: '/videos/wedd.mp4',
+    posterUrl: '/images/3.jpg',
+    category: 'Wedding',
+  },
+  {
+    id: 'reel-2',
+    title: 'Event Showreel',
+    description: 'Professional event coverage and moments',
+    videoUrl: '/videos/showreel.mp4',
+    posterUrl: '/images/event.webp',
+    category: 'Event',
+  },
+  {
+    id: 'reel-3',
+    title: 'Graduation Celebration',
+    description: 'Capturing academic achievement and joy',
+    videoUrl: '/videos/graduation.mp4',
+    posterUrl: '/images/gra.webp',
+    category: 'Graduation',
+  },
+];
 
 export default function Home() {
+  const [dynamicReels, setDynamicReels] = useState<VideoReel[]>(featuredReels);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Fetch featured videos from database
+    const loadFeaturedVideos = async () => {
+      const result = await getFeaturedVideos(3);
+      if (result.success && result.data && result.data.length > 0) {
+        // Convert database items to VideoReel format
+        const reels = (result.data as any[]).map((item: any) => ({
+          id: item.id,
+          title: item.title,
+          description: item.description || '',
+          videoUrl: item.media_path || '',
+          posterUrl: item.video_poster_path || item.image_path || '',
+          category: item.category || 'Event',
+        }));
+        setDynamicReels(reels);
+      }
+      setIsLoading(false);
+    };
+
+    loadFeaturedVideos();
+  }, []);
+
   return (
     <PageLayout>
-      {/* Hero Section */}
-      <section className="relative flex min-h-[600px] lg:min-h-[700px] items-center justify-center overflow-hidden">
+      {/* ── Hero ───────────────────────────────────────────── */}
+      <section className="relative flex min-h-[100vh] items-center justify-center overflow-hidden">
+        
+        {/* Background Video */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1920&q=80"
-            alt="Professional photography"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/60" />
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=2070&auto=format&fit=crop"
+            className="absolute inset-0 h-full w-full object-cover scale-105"
+          >
+            <source src="/videos/back.mp4" type="video/mp4" />
+          </video>
+          
+          {/* Deep, moody overlays */}
+          <div className="absolute inset-0 bg-[#050505]/75" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/40" />
         </div>
 
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 text-5xl font-bold tracking-tight text-white md:text-7xl"
-          >
-            Capture Your <span className="text-gold">Moments</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+        <div className="container mx-auto px-6 relative z-10 text-center pt-20">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-8 text-xl text-gray-200 md:text-2xl"
+            className="mb-8 flex justify-center"
           >
-            Professional photography that tells your story
+            <span className="label-pill bg-white/5 border-white/10 text-white backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse mr-2" />
+              Photography & Film Studio
+            </span>
+          </motion.div>
+
+          <motion.h1
+            custom={0.3}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="mb-8 text-6xl font-serif tracking-tight text-white md:text-8xl lg:text-[100px] leading-[1.15] text-balance"
+          >
+            Every frame tells a story. <br />
+            <span className="text-primary italic pr-2">Make yours unforgettable.</span>
+          </motion.h1>
+
+          {/* FIXED: Properly closed the motion.p tag here */}
+          <motion.p
+            custom={0.5}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="mb-12 mx-auto max-w-xl text-lg text-white/70 md:text-xl font-light leading-relaxed"
+          >
+            We create striking photos and films for people, events, and brands worth remembering.
           </motion.p>
+
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex gap-4 justify-center"
+            custom={0.7}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button asChild size="lg" className="bg-gold hover:bg-gold-dark text-white">
-              <Link href="/book">Book a Session</Link>
+            <Button
+              asChild
+              size="lg"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 h-14 px-10 text-sm font-bold tracking-widest uppercase w-full sm:w-auto"
+            >
+              <Link href="/book">
+                Book a Session
+              </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-white/20 text-white bg-transparent hover:bg-white/10 hover:border-white/40 backdrop-blur-sm h-14 px-10 text-sm font-bold tracking-widest uppercase transition-all duration-300 w-full sm:w-auto"
+            >
               <Link href="/portfolio">View Portfolio</Link>
             </Button>
           </motion.div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/30">Scroll</span>
+          <div className="h-12 w-px bg-gradient-to-b from-white/30 to-transparent" />
+        </motion.div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      {/* ── The Standard (Why Choose Us) ───────────────────── */}
+      <section className="py-32 bg-background relative overflow-hidden">
+        {/* Ambient glow matching your logo */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="container mx-auto px-6 relative z-10">
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-12 text-center"
+            transition={{ duration: 0.6 }}
+            className="mb-20 text-center"
           >
-            <h2 className="mb-4 text-3xl font-bold">Why Choose Us</h2>
-            <p className="text-muted-foreground">
-              Exceptional quality and professional service
-            </p>
+            <span className="label-pill mb-5 inline-flex">The ONEROAD Standard</span>
+            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+              Precision. Intention. Artistry.
+            </h2>
           </motion.div>
 
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {[
               {
-                icon: Camera,
-                title: 'Professional Equipment',
-                description: 'State-of-the-art cameras and lighting for stunning results',
+                icon: Aperture,
+                title: 'Cinematic Mastery',
+                description: 'We bring together thoughtful composition, lighting, and storytelling to create photos and films that stand out.',
               },
               {
                 icon: Sparkles,
-                title: 'Creative Vision',
-                description: 'Unique artistic perspective that sets your images apart',
+                title: 'Care in Every Detail',
+                description: 'From planning the shoot to editing the final images, we take care with every detail so the finished work feels right.',
               },
               {
-                icon: Award,
-                title: 'Award-Winning',
-                description: 'Recognized excellence in photography and customer service',
+                icon: Users,
+                title: 'Made Around Your Story',
+                description: "Whether it's a personal portrait, a special event, or a brand campaign, we work with you to bring your vision to life.",
               },
             ].map((feature, index) => (
               <motion.div
                 key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="rounded-lg border bg-card p-6 text-center"
+                transition={{ delay: index * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="card-luxury group p-10 bg-card border border-border/50 hover:border-primary/30 transition-all duration-300"
               >
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold/10">
-                  <feature.icon className="h-6 w-6 text-gold" />
+                <div className="mb-8">
+                  <feature.icon className="h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h3 className="mb-2 text-xl font-semibold">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
+                <h3 className="mb-3 text-xl font-bold text-card-foreground tracking-tight">{feature.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed font-light">{feature.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Services Preview */}
-      <section className="py-20 bg-muted/50">
-        <div className="container mx-auto px-4">
+      {/* ── Services Preview ───────────────────────────────── */}
+      <section className="py-32 relative overflow-hidden bg-muted">
+        <div className="container mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-12 text-center"
+            transition={{ duration: 0.6 }}
+            className="mb-16 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"
           >
-            <h2 className="mb-4 text-3xl font-bold">Our Services</h2>
-            <p className="text-muted-foreground">
-              Professional photography for every occasion
-            </p>
+            <div>
+              <span className="label-pill mb-5 inline-flex">Our Expertise</span>
+              <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+                Curated Services
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+            >
+             See All Services
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </motion.div>
 
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                title: 'Portrait Photography',
-                description: 'Professional headshots and personal portraits',
-                image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80',
+                id: 'service-1',
+                title: 'Wedding',
+                description: 'Unforgettable Wedding moments.',
+                image: '/images/wedding.jpg',
+                tag: 'Wedding',
               },
               {
-                title: 'Event Photography',
-                description: 'Capture your special moments with style',
-                image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80',
+                id: 'service-2',
+                title: 'Portraiture',
+                description: 'Awesome Life Moments.',
+                image: '/images/patr.jpg',
+                tag: 'Engagement',
               },
               {
-                title: 'Commercial Photography',
-                description: 'High-quality images for your business',
-                image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=80',
+                id: 'service-3',
+                title: 'Events',
+                description: 'Cinematic coverage of Guma award events.',
+                image: '/images/eliana.jpg',
+                tag: 'Event',
+              },
+              {
+                id: 'service-4',
+                title: 'Corporate Events',
+                description: 'Cinematic coverage of corporate events.',
+                image: '/images/dawit.jpg',
+                tag: 'Event',
+              },
+               {
+                id: 'service-5',
+                title: 'Graduation',
+                description: 'Cinematic Graduation Vibes.',
+                image: '/images/gra.webp',
+                tag: 'Graduation',
+              },
+              {
+                id: 'service-6',
+                title: 'Commercial',
+                description: 'High-impact visual assets built specifically for your brand.',
+                image: '/images/chef.jpg',
+                tag: 'Brand',
+              },
+              {
+                id: 'service-7',
+                title: 'Brand Campaigns',
+                description: 'Brand Ambasaders',
+                image: '/images/lidna.webp',
+                tag: 'Brand',
+              },
+              {
+                id: 'service-8',
+                title: 'Enjoyment',
+                description: 'Capturing joy and laughter.',
+                image: '/images/enj.jpg',
+                tag: 'Classic view',
               },
             ].map((service, index) => (
               <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 20 }}
+                key={service.id}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group relative overflow-hidden rounded-lg border bg-card"
+                transition={{ delay: index * 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative overflow-hidden rounded-xl cursor-pointer aspect-[3/4]"
               >
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    className="object-cover transition-transform group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  loading="lazy"
+                  className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
+                />
+                {/* Dark gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent opacity-90 group-hover:opacity-80 transition-opacity duration-500" />
+
+                <div className="absolute top-6 left-6 z-10">
+                  <span className="px-3 py-1 bg-black/50 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">
+                    {service.tag}
+                  </span>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h3 className="mb-2 text-xl font-semibold text-white">{service.title}</h3>
-                  <p className="text-sm text-gray-200">{service.description}</p>
+                
+                <div className="absolute bottom-0 left-0 right-0 p-8 z-10 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="mb-2 text-2xl font-bold text-white tracking-tight">{service.title}</h3>
+                  <p className="text-sm text-white/60 leading-relaxed font-light mb-4">{service.description}</p>
+                  <div className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                    Explore <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
                 </div>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-12 text-center">
-            <Button asChild variant="gold" className="bg-gold hover:bg-gold-dark text-white">
-              <Link href="/services">View All Services</Link>
-            </Button>
+      {/* ── Featured Reels (Video Showcase) ────────────────── */}
+      <section className="py-32 relative overflow-hidden bg-background">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-16 text-center"
+          >
+            <span className="label-pill mb-5 inline-flex">Featured Work</span>
+            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl mb-4">
+              See Our Work in Motion
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+              Watch our latest videos showcasing weddings, events, and celebrations captured with cinematic quality
+            </p>
+          </motion.div>
+
+          <FeaturedReels reels={isLoading ? featuredReels : dynamicReels} />
+        </div>
+      </section>
+
+      {/* ── Video Feature (Showreel) ───────────────────────── */}
+      <section className="py-32 bg-[#050505] relative overflow-hidden">
+        {/* Noise texture for cinematic feel */}
+        <div className="absolute inset-0 noise-texture opacity-30 pointer-events-none" />
+
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid gap-16 lg:grid-cols-2 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="label-pill bg-white/5 border-white/10 text-white mb-6 inline-flex">Motion</span>
+              <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl mb-6 text-balance leading-[1.1]">
+                Emotion in <br/> <span className="text-gradient font-serif italic">Motion.</span>
+              </h2>
+              <p className="text-white/50 leading-relaxed mb-10 max-w-md font-light text-lg">
+                From the first shot to the final edit, we make films that capture the atmosphere, emotion, and details that make each story unique.
+              </p>
+              <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 text-sm font-bold uppercase tracking-widest">
+                <Link href="/portfolio">
+                  Explore Our Films
+                </Link>
+              </Button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 group cursor-pointer"
+            >
+              <Image
+                src="/images/oneroad-logo.PNG"
+                alt="Video production showcase"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+                className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-70 group-hover:opacity-90"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="play-glow flex h-20 w-20 items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20 group-hover:border-primary">
+                  <Play className="h-8 w-8 text-white fill-white ml-1 group-hover:text-primary transition-colors" />
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="relative py-20 bg-primary">
+      {/* ── CTA ────────────────────────────────────────────── */}
+      <section className="relative py-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=1920&q=80"
-            alt="Photography studio"
+            src="/images/black_1.PNG"
+            alt="Photography studio background"
             fill
-            className="object-cover opacity-20"
+            sizes="100vw"
+            loading="lazy"
+            className="object-cover"
           />
+          <div className="absolute inset-0 bg-[#050505]/85" />
         </div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="mb-4 text-3xl font-bold text-white">Ready to Book?</h2>
-          <p className="mb-8 text-gray-300">
-            Let's create something beautiful together
-          </p>
-          <Button asChild size="lg" className="bg-gold hover:bg-gold-dark text-white">
-            <Link href="/book">Book Your Session</Link>
-          </Button>
+
+        <div className="container mx-auto px-6 text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="mb-6 text-5xl font-bold tracking-tighter text-white md:text-7xl text-balance">
+              Let's Make Something <br/> <span className="text-gradient font-serif italic">Worth Remembering.</span>
+            </h2>
+            <p className="mb-12 text-white/50 max-w-md mx-auto text-lg font-light">
+              Tell us what you have in mind. We'll help you turn your idea into photos or film you'll be proud to share.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button
+                asChild
+                size="lg"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest"
+              >
+                <Link href="/book">
+                  Let's Plan Your Shoot
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-white/20 text-white bg-transparent hover:bg-white/10 hover:border-white/40 h-14 px-10 text-sm font-bold uppercase tracking-widest"
+              >
+                <Link href="/contact">Contact Us</Link>
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </section>
     </PageLayout>
