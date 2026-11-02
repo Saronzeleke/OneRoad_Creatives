@@ -97,7 +97,7 @@ export default function BookPage() {
               Let's Create <span className="text-gradient">Your Story</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Fill out this form to start your booking. Tell us about your vision, and we'll work together to make it unforgettable.
+              Share your vision and we'll work together to plan your perfect shoot.
             </p>
           </motion.div>
         </div>

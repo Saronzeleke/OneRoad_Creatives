@@ -67,7 +67,7 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div className="md:col-span-3">
+          {/* <div className="md:col-span-3">
             <h4 className="mb-5 text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">Services</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               {['Portrait Photography', 'Event Photography', 'Commercial Photography', 'Wedding Photography', 'Video Production'].map((s) => (
@@ -76,10 +76,10 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           {/* Contact */}
-          <div className="md:col-span-3">
+          {/* <div className="md:col-span-3">
             <h4 className="mb-5 text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">Contact</h4>
             <ul className="space-y-3">
               <li>
@@ -96,10 +96,10 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                <span>Addis Abeba<br />,Ethiopia</span>
+                <span>Addis Abeba<br /> Ethiopia</span>
               </li>
             </ul>
-          </div>
+          </div> */}
         </div>
 
         {/* Bottom bar */}

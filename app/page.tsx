@@ -34,7 +34,7 @@ const featuredReels: VideoReel[] = [
     title: 'Event Showreel',
     description: 'Professional event coverage and moments',
     videoUrl: '/videos/showreel.mp4',
-    posterUrl: '/images/event.webp',
+    posterUrl: '/images/showreel.webp',
     category: 'Event',
   },
   {
@@ -171,7 +171,7 @@ export default function Home() {
       </section>
 
       {/* ── The Standard (Why Choose Us) ───────────────────── */}
-      <section className="py-32 bg-background relative overflow-hidden">
+      <section className="py-32 bg-[#0a0a0a] relative overflow-hidden">
         {/* Ambient glow matching your logo */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
 
@@ -183,8 +183,8 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="mb-20 text-center"
           >
-            <span className="label-pill mb-5 inline-flex">The ONEROAD Standard</span>
-            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            <span className="label-pill mb-5 inline-flex bg-white/5 border-white/10 text-white">The ONEROAD Standard</span>
+            <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
               Precision. Intention. Artistry.
             </h2>
           </motion.div>
@@ -194,17 +194,17 @@ export default function Home() {
               {
                 icon: Aperture,
                 title: 'Cinematic Mastery',
-                description: 'We bring together thoughtful composition, lighting, and storytelling to create photos and films that stand out.',
+                description: 'Technical excellence meets creative vision. Precision lighting, intentional composition.',
               },
               {
                 icon: Sparkles,
-                title: 'Care in Every Detail',
-                description: 'From planning the shoot to editing the final images, we take care with every detail so the finished work feels right.',
+                title: 'Uncompromising Detail',
+                description: 'From consultation through final delivery, every element receives meticulous attention.',
               },
               {
                 icon: Users,
-                title: 'Made Around Your Story',
-                description: "Whether it's a personal portrait, a special event, or a brand campaign, we work with you to bring your vision to life.",
+                title: 'Your Story Matters',
+                description: 'We listen first. Your vision and values guide every creative decision.',
               },
             ].map((feature, index) => (
               <motion.div
@@ -213,13 +213,13 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="card-luxury group p-10 bg-card border border-border/50 hover:border-primary/30 transition-all duration-300"
+                className="p-8 border border-white/15 rounded-xl hover:border-primary/60 transition-all duration-300 bg-white/8 backdrop-blur-sm hover:bg-white/12"
               >
-                <div className="mb-8">
+                <div className="mb-6">
                   <feature.icon className="h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-card-foreground tracking-tight">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-light">{feature.description}</p>
+                <h3 className="mb-3 text-xl font-bold text-white tracking-tight">{feature.title}</h3>
+                <p className="text-sm text-white/70 leading-relaxed font-light">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -227,7 +227,7 @@ export default function Home() {
       </section>
 
       {/* ── Services Preview ───────────────────────────────── */}
-      <section className="py-32 relative overflow-hidden bg-muted">
+      <section className="py-32 relative overflow-hidden bg-background">
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -335,7 +335,7 @@ export default function Home() {
       </section>
 
       {/* ── Featured Reels (Video Showcase) ────────────────── */}
-      <section className="py-32 relative overflow-hidden bg-background">
+      <section className="py-32 relative overflow-hidden bg-[#0a0a0a]">
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -349,7 +349,7 @@ export default function Home() {
               See Our Work in Motion
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-              Watch our latest videos showcasing weddings, events, and celebrations captured with cinematic quality
+              Cinematic photos and films that capture every precious moment.
             </p>
           </motion.div>
 
@@ -375,7 +375,7 @@ export default function Home() {
                 Emotion in <br/> <span className="text-gradient font-serif italic">Motion.</span>
               </h2>
               <p className="text-white/50 leading-relaxed mb-10 max-w-md font-light text-lg">
-                From the first shot to the final edit, we make films that capture the atmosphere, emotion, and details that make each story unique.
+                From the first shot to the final edit, we create films that capture atmosphere, emotion, and detail.
               </p>
               <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 text-sm font-bold uppercase tracking-widest">
                 <Link href="/portfolio">
@@ -434,7 +434,7 @@ export default function Home() {
               Let's Make Something <br/> <span className="text-gradient font-serif italic">Worth Remembering.</span>
             </h2>
             <p className="mb-12 text-white/50 max-w-md mx-auto text-lg font-light">
-              Tell us what you have in mind. We'll help you turn your idea into photos or film you'll be proud to share.
+              Tell us what you have in mind. We'll help turn your idea into unforgettable photos or film.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

@@ -91,9 +91,9 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
         variants={containerVariants}
         initial={isInitialLoad ? 'hidden' : 'visible'}
         animate="visible"
-        className="grid gap-5 auto-rows-max"
+        className="grid gap-6 auto-rows-max"
         style={{
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
         }}
       >
         <AnimatePresence mode="popLayout">

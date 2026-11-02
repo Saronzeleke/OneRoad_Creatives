@@ -202,7 +202,7 @@ export default async function PortfolioPage() {
               Our Work in Focus
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              A comprehensive collection of photography and cinematography projects that showcase our commitment to excellence and creative vision.
+              A collection of photography and cinematography projects showcasing our commitment to excellence.
             </p>
           </div>
         </div>

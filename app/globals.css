@@ -63,6 +63,23 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Ensure strong contrast for body text */
+p {
+  color: var(--foreground);
+  font-weight: 400;
+}
+
+/* Secondary text must be readable */
+.text-muted-foreground {
+  color: #A0A0A0 !important;
+  font-weight: 400;
+}
+
+.light .text-muted-foreground {
+  color: #666663 !important;
 }
 
 .text-balance {
@@ -93,33 +110,34 @@ body {
   /* Production card — sharp, restrained */
   .card-luxury {
     background: var(--card);
-    border: 1px solid var(--border);
+    border: 1.5px solid rgba(245, 166, 35, 0.25);
     border-radius: var(--radius);
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 280ms ease;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     position: relative;
     overflow: hidden;
   }
 
   .card-luxury:hover {
-    transform: translateY(-4px);
-    border-color: rgba(245, 166, 35, 0.5);
+    transform: translateY(-6px);
+    border-color: rgba(245, 166, 35, 0.7);
     box-shadow:
-      0 16px 40px rgba(0, 0, 0, 0.7),
-      0 0 0 1px rgba(245, 166, 35, 0.15);
+      0 20px 48px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(245, 166, 35, 0.3);
   }
 
   .light .card-luxury {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    border-color: rgba(212, 138, 0, 0.2);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
 
   .light .card-luxury:hover {
-    border-color: rgba(212, 138, 0, 0.5);
+    border-color: rgba(212, 138, 0, 0.6);
     box-shadow:
-      0 16px 36px rgba(0, 0, 0, 0.08),
-      0 0 0 1px rgba(212, 138, 0, 0.15);
+      0 20px 40px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(212, 138, 0, 0.25);
   }
 
   /* Section divider */
@@ -139,20 +157,20 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.25rem 0.875rem;
+    padding: 0.375rem 1rem;
     border-radius: 9999px;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    background: rgba(245, 166, 35, 0.15);
+    background: rgba(245, 166, 35, 0.2);
     color: var(--primary);
-    border: 1px solid rgba(245, 166, 35, 0.3);
+    border: 1.5px solid rgba(245, 166, 35, 0.5);
   }
 
   .light .label-pill {
-    background: rgba(212, 138, 0, 0.1);
-    border-color: rgba(212, 138, 0, 0.25);
+    background: rgba(212, 138, 0, 0.15);
+    border-color: rgba(212, 138, 0, 0.4);
   }
 
   /* Gradient text (Amber to Gold) */
@@ -194,17 +212,29 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.75rem;
-    background: rgba(245, 166, 35, 0.1);
-    border: 1px solid rgba(245, 166, 35, 0.25);
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.875rem;
+    background: rgba(245, 166, 35, 0.12);
+    border: 1.5px solid rgba(245, 166, 35, 0.35);
     color: var(--primary);
+    transition: all 280ms ease;
+  }
+
+  .icon-container:hover {
+    background: rgba(245, 166, 35, 0.18);
+    border-color: rgba(245, 166, 35, 0.6);
+    transform: scale(1.05);
   }
 
   .light .icon-container {
-    background: rgba(212, 138, 0, 0.1);
-    border-color: rgba(212, 138, 0, 0.2);
+    background: rgba(212, 138, 0, 0.12);
+    border-color: rgba(212, 138, 0, 0.3);
+  }
+
+  .light .icon-container:hover {
+    background: rgba(212, 138, 0, 0.18);
+    border-color: rgba(212, 138, 0, 0.5);
   }
 
   /* Modal shadow */
@@ -263,40 +293,45 @@ body {
   /* ─── Navigation Specifics ──────────────────────────────── */
   /* Ensures nav links are visible on dark hero backgrounds */
   .nav-link {
-    color: rgba(255, 255, 255, 0.85);
-    transition: color 0.2s ease;
-    font-weight: 500;
-    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.9);
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     font-size: 0.875rem;
     text-transform: uppercase;
   }
   
   .nav-link:hover {
     color: var(--primary);
+    text-shadow: 0 0 12px rgba(245, 166, 35, 0.3);
   }
 
   /* For light mode navigation */
   .light .nav-link {
-    color: #4A4A47;
+    color: #2a2a2a;
+    font-weight: 600;
   }
   .light .nav-link:hover {
     color: var(--primary);
   }
 
-  /* Active state with underline backup */
+  /* Active state with gold underline */
   .nav-link.active {
     color: var(--primary);
     text-decoration: underline;
     text-decoration-color: var(--primary);
-    text-underline-offset: 0.375rem;
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 0.5rem;
+    font-weight: 700;
   }
 }
 
 /* ─── Focus ──────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-  border-radius: 3px;
+  outline: 2.5px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.15);
 }
 
 /* ─── Reduced Motion ──────────────────────────────────────── */

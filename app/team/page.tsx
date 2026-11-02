@@ -1,34 +1,14 @@
+'use client';
+
 import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Mail, LinkIcon, Share2, Heart } from 'lucide-react';
 import Image from 'next/image';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
 import type { Database } from '@/types/database';
 
 type TeamMember = Database['public']['Tables']['team_members']['Row'];
-
-async function getTeamMembers(): Promise<TeamMember[]> {
-  try {
-    const supabase = await createServerSupabaseClient();
-    const { data, error } = await supabase
-      .from('team_members')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true });
-
-    if (error) {
-      console.error('Error fetching team members:', error);
-      return [];
-    }
-
-    return data || [];
-  } catch (err) {
-    console.error('Error:', err);
-    return [];
-  }
-}
 
 const placeholderTeamMembers: TeamMember[] = [
   {
@@ -117,9 +97,8 @@ function getSocialIcon(platform: string) {
   }
 }
 
-export default async function TeamPage() {
-  const teamMembers = await getTeamMembers();
-  const displayTeam = teamMembers.length > 0 ? teamMembers : placeholderTeamMembers;
+export default function TeamPage() {
+  const displayTeam = placeholderTeamMembers;
 
   return (
     <PageLayout>

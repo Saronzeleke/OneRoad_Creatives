@@ -15,28 +15,28 @@ export default function ContactPage() {
       title: 'Email',
       value: 'amanuelendashaw75@gmail.com',
       href: 'mailto:amanuelendashaw75@gmail.com',
-      description: "Send us an email and we'll respond within 24 hours.",
+      description: "Response within 24 hours.",
     },
     {
       icon: Phone,
       title: 'Phone',
       value: '+251 93 115 3813',
       href: 'tel:+251931153813',
-      description: 'Call us for urgent inquiries or quick consultations.',
+      description: 'Quick consultations for urgent inquiries.',
     },
     {
       icon: MapPin,
       title: 'Studio Location',
       value: 'Addis Ababa, Ethiopia',
       href: null,
-      description: 'Meet us at our studio for in-person consultations and walkthroughs.',
+      description: 'In-person consultations and studio visits.',
     },
     {
       icon: Clock,
       title: 'Business Hours',
       value: 'Available 24/7',
       href: null,
-      description: "We're here whenever you need us for your creative projects.",
+      description: "Whenever you need us.",
     },
   ];
 
@@ -57,7 +57,7 @@ export default function ContactPage() {
               Let's Talk About <span className="text-gradient">Your Project</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Have a project in mind? Questions about our services? We're here to help bring your creative vision to life. Reach out through any channel that works best for you.
+              Tell us about your project. We're here to help bring your creative vision to life.
             </p>
           </motion.div>
         </div>
@@ -179,8 +179,8 @@ export default function ContactPage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl font-bold text-foreground mb-4">Ready to Create Something Extraordinary?</h2>
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              Whether you have a specific project in mind or just want to explore possibilities, we're excited to hear from you. Let's start a conversation.
+            <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
+              Whether you have a specific project in mind or want to explore possibilities, let's start a conversation.
             </p>
             <Button
               asChild
