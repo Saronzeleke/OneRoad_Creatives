@@ -33,11 +33,11 @@ async function getCollaborators(): Promise<Collaborator[]> {
 const placeholderCollaborators: Collaborator[] = [
   {
     id: '1',
-    company_name: 'Bridal Elegance',
-    logo_path: '/images/collaborators/bridal.svg',
+    company_name: 'Addis Hotel & Conferences',
+    logo_path: '/images/collaborators/hotel.svg',
     website_url: 'https://example.com',
-    description: 'Featured wedding photography',
-    collaboration_type: 'featured',
+    description: 'Premium event photography partner',
+    collaboration_type: 'partner',
     is_active: true,
     sort_order: 0,
     created_at: new Date().toISOString(),
@@ -45,11 +45,11 @@ const placeholderCollaborators: Collaborator[] = [
   },
   {
     id: '2',
-    company_name: 'Corporate Vision',
-    logo_path: '/images/collaborators/corporate-vision.svg',
+    company_name: 'Ethiopian Fashion Council',
+    logo_path: '/images/collaborators/fashion.svg',
     website_url: 'https://example.com',
-    description: 'Corporate partnerships',
-    collaboration_type: 'partner',
+    description: 'Fashion show photography',
+    collaboration_type: 'featured',
     is_active: true,
     sort_order: 1,
     created_at: new Date().toISOString(),
@@ -57,11 +57,11 @@ const placeholderCollaborators: Collaborator[] = [
   },
   {
     id: '3',
-    company_name: 'EventPro',
-    logo_path: '/images/collaborators/eventpro.svg',
+    company_name: 'Corporate Events Ethiopia',
+    logo_path: '/images/collaborators/corporate.svg',
     website_url: 'https://example.com',
-    description: 'Event production partner',
-    collaboration_type: 'vendor',
+    description: 'Corporate event coverage',
+    collaboration_type: 'partner',
     is_active: true,
     sort_order: 2,
     created_at: new Date().toISOString(),
@@ -69,11 +69,11 @@ const placeholderCollaborators: Collaborator[] = [
   },
   {
     id: '4',
-    company_name: 'Fashion Week',
-    logo_path: '/images/collaborators/fashion-week.svg',
+    company_name: 'Wedding Planners Association',
+    logo_path: '/images/collaborators/weddings.svg',
     website_url: 'https://example.com',
-    description: 'Fashion photography',
-    collaboration_type: 'featured',
+    description: 'Wedding industry partner',
+    collaboration_type: 'partner',
     is_active: true,
     sort_order: 3,
     created_at: new Date().toISOString(),
@@ -81,11 +81,11 @@ const placeholderCollaborators: Collaborator[] = [
   },
   {
     id: '5',
-    company_name: 'TechStart',
-    logo_path: '/images/collaborators/techstart.svg',
+    company_name: 'Premium Brands Network',
+    logo_path: '/images/collaborators/brands.svg',
     website_url: 'https://example.com',
-    description: 'Tech industry partnerships',
-    collaboration_type: 'client',
+    description: 'Commercial photography clients',
+    collaboration_type: 'featured',
     is_active: true,
     sort_order: 4,
     created_at: new Date().toISOString(),
@@ -101,7 +101,7 @@ export default async function CollaboratorsPage() {
     <PageLayout>
       {/* Hero Section */}
       <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background pointer-events-none" />
         
         <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl mx-auto">
           <motion.div
@@ -110,16 +110,16 @@ export default async function CollaboratorsPage() {
             transition={{ duration: 0.6 }}
           >
             <span className="label-pill mb-6 inline-flex">
-              <Star className="h-3 w-3 mr-2" />
-              Trusted Partners
+              <Star className="h-3.5 w-3.5 mr-2" />
+              Industry Partnerships
             </span>
             
             <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground md:text-7xl text-balance leading-[1.1]">
-              Our <span className="text-gradient">COLLABORATORS</span>
+              Trusted by <span className="text-gradient">Leading Brands</span>
             </h1>
             
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Past partners who helped bring stories to life. We're proud to collaborate with exceptional brands.
+              We've had the privilege of collaborating with industry leaders and innovative brands across events, fashion, corporate, and wedding sectors. Each partnership strengthens our creative excellence.
             </p>
           </motion.div>
         </div>
@@ -173,24 +173,24 @@ export default async function CollaboratorsPage() {
 
       {/* CTA Section */}
       <section className="py-32 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-primary/10 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 pointer-events-none" />
         
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">
-              Ready to Collaborate?
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-foreground tracking-tight">
+              Let's Partner Together
             </h2>
-            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              We're always looking for innovative partnerships. Let's create something extraordinary together.
+            <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
+              Looking to collaborate? We're always excited to explore partnerships with innovative brands and organizations. Reach out and let's create something remarkable.
             </p>
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
-              <Link href="/contact">Get in Touch</Link>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 h-14 px-10">
+              <Link href="/contact">Start a Partnership</Link>
             </Button>
           </motion.div>
         </div>
