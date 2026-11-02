@@ -1,12 +1,9 @@
+'use client';
+
 import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-
-export const metadata = {
-  title: '404 - Page Not Found',
-  description: 'The page you are looking for could not be found.',
-};
 
 export default function NotFound() {
   return (

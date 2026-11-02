@@ -1,33 +1,24 @@
+'use client';
+
 import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ExternalLink, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import Image from 'next/image';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import type { Database } from '@/types/database';
+import { useState, useEffect } from 'react';
 
-type Collaborator = Database['public']['Tables']['collaborators']['Row'];
-
-async function getCollaborators(): Promise<Collaborator[]> {
-  try {
-    const supabase = await createServerSupabaseClient();
-    const { data, error } = await supabase
-      .from('collaborators')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true });
-
-    if (error) {
-      console.error('Error fetching collaborators:', error);
-      return [];
-    }
-
-    return data || [];
-  } catch (err) {
-    console.error('Error:', err);
-    return [];
-  }
+interface Collaborator {
+  id: string;
+  company_name: string;
+  logo_path: string;
+  website_url: string | null;
+  description: string;
+  collaboration_type: string;
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
 }
 
 const placeholderCollaborators: Collaborator[] = [
@@ -93,9 +84,8 @@ const placeholderCollaborators: Collaborator[] = [
   },
 ];
 
-export default async function CollaboratorsPage() {
-  const collaborators = await getCollaborators();
-  const displayCollaborators = collaborators.length > 0 ? collaborators : placeholderCollaborators;
+export default function CollaboratorsPage() {
+  const [displayCollaborators] = useState<Collaborator[]>(placeholderCollaborators);
 
   return (
     <PageLayout>

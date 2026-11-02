@@ -15,7 +15,7 @@ export default function ContactPage() {
       title: 'Email',
       value: 'amanuelendashaw75@gmail.com',
       href: 'mailto:amanuelendashaw75@gmail.com',
-      description: 'Send us an email and we'll respond within 24 hours.',
+      description: "Send us an email and we'll respond within 24 hours.",
     },
     {
       icon: Phone,
@@ -36,7 +36,7 @@ export default function ContactPage() {
       title: 'Business Hours',
       value: 'Available 24/7',
       href: null,
-      description: 'We're here whenever you need us for your creative projects.',
+      description: "We're here whenever you need us for your creative projects.",
     },
   ];
 
