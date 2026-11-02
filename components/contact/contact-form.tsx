@@ -6,32 +6,70 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
+import { motion } from 'framer-motion';
+import { CheckCircle, AlertCircle } from 'lucide-react';
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+  });
 
-  async function handleSubmit(formData: FormData) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setErrorMessage('');
 
+    // Basic validation
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setSubmitStatus('error');
+      setErrorMessage('Please fill in all required fields.');
+      setIsSubmitting(false);
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setSubmitStatus('error');
+      setErrorMessage('Please enter a valid email address.');
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || 'Failed to submit inquiry');
+        throw new Error(error.message || 'Failed to send message. Please try again.');
       }
 
       setSubmitStatus('success');
+      setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (error) {
       setSubmitStatus('error');
-      setErrorMessage(error instanceof Error ? error.message : 'An error occurred');
+      setErrorMessage(error instanceof Error ? error.message : 'An unexpected error occurred. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -39,106 +77,144 @@ export function ContactForm() {
 
   if (submitStatus === 'success') {
     return (
-      <Card className="border-border bg-card">
-        <CardContent className="p-6 text-center">
-          <h3 className="mb-2 text-xl font-semibold text-white">Message Sent!</h3>
-          <p className="text-muted-foreground">
-            Thank you for contacting us. We'll get back to you soon.
-          </p>
-          <Button
-            onClick={() => setSubmitStatus('idle')}
-            className="mt-4"
-            variant="outline"
-          >
-            Send Another Message
-          </Button>
-        </CardContent>
-      </Card>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3 }}
+      >
+        <Card className="border-primary/50 bg-card border-2">
+          <CardContent className="p-8 text-center">
+            <div className="flex justify-center mb-4">
+              <CheckCircle className="h-12 w-12 text-primary" strokeWidth={1.5} />
+            </div>
+            <h3 className="mb-2 text-2xl font-bold text-foreground">Message Sent Successfully!</h3>
+            <p className="text-muted-foreground mb-6">
+              Thank you for contacting us. We've received your inquiry and will respond within 24 hours. We look forward to working with you.
+            </p>
+            <Button
+              onClick={() => {
+                setSubmitStatus('idle');
+                setFormData({ name: '', email: '', phone: '', message: '' });
+              }}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
+            >
+              Send Another Message
+            </Button>
+          </CardContent>
+        </Card>
+      </motion.div>
     );
   }
 
   return (
     <Card className="border-border bg-card">
-      <CardContent className="p-6">
-        <form action={handleSubmit} className="space-y-4">
+      <CardContent className="p-8">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-white font-semibold">
-              Name <span className="text-primary">*</span>
+            <Label htmlFor="name" className="text-foreground font-semibold">
+              Full Name <span className="text-primary">*</span>
             </Label>
             <Input
               id="name"
               name="name"
+              value={formData.name}
+              onChange={handleChange}
               required
               aria-required="true"
-              placeholder="Your name"
+              placeholder="Your full name"
               disabled={isSubmitting}
-              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground/50"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-white font-semibold">
-              Email <span className="text-primary">*</span>
+            <Label htmlFor="email" className="text-foreground font-semibold">
+              Email Address <span className="text-primary">*</span>
             </Label>
             <Input
               id="email"
               name="email"
               type="email"
+              value={formData.email}
+              onChange={handleChange}
               required
               aria-required="true"
               placeholder="your@email.com"
               disabled={isSubmitting}
-              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground/50"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="phone" className="text-white font-semibold">Phone</Label>
+            <Label htmlFor="phone" className="text-foreground font-semibold">
+              Phone Number <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
+            </Label>
             <Input
               id="phone"
               name="phone"
               type="tel"
-              placeholder="+251990929367"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="+251 93 115 3813"
               disabled={isSubmitting}
-              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground/50"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="message" className="text-white font-semibold">
+            <Label htmlFor="message" className="text-foreground font-semibold">
               Message <span className="text-primary">*</span>
             </Label>
             <Textarea
               id="message"
               name="message"
+              value={formData.message}
+              onChange={handleChange}
               required
               aria-required="true"
-              placeholder="Tell us about your project or inquiry..."
+              placeholder="Tell us about your project, budget, timeline, and what you're looking to accomplish..."
               rows={6}
               disabled={isSubmitting}
-              className="bg-[#1C1C22] border-border text-white placeholder:text-gray-500"
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground/50 resize-none"
             />
+            <p className="text-xs text-muted-foreground">
+              Provide as much detail as possible so we can better understand your needs.
+            </p>
           </div>
 
           {submitStatus === 'error' && (
-            <div 
-              className="rounded-md bg-destructive/10 p-3 text-sm text-destructive"
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex gap-3 rounded-md bg-destructive/10 p-4 border border-destructive/30"
               role="alert"
               aria-live="polite"
               aria-atomic="true"
             >
-              {errorMessage}
-            </div>
+              <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-destructive">{errorMessage}</p>
+            </motion.div>
           )}
 
-          <Button 
-            type="submit" 
-            className="w-full bg-primary hover:bg-primary/90 text-white font-semibold" 
+          <Button
+            type="submit"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold h-12"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
           >
-            {isSubmitting ? 'Sending...' : 'Send Message'}
+            {isSubmitting ? (
+              <span className="flex items-center gap-2">
+                <div className="h-4 w-4 rounded-full border-2 border-transparent border-t-current animate-spin" />
+                Sending...
+              </span>
+            ) : (
+              'Send Message'
+            )}
           </Button>
+
+          <p className="text-xs text-muted-foreground text-center">
+            We respect your privacy. Your information will only be used to respond to your inquiry.
+          </p>
         </form>
       </CardContent>
     </Card>
