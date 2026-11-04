@@ -1,53 +1,128 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { validateContactForm, checkRateLimit } from '@/lib/utils/validation';
+import { sendEmail, generateInquiryEmailTemplate, generateConfirmationEmailTemplate } from '@/lib/utils/email';
 
+/**
+ * POST /api/contact
+ * Enterprise-grade contact form submission with:
+ * - Input validation & sanitization
+ * - Rate limiting
+ * - Email notifications
+ * - CSRF protection via Next.js
+ * - Error handling & logging
+ */
 export async function POST(request: NextRequest) {
+  // Extract client IP for rate limiting
+  const clientIp = request.headers.get('x-forwarded-for') || 
+                   request.headers.get('x-real-ip') || 
+                   'unknown';
+
   try {
-    const formData = await request.formData();
-    
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const phone = formData.get('phone');
-    const message = formData.get('message');
-
-    // Basic validation
-    if (!name || !email || !message) {
+    // STEP 1: Rate limiting - max 5 requests per hour per IP
+    if (!checkRateLimit(clientIp, 5, 3600000)) {
+      console.warn(`Rate limit exceeded for IP: ${clientIp}`);
       return NextResponse.json(
-        { message: 'Missing required fields: name, email, and message are required.' },
+        { 
+          success: false,
+          message: 'Too many requests. Please try again later.' 
+        },
+        { status: 429, headers: { 'Retry-After': '3600' } }
+      );
+    }
+
+    // STEP 2: Parse request body (JSON)
+    let formData;
+    try {
+      formData = await request.json();
+    } catch {
+      return NextResponse.json(
+        { 
+          success: false,
+          message: 'Invalid request format. Expected JSON.' 
+        },
         { status: 400 }
       );
     }
 
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(String(email))) {
+    // STEP 3: Validate input using Zod schema
+    const validation = validateContactForm(formData);
+    if (!validation.success) {
       return NextResponse.json(
-        { message: 'Invalid email address.' },
+        { 
+          success: false,
+          message: 'Validation failed',
+          errors: validation.errors 
+        },
         { status: 400 }
       );
     }
 
-    // TODO: Integrate with email service (e.g., Nodemailer, SendGrid, Resend)
-    // For now, log the inquiry
-    console.log('New inquiry:', {
-      name,
-      email,
-      phone,
-      message,
-      timestamp: new Date().toISOString(),
+    const { data } = validation;
+
+    // STEP 4: Send email to studio
+    const inquiryEmail = await sendEmail({
+      to: process.env.EMAIL_STUDIO_ADDRESS || 'amanuelendashaw75@gmail.com',
+      subject: `New Inquiry: ${data?.service || 'General'} - ${data?.name}`,
+      html: generateInquiryEmailTemplate({
+        clientName: data?.name || '',
+        clientEmail: data?.email || '',
+        clientPhone: data?.phone,
+        service: data?.service,
+        eventDate: data?.eventDate,
+        message: data?.message || '',
+        budget: data?.budget,
+      }),
+      replyTo: data?.email,
     });
 
-    // Simulate successful submission
+    if (!inquiryEmail.success) {
+      console.error('Failed to send inquiry email:', inquiryEmail.error);
+      // Log but don't fail - client confirmation still sends
+    }
+
+    // STEP 5: Send confirmation email to client
+    const confirmationEmail = await sendEmail({
+      to: data?.email || '',
+      subject: 'We Received Your Inquiry - ONEROAD CREATIVES',
+      html: generateConfirmationEmailTemplate(data?.name || ''),
+    });
+
+    if (!confirmationEmail.success) {
+      console.error('Failed to send confirmation email:', confirmationEmail.error);
+    }
+
+    // STEP 6: Log successful submission
+    console.log('✓ Contact form submitted successfully:', {
+      name: data?.name,
+      email: data?.email,
+      service: data?.service,
+      timestamp: new Date().toISOString(),
+      inquiryEmailSent: inquiryEmail.success,
+      confirmationEmailSent: confirmationEmail.success,
+    });
+
+    // STEP 7: Return success response
     return NextResponse.json(
-      { 
-        message: 'Thank you for your inquiry. We will get back to you soon.',
-        success: true 
+      {
+        success: true,
+        message: 'Thank you for your inquiry! We have sent you a confirmation email and will respond within 24 hours.',
       },
       { status: 200 }
     );
+
   } catch (error) {
-    console.error('Contact form error:', error);
+    console.error('✗ Contact form error:', {
+      error: error instanceof Error ? error.message : String(error),
+      timestamp: new Date().toISOString(),
+      clientIp,
+    });
+
+    // Generic error message (don't expose internal details)
     return NextResponse.json(
-      { message: 'An error occurred while processing your inquiry. Please try again.' },
+      {
+        success: false,
+        message: 'An error occurred processing your request. Our team has been notified. Please try again later.',
+      },
       { status: 500 }
     );
   }

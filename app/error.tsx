@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle } from 'lucide-react';
+import { logError } from '@/lib/utils/errors';
 
 export default function Error({
   error,
@@ -12,7 +13,12 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error('Application error:', error);
+    // Log error for monitoring
+    logError('Application error occurred', {
+      digest: error.digest,
+      message: error.message,
+      page: 'global',
+    }, error);
   }, [error]);
 
   return (
@@ -28,14 +34,17 @@ export default function Error({
           Something Went Wrong
         </h1>
 
-        <p className="mb-2 text-lg text-muted-foreground">
+        <p className="mb-8 text-lg text-muted-foreground">
           We encountered an unexpected error. Our team has been notified and is working on a fix.
         </p>
 
         {process.env.NODE_ENV === 'development' && error.message && (
           <div className="mb-8 rounded-lg bg-destructive/10 p-4 text-left text-sm text-destructive font-mono border border-destructive/20">
-            <p className="font-semibold mb-2">Error Details:</p>
+            <p className="font-semibold mb-2">Error Details (Development Only):</p>
             <p className="break-words">{error.message}</p>
+            {error.digest && (
+              <p className="mt-2 text-xs text-destructive/60">ID: {error.digest}</p>
+            )}
           </div>
         )}
 
@@ -55,6 +64,10 @@ export default function Error({
             <a href="/">Go Home</a>
           </Button>
         </div>
+
+        <p className="mt-8 text-xs text-muted-foreground/60">
+          Error ID: {error.digest || 'unknown'}
+        </p>
       </div>
     </div>
   );

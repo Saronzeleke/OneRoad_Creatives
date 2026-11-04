@@ -107,6 +107,7 @@ function ReelCard({
           fill
           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          priority={index === 0}
         />
 
         {/* Video Preview - Shows on Hover (Optional) */}

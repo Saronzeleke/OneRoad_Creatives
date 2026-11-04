@@ -25,25 +25,40 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          // Prevent MIME type sniffing
           {
             key: "X-Content-Type-Options",
             value: "nosniff",
           },
+          // Prevent clickjacking
           {
             key: "X-Frame-Options",
             value: "SAMEORIGIN",
           },
+          // Enable XSS protection
           {
             key: "X-XSS-Protection",
             value: "1; mode=block",
           },
+          // Control referrer policy
           {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
+          // Enforce HTTPS
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          // Improved Content Security Policy
           {
             key: "Content-Security-Policy",
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' https:;",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https:; frame-src 'none'; object-src 'none';",
+          },
+          // Prevent Google FLoC tracking
+          {
+            key: "Permissions-Policy",
+            value: "interest-cohort=()",
           },
         ],
       },

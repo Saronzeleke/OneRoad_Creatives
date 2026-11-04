@@ -1,116 +1,155 @@
+'use client';
+
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Camera, Play, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Camera, ArrowUpRight, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
-  return (
-    <footer className="relative border-t border-border/60 bg-background overflow-hidden">
-      {/* Subtle gradient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+  const links = [
+    { href: '/', label: 'Home' },
+    { href: '/portfolio', label: 'Portfolio' },
+    { href: '/services', label: 'Services' },
+    { href: '/collaborators', label: 'Collaborators' },
+    { href: '/about', label: 'About' },
+    { href: '/contact', label: 'Contact' },
+  ];
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          {/* Brand column */}
-          <div className="md:col-span-4">
-            <Link href="/" className="group flex items-center gap-2.5 mb-4 w-fit">
-              <div className="relative h-7 w-7 flex-shrink-0">
-                <div className="h-7 w-7 rounded-md border border-primary/40 bg-primary/10 flex items-center justify-center">
-                  <div className="h-2.5 w-2.5 rounded-full bg-primary opacity-90" />
+  const contact = [
+    { icon: Mail, label: 'Email', value: 'amanuelendashaw75@gmail.com', href: 'mailto:amanuelendashaw75@gmail.com' },
+    { icon: Phone, label: 'Phone', value: '+251 93 115 3813', href: 'tel:+251931153813' },
+    { icon: MapPin, label: 'Location', value: 'Addis Ababa, Ethiopia', href: '#' },
+  ];
+
+  return (
+    <footer className="relative border-t border-border/50 bg-background overflow-hidden">
+      {/* Cinematic gradient glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      
+      <div className="container mx-auto px-6 py-20">
+        <div className="grid grid-cols-1 gap-16 md:grid-cols-12 mb-16">
+          {/* Brand & Tagline */}
+          <motion.div 
+            className="md:col-span-5"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <Link href="/" className="group inline-flex items-center gap-3 mb-6">
+              <div className="relative h-8 w-8 flex-shrink-0">
+                <div className="h-8 w-8 rounded-lg border border-primary/50 bg-primary/15 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/25 transition-all duration-300">
+                  <Sparkles className="h-4 w-4 text-primary" />
                 </div>
               </div>
-              <span className="text-base font-semibold tracking-tight text-foreground">
+              <span className="text-lg font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
                 ONEROAD
-                <span className="font-light text-muted-foreground"> CREATIVES </span>
+                <span className="font-light text-muted-foreground/80"> CREATIVES</span>
               </span>
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-[260px]">
-              Professional photography and video production. Crafting visual stories that endure.
+            
+            <p className="text-base text-muted-foreground leading-relaxed mb-2">
+              We capture stories with precision, craft visuals with intention.
             </p>
+            {/* <p className="text-sm text-muted-foreground/70 mb-8">
+              Photography and film production for those who demand excellence.
+            </p> */}
 
-            <div className="mt-6 flex items-center gap-2">
-              <a
+            {/* Social Links */}
+            <div className="flex items-center gap-3">
+              <motion.a
                 href="https://www.instagram.com/oneroad_creative_?cplk=MW5kaTl1aGFrcGZtag%3D%3D&utm_source=qr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all duration-200 hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-border/60 text-muted-foreground hover:border-primary/50 hover:bg-primary/10 hover:text-primary transition-all duration-300"
                 aria-label="Instagram"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <Camera className="h-4 w-4" />
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Quick links */}
-          <div className="md:col-span-2">
-            <h4 className="mb-5 text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">Navigate</h4>
+          {/* Quick Navigation */}
+          <motion.div 
+            className="md:col-span-2"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-foreground/80">Navigate</h4>
             <ul className="space-y-3">
-              {[
-                { href: '/', label: 'Home' },
-                { href: '/portfolio', label: 'Portfolio' },
-                { href: '/services', label: 'Services' },
-                { href: '/collaborators', label: 'Collaborators' },
-                { href: '/about', label: 'About' },
-                { href: '/contact', label: 'Contact' },
-              ].map((link) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="group inline-flex items-center gap-1.5 text-sm text-foreground/70 hover:text-primary transition-colors font-medium"
                   >
                     {link.label}
-                    <ArrowUpRight className="h-3 w-3 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
+                    <ArrowUpRight className="h-3 w-3 opacity-0 -translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all" />
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Services */}
-          {/* <div className="md:col-span-3">
-            <h4 className="mb-5 text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">Services</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              {['Portrait Photography', 'Event Photography', 'Commercial Photography', 'Wedding Photography', 'Video Production'].map((s) => (
-                <li key={s}>
-                  <Link href="/services" className="transition-colors hover:text-foreground">{s}</Link>
-                </li>
+          {/* Contact Information */}
+          <motion.div 
+            className="md:col-span-5"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-foreground/80">Get in Touch</h4>
+            <div className="space-y-4">
+              {contact.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="group flex items-start gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors"
+                >
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors flex-shrink-0 mt-0.5">
+                    <item.icon className="h-4 w-4 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs font-semibold text-muted-foreground/70 uppercase tracking-wide">{item.label}</p>
+                    <p className="text-sm text-foreground group-hover:text-primary transition-colors">{item.value}</p>
+                  </div>
+                </a>
               ))}
-            </ul>
-          </div> */}
-
-          {/* Contact */}
-          {/* <div className="md:col-span-3">
-            <h4 className="mb-5 text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">Contact</h4>
-            <ul className="space-y-3">
-              <li>
-                <a href="mailto:amanuelendashaw75@gmail.com" className="group flex items-start gap-3 text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  <Mail className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                  amanuelendashaw75@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+251931153813" className="group flex items-start gap-3 text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  <Phone className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                  +251931153813
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                <span>Addis Abeba<br /> Ethiopia</span>
-              </li>
-            </ul>
-          </div> */}
+            </div>
+          </motion.div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-8">
-          <p className="text-xs text-muted-foreground/60">
-            &copy; {currentYear} ONEROAD CREATIVES. All rights reserved.
-          </p>
-          <div className="flex items-center gap-5 text-xs text-muted-foreground/60">
-            <Link href="#" className="hover:text-muted-foreground transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-muted-foreground transition-colors">Terms of Service</Link>
-          </div>
+        {/* Divider */}
+        <div className="border-t border-border/40" />
+
+        {/* Bottom Bar */}
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <motion.p 
+            className="text-xs text-muted-foreground/60 font-medium"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+          >
+            &copy; {currentYear} ONEROAD CREATIVES.
+          </motion.p>
+          <motion.div 
+            className="flex items-center gap-6 text-xs text-muted-foreground/60"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+          >
+            <Link href="#" className="hover:text-foreground transition-colors font-medium">Privacy Policy</Link>
+            <div className="h-3 w-px bg-border/60" />
+            <Link href="#" className="hover:text-foreground transition-colors font-medium">Terms of Service</Link>
+          </motion.div>
         </div>
       </div>
     </footer>

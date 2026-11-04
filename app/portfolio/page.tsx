@@ -2,6 +2,7 @@ import { PageLayout } from '@/components/layout/page-layout';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import type { Database } from '@/types/database';
 import { PortfolioGallery } from '@/components/portfolio/portfolio-gallery';
+import { HeroPortfolio } from '@/components/portfolio/hero-portfolio';
 
 type DbPortfolioItem = Database['public']['Tables']['portfolio_items']['Row'];
 
@@ -191,25 +192,10 @@ export default async function PortfolioPage() {
 
   return (
     <PageLayout>
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/8 via-transparent to-transparent pointer-events-none" />
-        
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <div className="max-w-3xl mx-auto">
-            <span className="label-pill mb-6 inline-flex">Portfolio</span>
-            <h1 className="mb-6 text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground text-balance leading-[1.1]">
-              Our Work in Focus
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              A collection of photography and cinematography projects showcasing our commitment to excellence.
-            </p>
-          </div>
-        </div>
-      </section>
+      <HeroPortfolio />
 
       {/* Gallery Section */}
-      <section className="pb-32">
+      <section className="pb-32" id="portfolio-gallery">
         <div className="container mx-auto px-6">
           <PortfolioGallery items={displayItems} categories={categories} />
         </div>

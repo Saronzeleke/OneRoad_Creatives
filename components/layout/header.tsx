@@ -12,7 +12,7 @@ import { usePathname } from 'next/navigation';
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, mounted } = useTheme();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export function Header() {
               className={`relative text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 ${
                 pathname === item.href
                   ? 'text-primary'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-foreground/70 hover:text-foreground'
               }`}
             >
               {item.name}
@@ -90,25 +90,29 @@ export function Header() {
 
         {/* ── Desktop Actions ──────────────────────────────── */}
         <div className="hidden lg:flex lg:items-center lg:gap-4">
-          <button
-            onClick={toggleTheme}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground"
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={theme}
-                initial={{ opacity: 0, rotate: -45, scale: 0.8 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 45, scale: 0.8 }}
-                transition={{ duration: 0.18 }}
+          {mounted && (
+            <>
+              <button
+                onClick={toggleTheme}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground"
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               >
-                {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
-              </motion.div>
-            </AnimatePresence>
-          </button>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={theme}
+                    initial={{ opacity: 0, rotate: -45, scale: 0.8 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 45, scale: 0.8 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+                  </motion.div>
+                </AnimatePresence>
+              </button>
 
-          <div className="h-5 w-px bg-border/80" />
+              <div className="h-5 w-px bg-border/80" />
+            </>
+          )}
 
           <Button
             asChild
@@ -121,23 +125,25 @@ export function Header() {
 
         {/* ── Mobile Controls ──────────────────────────────── */}
         <div className="flex items-center gap-2 lg:hidden">
-          <button
-            onClick={toggleTheme}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-all"
-            aria-label="Toggle theme"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={theme}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.15 }}
-              >
-                {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
-              </motion.div>
-            </AnimatePresence>
-          </button>
+          {mounted && (
+            <button
+              onClick={toggleTheme}
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-all"
+              aria-label="Toggle theme"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={theme}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+                </motion.div>
+              </AnimatePresence>
+            </button>
+          )}
           <button
             className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground hover:bg-secondary transition-all"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -181,7 +187,7 @@ export function Header() {
                     className={`flex items-center py-3 text-sm font-bold uppercase tracking-widest transition-colors border-b border-border/40 last:border-0 ${
                       pathname === item.href
                         ? 'text-primary'
-                        : 'text-muted-foreground hover:text-foreground'
+                        : 'text-foreground/70 hover:text-foreground'
                     }`}
                     onClick={() => {
                       setMobileMenuOpen(false);

@@ -30,12 +30,28 @@ export default function BookPage() {
     setSubmitStatus('idle');
     setErrorMessage('');
 
-    const formData = new FormData(e.currentTarget);
+    // Collect form data
+    const formElement = e.currentTarget;
+    const formDataObj = new FormData(formElement);
+
+    const submitData = {
+      name: formDataObj.get('name'),
+      email: formDataObj.get('email'),
+      phone: formDataObj.get('phone'),
+      message: formDataObj.get('message'),
+      service: formDataObj.get('service'),
+      eventDate: formDataObj.get('eventDate'),
+      duration: formDataObj.get('duration'),
+      budget: formDataObj.get('budget'),
+    };
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(submitData),
       });
 
       if (!response.ok) {
@@ -44,7 +60,7 @@ export default function BookPage() {
       }
 
       setSubmitStatus('success');
-      (e.target as HTMLFormElement).reset();
+      formElement.reset();
     } catch (error) {
       setSubmitStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'An error occurred');
