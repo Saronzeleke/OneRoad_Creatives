@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, X, ZoomIn, AlertCircle, Film } from 'lucide-react';
 import type { Database } from '@/types/database';
+import { ImageSkeleton } from './image-skeleton';
 
 type DbPortfolioItem = Database['public']['Tables']['portfolio_items']['Row'];
 
@@ -234,6 +235,7 @@ function PortfolioCard({
   const isVideoItem = isVideo(item);
   const posterPath = getPosterPath(item);
   const [mediaError, setMediaError] = useState(false);
+  const [imageLoading, setImageLoading] = useState(index !== 0);
 
   if (!mediaPath) {
     return (
@@ -300,15 +302,22 @@ function PortfolioCard({
           </>
         ) : (
           /* --- IMAGE RENDERING LOGIC --- */
-          <Image
-            src={mediaPath}
-            alt={item.alt_text || item.title}
-            fill
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            onError={() => setMediaError(true)}
-          />
+          <>
+            {imageLoading && <ImageSkeleton />}
+            <Image
+              src={mediaPath}
+              alt={item.alt_text || item.title}
+              fill
+              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              onLoad={() => setImageLoading(false)}
+              onError={() => {
+                setMediaError(true);
+                setImageLoading(false);
+              }}
+            />
+          </>
         )}
 
         {/* Gradient overlay */}

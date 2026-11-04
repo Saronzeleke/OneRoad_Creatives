@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, X, Volume2, VolumeX } from 'lucide-react';
+import { Play, X, Volume2, VolumeX, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
+import { VideoSkeleton } from './video-skeleton';
 
 export interface VideoReel {
   id: string;
@@ -22,10 +23,29 @@ export function FeaturedReels({ reels }: FeaturedReelsProps) {
   const [selectedReel, setSelectedReel] = useState<VideoReel | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [loadingIds, setLoadingIds] = useState<Set<string>>(new Set(reels.map(r => r.id)));
+  const [errorIds, setErrorIds] = useState<Set<string>>(new Set());
 
   if (reels.length === 0) {
     return null;
   }
+
+  const handleVideoLoad = (id: string) => {
+    setLoadingIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+  };
+
+  const handleVideoError = (id: string) => {
+    setErrorIds((prev) => new Set(prev).add(id));
+    setLoadingIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+  };
 
   return (
     <>
@@ -43,9 +63,13 @@ export function FeaturedReels({ reels }: FeaturedReelsProps) {
             reel={reel}
             index={index}
             isHovered={hoveredId === reel.id}
+            isLoading={loadingIds.has(reel.id)}
+            isError={errorIds.has(reel.id)}
             onHover={() => setHoveredId(reel.id)}
             onLeave={() => setHoveredId(null)}
             onPlay={() => setSelectedReel(reel)}
+            onLoad={() => handleVideoLoad(reel.id)}
+            onError={() => handleVideoError(reel.id)}
           />
         ))}
       </motion.div>
@@ -74,18 +98,26 @@ interface ReelCardProps {
   reel: VideoReel;
   index: number;
   isHovered: boolean;
+  isLoading: boolean;
+  isError: boolean;
   onHover: () => void;
   onLeave: () => void;
   onPlay: () => void;
+  onLoad: () => void;
+  onError: () => void;
 }
 
 function ReelCard({
   reel,
   index,
   isHovered,
+  isLoading,
+  isError,
   onHover,
   onLeave,
   onPlay,
+  onLoad,
+  onError,
 }: ReelCardProps) {
   return (
     <motion.div
@@ -98,75 +130,72 @@ function ReelCard({
       onMouseLeave={onLeave}
       onClick={onPlay}
     >
-      {/* Video Container */}
-      <div className="relative aspect-video bg-black overflow-hidden">
-        {/* Poster Image */}
-        <Image
-          src={reel.posterUrl}
-          alt={reel.title}
-          fill
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          priority={index === 0}
-        />
+      {/* Loading State */}
+      {isLoading && <VideoSkeleton />}
 
-        {/* Video Preview - Shows on Hover (Optional) */}
-        {isHovered && (
-          <motion.video
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            src={reel.videoUrl}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 h-full w-full object-cover"
-            onError={() => {
-              // Fallback: keep showing poster if video fails
-            }}
-          />
-        )}
-
-        {/* Dark Overlay - Fade on Hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
-
-        {/* Category Badge */}
-        <div className="absolute top-3 left-3 z-10">
-          <span className="px-2 py-1 bg-black/50 backdrop-blur-sm border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">
-            {reel.category}
-          </span>
+      {/* Error State */}
+      {isError && (
+        <div className="relative aspect-video bg-muted flex items-center justify-center">
+          <div className="text-center">
+            <AlertCircle className="h-8 w-8 text-muted-foreground/50 mx-auto mb-2" />
+            <p className="text-xs text-muted-foreground">Video unavailable</p>
+          </div>
         </div>
+      )}
 
-        {/* Play Button */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <motion.div
-            animate={isHovered ? { scale: 1.15 } : { scale: 1 }}
-            transition={{ duration: 0.3 }}
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg"
+      {/* Video Container */}
+      {!isLoading && !isError && (
+        <div className="relative aspect-video bg-black overflow-hidden">
+          {/* Poster Image */}
+          <Image
+            src={reel.posterUrl}
+            alt={reel.title}
+            fill
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            priority={index === 0}
+          />
+
+          {/* Overlay */}
+          <motion.div 
+            className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+            initial={{ opacity: 0 }}
+            whileHover={{ opacity: 1 }}
+          />
+
+          {/* Play Button */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <motion.div 
+              className="flex h-14 w-14 items-center justify-center rounded-full bg-black/40 border border-white/20 backdrop-blur-sm transition-all duration-300 group-hover:scale-125 shadow-lg"
+              whileHover={{ scale: 1.2 }}
+            >
+              <Play className="h-5 w-5 text-white fill-white ml-0.5" />
+            </motion.div>
+          </div>
+
+          {/* Category Badge */}
+          <div className="absolute top-4 right-4 z-10">
+            <span className="px-3 py-1 bg-black/60 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">
+              {reel.category}
+            </span>
+          </div>
+
+          {/* Title + Description on Hover */}
+          <motion.div 
+            className="absolute bottom-0 left-0 right-0 p-4 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-350 z-10"
+            initial={{ opacity: 0, y: 12 }}
+            whileHover={{ opacity: 1, y: 0 }}
           >
-            <Play className="h-6 w-6 text-[#050505] fill-[#050505] ml-1" />
+            <h3 className="font-semibold text-white text-sm leading-tight">{reel.title}</h3>
+            <p className="text-xs text-white/70 mt-1 line-clamp-2">{reel.description}</p>
           </motion.div>
         </div>
-
-        {/* Duration or Content Hint */}
-        <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span className="px-2 py-1 bg-black/70 backdrop-blur-sm text-white text-[10px] font-semibold rounded">
-            Watch Now
-          </span>
-        </div>
-      </div>
-
-      {/* Title - Always Visible */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-        <h3 className="text-sm font-semibold text-white line-clamp-2">{reel.title}</h3>
-      </div>
+      )}
     </motion.div>
   );
 }
 
-/* Reel Modal (Lightbox) */
+/* Modal */
 
 interface ReelModalProps {
   reel: VideoReel;
@@ -182,67 +211,83 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
     >
+      <motion.div 
+        className="absolute inset-0 bg-black/95 backdrop-blur-lg"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      />
+
       <motion.div
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.95, opacity: 0 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-4xl rounded-lg overflow-hidden bg-black border border-white/10 shadow-2xl"
+        initial={{ scale: 0.92, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.95, opacity: 0, y: 10 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full max-w-5xl rounded-lg overflow-hidden bg-card border border-border/40 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Close Button */}
+        <motion.button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 border border-white/15 text-white hover:bg-black/90 transition-all duration-200 backdrop-blur-md"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <X className="h-4.5 w-4.5" />
+        </motion.button>
+
         {/* Video Container */}
-        <div className="relative aspect-video w-full bg-black flex items-center justify-center">
+        <div className="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden">
           <video
             src={reel.videoUrl}
             poster={reel.posterUrl}
-            autoPlay
             controls
-            playsInline
+            autoPlay
             muted={isMuted}
+            playsInline
             className="h-full w-full object-contain"
-            onError={() => {
-              console.error('Video failed to load:', reel.videoUrl);
-            }}
           />
         </div>
 
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 border border-white/20 text-white hover:bg-black/80 transition-colors backdrop-blur-sm"
-          aria-label="Close video"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        {/* Mute Toggle Button */}
-        <button
-          onClick={onMuteToggle}
-          className="absolute top-4 left-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 border border-white/20 text-white hover:bg-black/80 transition-colors backdrop-blur-sm"
-          aria-label={isMuted ? 'Unmute' : 'Mute'}
-        >
-          {isMuted ? (
-            <VolumeX className="h-5 w-5" />
-          ) : (
-            <Volume2 className="h-5 w-5" />
-          )}
-        </button>
+        {/* Controls */}
+        <div className="absolute bottom-4 right-4 z-20">
+          <motion.button
+            onClick={onMuteToggle}
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 border border-white/15 text-white hover:bg-black/90 transition-all backdrop-blur-md"
+            whileHover={{ scale: 1.1 }}
+          >
+            {isMuted ? (
+              <VolumeX className="h-4 w-4" />
+            ) : (
+              <Volume2 className="h-4 w-4" />
+            )}
+          </motion.button>
+        </div>
 
         {/* Info Section */}
-        <div className="p-6 border-t border-white/10 bg-black">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h3 className="font-semibold text-white text-lg">{reel.title}</h3>
-              <p className="text-white/60 text-sm mt-1">{reel.description}</p>
-              <span className="inline-block mt-3 px-2 py-1 bg-primary/15 border border-primary/25 text-primary text-[10px] font-bold uppercase tracking-widest rounded">
-                {reel.category}
-              </span>
-            </div>
-          </div>
-        </div>
+        <motion.div 
+          className="p-6 sm:p-8 border-t border-border/40 bg-card/50 backdrop-blur-sm"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+        >
+          <h3 className="font-semibold text-foreground text-lg">{reel.title}</h3>
+          {reel.description && (
+            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+              {reel.description}
+            </p>
+          )}
+          <motion.span 
+            className="label-pill mt-4 inline-flex"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            {reel.category}
+          </motion.span>
+        </motion.div>
       </motion.div>
     </motion.div>
   );

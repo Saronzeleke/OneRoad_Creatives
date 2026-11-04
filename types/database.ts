@@ -301,6 +301,50 @@ export interface Database {
           updated_at?: string;
         };
       };
+      testimonials: {
+        Row: {
+          id: string;
+          client_name: string;
+          client_title: string | null;
+          client_company: string | null;
+          testimonial_text: string;
+          client_photo_path: string | null;
+          rating: number | null;
+          featured: boolean;
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          client_name: string;
+          client_title?: string | null;
+          client_company?: string | null;
+          testimonial_text: string;
+          client_photo_path?: string | null;
+          rating?: number | null;
+          featured?: boolean;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          client_name?: string;
+          client_title?: string | null;
+          client_company?: string | null;
+          testimonial_text?: string;
+          client_photo_path?: string | null;
+          rating?: number | null;
+          featured?: boolean;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
     };
     Views: {
       [_ in never]: never;
