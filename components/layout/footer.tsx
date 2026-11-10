@@ -49,7 +49,7 @@ export function Footer() {
               </span>
             </Link>
             
-            <p className="text-base text-muted-foreground leading-relaxed mb-2">
+            <p className="text-base text-foreground/75 dark:text-muted-foreground leading-relaxed mb-2">
               We capture stories with precision, craft visuals with intention.
             </p>
             {/* <p className="text-sm text-muted-foreground/70 mb-8">
@@ -86,7 +86,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-foreground/70 hover:text-primary transition-colors font-medium"
+                    className="group inline-flex items-center gap-1.5 text-sm text-foreground/85 dark:text-foreground/70 hover:text-primary transition-colors font-medium"
                   >
                     {link.label}
                     <ArrowUpRight className="h-3 w-3 opacity-0 -translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all" />

@@ -19,10 +19,23 @@ export function TestimonialCard({ testimonial, index = 0 }: TestimonialCardProps
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.5,
+        duration: 0.6,
+        delay: index * 0.12,
         ease: 'easeOut' as const,
       },
     },
+  };
+
+  const starVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: (i: number) => ({
+      opacity: 1,
+      scale: 1,
+      transition: {
+        delay: index * 0.12 + 0.15 + i * 0.05,
+        duration: 0.4,
+      },
+    }),
   };
 
   return (
@@ -31,49 +44,81 @@ export function TestimonialCard({ testimonial, index = 0 }: TestimonialCardProps
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-100px' }}
-      transition={{ delay: index * 0.1 }}
       className="group relative h-full"
     >
-      {/* Card background with gradient */}
-      <div className="relative h-full rounded-lg border border-border/30 bg-gradient-to-br from-muted/50 to-muted/30 p-8 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-muted/70 hover:to-muted/50">
-        {/* Stars */}
+      {/* Card container with luxury styling */}
+      <motion.div 
+        className="card-luxury relative h-full overflow-hidden border border-border/40 p-8 bg-background/50"
+        whileHover={{ 
+          borderColor: 'rgba(245, 166, 35, 0.6)',
+          y: -4,
+        }}
+        transition={{ duration: 0.3 }}
+      >
+        {/* Stars - Animated entrance */}
         {testimonial.rating && testimonial.rating > 0 && (
-          <div className="mb-4 flex gap-1">
+          <div className="mb-4 flex gap-2">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star
+              <motion.div
                 key={i}
-                className={`h-4 w-4 ${
-                  i < (testimonial.rating || 0)
-                    ? 'fill-yellow-500 text-yellow-500'
-                    : 'text-muted-foreground/30'
-                }`}
-              />
+                custom={i}
+                variants={starVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+              >
+                <Star
+                  className={`h-4 w-4 transition-all ${
+                    i < (testimonial.rating || 0)
+                      ? 'fill-primary text-primary'
+                      : 'text-muted-foreground/30'
+                  }`}
+                />
+              </motion.div>
             ))}
           </div>
         )}
 
-        {/* Testimonial text */}
-        <p className="mb-6 text-base leading-relaxed text-foreground/80 italic line-clamp-6">
+        {/* Testimonial text - Animated fade in */}
+        <motion.p 
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: index * 0.12 + 0.25, duration: 0.6 }}
+          className="mb-6 text-base leading-relaxed text-foreground italic line-clamp-6"
+        >
           "{testimonial.testimonial_text}"
-        </p>
+        </motion.p>
 
-        {/* Client info */}
-        <div className="flex items-center gap-4">
+        {/* Client info - Animated slide up */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: index * 0.12 + 0.35, duration: 0.6 }}
+          className="flex items-center gap-4"
+        >
           {testimonial.client_photo_path ? (
-            <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full border border-border/30">
+            <motion.div 
+              className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full border border-primary/30 group-hover:border-primary/60 transition-colors"
+              whileHover={{ scale: 1.1 }}
+            >
               <Image
                 src={testimonial.client_photo_path}
                 alt={testimonial.client_name}
                 fill
                 className="object-cover"
               />
-            </div>
+            </motion.div>
           ) : (
-            <div className="h-12 w-12 flex-shrink-0 rounded-full border border-border/30 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+            <motion.div 
+              className="h-12 w-12 flex-shrink-0 rounded-full border border-primary/30 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center group-hover:border-primary/60 transition-colors"
+              whileHover={{ scale: 1.1 }}
+            >
               <span className="text-sm font-semibold text-primary">
                 {testimonial.client_name.charAt(0)}
               </span>
-            </div>
+            </motion.div>
           )}
 
           <div className="min-w-0">
@@ -88,16 +133,29 @@ export function TestimonialCard({ testimonial, index = 0 }: TestimonialCardProps
               </div>
             )}
           </div>
-        </div>
+        </motion.div>
 
-        {/* Featured badge */}
+        {/* Featured badge - Animated pop in */}
         {testimonial.featured && (
-          <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 border border-primary/30">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.12 + 0.4, type: 'spring', stiffness: 200 }}
+            className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 border border-primary/40 group-hover:border-primary/60 transition-colors"
+          >
             <Star className="h-3.5 w-3.5 fill-primary text-primary" />
             <span className="text-xs font-semibold text-primary">Featured</span>
-          </div>
+          </motion.div>
         )}
-      </div>
+
+        {/* Hover glow effect */}
+        <motion.div
+          className="absolute inset-0 rounded-2xl border-2 border-primary/0 pointer-events-none"
+          whileHover={{ borderColor: 'rgba(245, 166, 35, 0.3)' }}
+          transition={{ duration: 0.4 }}
+        />
+      </motion.div>
     </motion.div>
   );
 }

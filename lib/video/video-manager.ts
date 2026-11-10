@@ -237,6 +237,7 @@ export async function toggleVideoPublished(id: string, isPublished: boolean) {
 
 /**
  * Get featured videos (for home page)
+ * Falls back to empty array if table doesn't exist (database not initialized)
  */
 export async function getFeaturedVideos(limit: number = 3) {
   try {
@@ -250,13 +251,20 @@ export async function getFeaturedVideos(limit: number = 3) {
       .order('sort_order', { ascending: true })
       .limit(limit);
 
+    // If table doesn't exist (PGRST205), return empty array gracefully
+    if (error?.code === 'PGRST205') {
+      console.warn('Portfolio table not initialized in database. Using static fallback.');
+      return { success: true, data: [] };
+    }
+
     if (error) throw error;
 
     return { success: true, data: data || [] };
   } catch (error) {
     console.error('Error fetching featured videos:', error);
+    // Return empty array instead of error - let static data handle it
     return { 
-      success: false, 
+      success: true,
       data: [],
       error: error instanceof Error ? error.message : 'Failed to fetch featured videos' 
     };

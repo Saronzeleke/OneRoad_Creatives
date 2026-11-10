@@ -123,7 +123,7 @@ export function ContactForm() {
               aria-required="true"
               placeholder="Your full name"
               disabled={isSubmitting}
-              className="bg-input border-border text-foreground placeholder:text-muted-foreground/50"
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
             />
           </div>
 
@@ -141,7 +141,7 @@ export function ContactForm() {
               aria-required="true"
               placeholder="your@email.com"
               disabled={isSubmitting}
-              className="bg-input border-border text-foreground placeholder:text-muted-foreground/50"
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
             />
           </div>
 
@@ -157,7 +157,7 @@ export function ContactForm() {
               onChange={handleChange}
               placeholder="+251 93 115 3813"
               disabled={isSubmitting}
-              className="bg-input border-border text-foreground placeholder:text-muted-foreground/50"
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
             />
           </div>
 

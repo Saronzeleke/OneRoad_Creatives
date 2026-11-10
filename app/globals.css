@@ -41,9 +41,9 @@
   --primary-foreground: #FFFFFF;
   
   --secondary: #F0EEE9;
-  --secondary-foreground: #4A4A47;
+  --secondary-foreground: #3A3A37;   /* Darker for better contrast */
   --muted: #EBE9E4;
-  --muted-foreground: #6B6B68;
+  --muted-foreground: #4A4A47;       /* Darker for WCAG AA compliance */
   --accent: #B87A00;
   --accent-foreground: #FFFFFF;
   --border: #E4E2DC;
@@ -79,7 +79,7 @@ p {
 }
 
 .light .text-muted-foreground {
-  color: #666663 !important;
+  color: #4A4A47 !important;  /* WCAG AA compliant for light mode */
 }
 
 .text-balance {
@@ -107,7 +107,7 @@ p {
 
 /* ─── Utility Classes ────────────────────────────────────── */
 @layer utilities {
-  /* Production card — sharp, restrained */
+  /* ─── Production card — sharp, restrained ─── */
   .card-luxury {
     background: var(--card);
     border: 1.5px solid rgba(245, 166, 35, 0.25);
@@ -140,7 +140,12 @@ p {
       0 0 0 1px rgba(212, 138, 0, 0.25);
   }
 
-  /* Section divider */
+  /* ─── Muted section backgrounds — theme-aware ─── */
+  .bg-muted {
+    background: var(--muted);
+  }
+
+  /* ─── Section divider ─── */
   .section-divider {
     height: 1px;
     background: linear-gradient(
@@ -152,7 +157,7 @@ p {
     );
   }
 
-  /* Label pill (Matches "Established 2012" badge) */
+  /* ─── Label pill (Matches "Established 2012" badge) ─── */
   .label-pill {
     display: inline-flex;
     align-items: center;
@@ -173,7 +178,7 @@ p {
     border-color: rgba(212, 138, 0, 0.4);
   }
 
-  /* Gradient text (Amber to Gold) */
+  /* ─── Gradient text (Amber to Gold) ─── */
   .text-gradient {
     background: linear-gradient(135deg, #FFD27A 0%, #F5A623 50%, #D48A00 100%);
     -webkit-background-clip: text;
@@ -188,7 +193,7 @@ p {
     background-clip: text;
   }
 
-  /* Cinematic overlay - Matches Image 2 deep fade */
+  /* ─── Cinematic overlay - Matches Image 2 deep fade ─── */
   .cinematic-overlay {
     background: linear-gradient(
       to bottom,
@@ -207,7 +212,7 @@ p {
     );
   }
 
-  /* Icon container */
+  /* ─── Icon container ─── */
   .icon-container {
     display: inline-flex;
     align-items: center;
@@ -237,7 +242,7 @@ p {
     border-color: rgba(212, 138, 0, 0.5);
   }
 
-  /* Modal shadow */
+  /* ─── Modal shadow ─── */
   .shadow-luxury-lg {
     box-shadow:
       0 28px 56px rgba(0, 0, 0, 0.8),
@@ -250,7 +255,7 @@ p {
       0 12px 24px rgba(0, 0, 0, 0.06);
   }
 
-  /* Play button glow */
+  /* ─── Play button glow ─── */
   .play-glow {
     box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.6), 0 4px 18px rgba(0, 0, 0, 0.6);
     animation: pulse-glow 2.6s ease-in-out infinite;
@@ -269,7 +274,7 @@ p {
     transform: scale(1.08);
   }
 
-  /* Subtle noise */
+  /* ─── Subtle noise ─── */
   .noise-texture::after {
     content: '';
     position: absolute;
@@ -281,7 +286,7 @@ p {
     z-index: 0;
   }
 
-  /* Stat numbers */
+  /* ─── Stat numbers ─── */
   .stat-number {
     font-size: 2.5rem;
     font-weight: 700;
@@ -323,6 +328,72 @@ p {
     text-decoration-thickness: 2.5px;
     text-underline-offset: 0.5rem;
     font-weight: 700;
+  }
+
+  /* ─── Footer link colors - improved visibility ─── */
+  .footer-link {
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.2s ease;
+  }
+  
+  .footer-link:hover {
+    color: var(--primary);
+  }
+
+  .light .footer-link {
+    color: #3a3a37;
+  }
+
+  /* ─── Light Mode Text Visibility Enhancements ─── */
+  .light .label-pill {
+    color: #2a2a2a;
+    background: rgba(212, 138, 0, 0.12);
+    border-color: rgba(212, 138, 0, 0.4);
+  }
+
+  .light p {
+    color: #2a2a2a;
+  }
+
+  .light h1, .light h2, .light h3, .light h4, .light h5, .light h6 {
+    color: #121212;
+  }
+
+  .light .text-xs {
+    color: #4A4A47;
+  }
+
+  .light [role="alert"],
+  .light .error-message {
+    color: #8B0000;
+  }
+
+  .light .card {
+    background: #FFFFFF;
+    color: #121212;
+  }
+
+  .light .card-luxury {
+    background: #FFFFFF;
+  }
+
+  /* Form elements in light mode */
+  .light input::placeholder,
+  .light textarea::placeholder {
+    color: #9A9A97;
+    opacity: 0.7;
+  }
+
+  .light input,
+  .light textarea {
+    background: #EDEBE6;
+    color: #121212;
+    border-color: #D4D2CD;
+  }
+
+  .light input:focus,
+  .light textarea:focus {
+    border-color: #D48A00;
   }
 }
 

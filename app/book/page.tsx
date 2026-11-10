@@ -6,43 +6,162 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowRight, CheckCircle } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
+interface FormErrors {
+  [key: string]: string;
+}
+
 export default function BookPage() {
+  const [selectedPackage, setSelectedPackage] = useState<'starter' | 'professional' | 'premium' | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [currentStep, setCurrentStep] = useState(1);
+  const [formErrors, setFormErrors] = useState<FormErrors>({});
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+    eventDate: '',
+    budget: '',
+  });
 
-  const serviceOptions = [
-    { id: 'wedding', label: 'Wedding Photography & Videography', price: '$2,500+' },
-    { id: 'portraiture', label: 'Portrait & Headshots', price: '$250+' },
-    { id: 'event', label: 'Event Photography', price: '$800+' },
-    { id: 'corporate', label: 'Corporate Events', price: '$1,000+' },
-    { id: 'graduation', label: 'Graduation & Milestone Events', price: '$600+' },
-    { id: 'commercial', label: 'Commercial & Brand Photography', price: '$500+' },
+  const packages = [
+    {
+      id: 'starter',
+      name: 'Starter',
+      price: '$500',
+      duration: '2-4 hours',
+      description: 'Perfect for portraits, headshots, and small projects',
+      color: 'from-blue-500 to-blue-600',
+      deliverables: [
+        '2-4 hours of photography',
+        '50+ edited digital photos',
+        'Digital delivery (cloud link)',
+        'Basic retouching included',
+        'Usage rights included',
+      ],
+      notIncluded: ['Prints', 'Video content', 'Same-day delivery'],
+    },
+    {
+      id: 'professional',
+      name: 'Professional',
+      price: '$1,500',
+      duration: '6-8 hours',
+      description: 'Ideal for weddings, events, and important moments',
+      color: 'from-purple-500 to-purple-600',
+      deliverables: [
+        '6-8 hours of photography',
+        '150+ edited digital photos',
+        'Video highlights reel (2-3 min)',
+        'Advanced retouching',
+        'Private gallery + cloud download',
+        'One revision round',
+        'Commercial usage rights',
+      ],
+      notIncluded: ['Physical album', 'Travel outside 30-mile radius'],
+      featured: true,
+    },
+    {
+      id: 'premium',
+      name: 'Premium',
+      price: '$2,500',
+      duration: 'Full day',
+      description: 'Complete coverage with video and premium deliverables',
+      color: 'from-amber-500 to-amber-600',
+      deliverables: [
+        '10+ hours full day coverage',
+        '300+ edited digital photos',
+        'Professional video highlights (5-7 min)',
+        'Behind-the-scenes content',
+        'Premium photo album (20 pages)',
+        'Luxury album + digital files',
+        'Unlimited revisions',
+        'Commercial + resale rights',
+        'Second photographer included',
+        'Priority support',
+      ],
+      notIncluded: [],
+    },
   ];
+
+  const validateStep = (step: number): boolean => {
+    const errors: FormErrors = {};
+
+    if (step === 1) {
+      if (!formData.name.trim()) errors.name = 'Full name is required';
+      if (!formData.email.trim()) errors.email = 'Email is required';
+      if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+        errors.email = 'Please enter a valid email address';
+      }
+      if (!formData.phone.trim()) errors.phone = 'Phone is required';
+    }
+
+    if (step === 2) {
+      if (!formData.eventDate) errors.eventDate = 'Preferred date is required';
+    }
+
+    if (step === 3) {
+      if (!formData.message.trim()) errors.message = 'Please tell us about your project';
+    }
+
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear error for this field when user starts typing
+    if (formErrors[name]) {
+      setFormErrors((prev) => {
+        const updated = { ...prev };
+        delete updated[name];
+        return updated;
+      });
+    }
+  };
+
+  const handleNextStep = () => {
+    if (validateStep(currentStep)) {
+      setCurrentStep(currentStep + 1);
+    }
+  };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    
+    // Validate all steps one final time
+    if (!validateStep(currentStep)) {
+      return;
+    }
+
+    if (!selectedPackage) {
+      setErrorMessage('Please select a package');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setErrorMessage('');
 
-    // Collect form data
-    const formElement = e.currentTarget;
-    const formDataObj = new FormData(formElement);
-
+    const selectedPackageData = packages.find((p) => p.id === selectedPackage);
     const submitData = {
-      name: formDataObj.get('name'),
-      email: formDataObj.get('email'),
-      phone: formDataObj.get('phone'),
-      message: formDataObj.get('message'),
-      service: formDataObj.get('service'),
-      eventDate: formDataObj.get('eventDate'),
-      duration: formDataObj.get('duration'),
-      budget: formDataObj.get('budget'),
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+      package: selectedPackage,
+      packageName: selectedPackageData?.name,
+      packagePrice: selectedPackageData?.price,
+      eventDate: formData.eventDate,
+      budget: formData.budget,
     };
 
     try {
@@ -60,7 +179,10 @@ export default function BookPage() {
       }
 
       setSubmitStatus('success');
-      formElement.reset();
+      setFormData({ name: '', email: '', phone: '', message: '', eventDate: '', budget: '' });
+      setSelectedPackage(null);
+      setCurrentStep(1);
+      setFormErrors({});
     } catch (error) {
       setSubmitStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'An error occurred');
@@ -85,7 +207,7 @@ export default function BookPage() {
             </div>
             <h1 className="mb-4 text-4xl font-bold text-foreground">Booking Request Received!</h1>
             <p className="mb-8 text-lg text-muted-foreground leading-relaxed">
-              Thank you for your booking inquiry. We've received your request and will review your project details. Our team will be in touch within 24 hours to confirm availability, discuss your vision, and answer any questions.
+              Thank you for choosing OneRod Creatives. We've received your booking inquiry and will review your project details. Our team will be in touch within 24 hours to confirm availability and discuss your vision.
             </p>
             <Button asChild className="bg-primary hover:bg-primary/90 h-12 px-8">
               <a href="/">Return Home</a>
@@ -96,242 +218,523 @@ export default function BookPage() {
     );
   }
 
+  const selectedPackageData = packages.find((p) => p.id === selectedPackage);
+
   return (
     <PageLayout>
       {/* Hero Section */}
       <section className="relative py-32 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-background to-background pointer-events-none" />
-        
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl mx-auto">
+
+        <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="label-pill mb-6 inline-flex">Book Your Session</span>
+            <span className="label-pill mb-6 inline-flex">Transparent Pricing</span>
             <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground md:text-7xl text-balance leading-[1.1]">
-              Let's Create <span className="text-gradient">Your Story</span>
+              Book Your <span className="text-gradient">Perfect Shoot</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Share your vision and we'll work together to plan your perfect shoot.
+              Choose the package that fits your vision. Clear pricing. Professional deliverables. No surprises.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Booking Form Section */}
-      <section className="py-32 bg-muted">
-        <div className="container mx-auto px-6">
-          <div className="mx-auto max-w-3xl">
-            <Card className="border-border bg-card">
-              <CardContent className="p-8 md:p-12">
-                <form onSubmit={handleSubmit} className="space-y-8">
-                  {/* Your Information */}
-                  <div className="space-y-6">
-                    <div>
-                      <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-2">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">1</span>
-                        Your Information
-                      </h3>
-                    </div>
-                    
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="name" className="font-semibold text-foreground">
-                          Full Name <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="name"
-                          name="name"
-                          required
-                          aria-required="true"
-                          placeholder="Your full name"
-                          disabled={isSubmitting}
-                          className="border-border bg-input text-foreground placeholder:text-muted-foreground/50"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="email" className="font-semibold text-foreground">
-                          Email Address <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          required
-                          aria-required="true"
-                          placeholder="your@email.com"
-                          disabled={isSubmitting}
-                          className="border-border bg-input text-foreground placeholder:text-muted-foreground/50"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="phone" className="font-semibold text-foreground">Phone</Label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        placeholder="+251 93 115 3813"
-                        disabled={isSubmitting}
-                        className="border-border bg-input text-foreground placeholder:text-muted-foreground/50"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Service & Details */}
-                  <div className="space-y-6 pt-6 border-t border-border/50">
-                    <div>
-                      <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-2">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">2</span>
-                        Your Project
-                      </h3>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="service" className="font-semibold text-foreground">
-                        Service Type <span className="text-primary">*</span>
-                      </Label>
-                      <select
-                        id="service"
-                        name="service"
-                        required
-                        aria-required="true"
-                        disabled={isSubmitting}
-                        className="w-full rounded-md border border-border bg-input px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+      {/* Pricing Packages */}
+      {!selectedPackage ? (
+        <section className="py-32 bg-muted">
+          <div className="container mx-auto px-6">
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              {packages.map((pkg, idx) => (
+                <motion.div
+                  key={pkg.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.1 }}
+                >
+                  <Card
+                    className={`border-2 h-full flex flex-col transition-all hover:shadow-lg ${
+                      pkg.featured ? 'border-primary shadow-lg md:scale-105' : 'border-border'
+                    }`}
+                  >
+                    {pkg.featured && (
+                      <div
+                        className={`bg-gradient-to-r ${pkg.color} text-white px-4 py-2 text-center text-sm font-bold flex items-center justify-center gap-1`}
                       >
-                        <option value="">Select a service...</option>
-                        {serviceOptions.map((service) => (
-                          <option key={service.id} value={service.label}>
-                            {service.label} — {service.price}
-                          </option>
+                        <Zap className="h-4 w-4" />
+                        Most Popular
+                      </div>
+                    )}
+                    <CardContent className="p-8 flex flex-col flex-grow">
+                      <h3 className="text-2xl font-bold text-foreground mb-2">{pkg.name}</h3>
+                      <p className="text-muted-foreground mb-6 text-sm">{pkg.description}</p>
+
+                      <div className="mb-8">
+                        <div className="text-4xl font-bold text-foreground">{pkg.price}</div>
+                        <div className="text-sm text-muted-foreground mt-1">{pkg.duration}</div>
+                      </div>
+
+                      <div className="space-y-3 mb-8 flex-grow">
+                        <div className="font-semibold text-foreground mb-4">What's Included:</div>
+                        {pkg.deliverables.map((item, i) => (
+                          <div key={i} className="flex items-start gap-3">
+                            <Check className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                            <span className="text-sm text-foreground">{item}</span>
+                          </div>
                         ))}
-                      </select>
-                    </div>
 
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="eventDate" className="font-semibold text-foreground">
-                          Preferred Date <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="eventDate"
-                          name="eventDate"
-                          type="date"
-                          required
-                          aria-required="true"
-                          disabled={isSubmitting}
-                          className="border-border bg-input text-foreground"
-                        />
+                        {pkg.notIncluded.length > 0 && (
+                          <>
+                            <div className="font-semibold text-foreground mt-6 mb-3">Not Included:</div>
+                            {pkg.notIncluded.map((item, i) => (
+                              <div key={i} className="flex items-start gap-3 opacity-60">
+                                <div className="h-5 w-5 border border-muted-foreground rounded flex-shrink-0 mt-0.5" />
+                                <span className="text-sm text-muted-foreground">{item}</span>
+                              </div>
+                            ))}
+                          </>
+                        )}
                       </div>
 
-                      <div className="space-y-2">
-                        <Label htmlFor="duration" className="font-semibold text-foreground">Session Duration</Label>
-                        <select
-                          id="duration"
-                          name="duration"
-                          disabled={isSubmitting}
-                          className="w-full rounded-md border border-border bg-input px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                        >
-                          <option value="">Select duration...</option>
-                          <option value="2-hours">2 Hours</option>
-                          <option value="4-hours">4 Hours</option>
-                          <option value="8-hours">8 Hours (Full Day)</option>
-                          <option value="custom">Custom Duration</option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
+                      <Button
+                        onClick={() => {
+                          setSelectedPackage(pkg.id as 'starter' | 'professional' | 'premium');
+                          setCurrentStep(1);
+                          setFormErrors({});
+                        }}
+                        className={`w-full h-12 font-semibold ${
+                          pkg.featured
+                            ? 'bg-primary hover:bg-primary/90 text-primary-foreground'
+                            : 'bg-secondary hover:bg-secondary/90 text-secondary-foreground'
+                        }`}
+                      >
+                        Choose {pkg.name}
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
 
-                  {/* Project Details */}
-                  <div className="space-y-6 pt-6 border-t border-border/50">
-                    <div>
-                      <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-2">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">3</span>
-                        Project Details
-                      </h3>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message" className="font-semibold text-foreground">
-                        Tell us about your project <span className="text-primary">*</span>
-                      </Label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        required
-                        aria-required="true"
-                        placeholder="Share your vision, style preferences, location, theme, and any special requests or details we should know..."
-                        rows={6}
-                        disabled={isSubmitting}
-                        className="border-border bg-input text-foreground placeholder:text-muted-foreground/50 resize-none"
-                      />
-                      <p className="text-xs text-muted-foreground">
-                        The more details you provide, the better we can understand your vision and plan accordingly.
-                      </p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="budget" className="font-semibold text-foreground">Budget Range (Optional)</Label>
-                      <Input
-                        id="budget"
-                        name="budget"
-                        placeholder="e.g., $2,500 - $5,000"
-                        disabled={isSubmitting}
-                        className="border-border bg-input text-foreground placeholder:text-muted-foreground/50"
-                      />
-                      <p className="text-xs text-muted-foreground">
-                        This helps us tailor our recommendations and packages to your needs.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Error Message */}
-                  {submitStatus === 'error' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="rounded-md bg-destructive/10 border border-destructive/30 p-4 text-sm text-destructive"
-                      role="alert"
-                      aria-live="polite"
-                    >
-                      {errorMessage}
-                    </motion.div>
-                  )}
-
-                  {/* Submit Button */}
-                  <motion.div className="pt-6 border-t border-border/50">
-                    <Button
-                      type="submit"
-                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-14 text-base uppercase tracking-wide"
-                      disabled={isSubmitting}
-                      aria-busy={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        <span className="flex items-center gap-2">
-                          <div className="h-4 w-4 rounded-full border-2 border-transparent border-t-current animate-spin" />
-                          Submitting...
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-2">
-                          Submit Booking Request
-                          <ArrowRight className="h-5 w-5" />
-                        </span>
-                      )}
-                    </Button>
-                  </motion.div>
-
-                  <p className="text-xs text-center text-muted-foreground">
-                    We respect your privacy. Your information will only be used to process your booking request.
+            {/* Custom Inquiry */}
+            <div className="mt-16 text-center">
+              <Card className="border-dashed border-2 border-border bg-transparent max-w-2xl mx-auto">
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold text-foreground mb-3">Need a Custom Package?</h3>
+                  <p className="text-muted-foreground mb-6">
+                    Have a unique project in mind? We offer custom packages tailored to your specific needs.
                   </p>
-                </form>
-              </CardContent>
-            </Card>
+                  <Button
+                    onClick={() => {
+                      setSelectedPackage('professional');
+                      setCurrentStep(1);
+                      setFormErrors({});
+                    }}
+                    variant="outline"
+                    className="border-primary text-primary hover:bg-primary/5"
+                  >
+                    Contact Us for Custom Quote
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        // Booking Form Section
+        <section className="py-32 bg-muted">
+          <div className="container mx-auto px-6">
+            <div className="mx-auto max-w-3xl">
+              {/* Step Indicator */}
+              <div className="flex justify-between items-center mb-12 px-2">
+                {[1, 2, 3, 4, 5].map((step) => (
+                  <div key={step} className="flex items-center flex-1">
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all flex-shrink-0 ${
+                        currentStep >= step
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted-foreground/20 text-muted-foreground'
+                      }`}
+                      role="img"
+                      aria-label={`Step ${step} ${currentStep >= step ? 'completed' : ''}`}
+                      aria-current={currentStep === step ? 'step' : undefined}
+                    >
+                      {step}
+                    </div>
+                    {step < 5 && (
+                      <div
+                        className={`h-1 flex-1 mx-1 md:mx-2 transition-all ${
+                          currentStep > step ? 'bg-primary' : 'bg-muted-foreground/20'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Package Selection Summary */}
+              <div className="mb-8 p-4 bg-primary/5 border border-primary/20 rounded-lg">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Selected Package</p>
+                    <p className="text-lg sm:text-xl font-bold text-foreground">
+                      {selectedPackageData?.name} - {selectedPackageData?.price}
+                    </p>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setSelectedPackage(null);
+                      setCurrentStep(1);
+                      setFormErrors({});
+                    }}
+                  >
+                    Change
+                  </Button>
+                </div>
+              </div>
+
+              <Card className="border-border bg-card">
+                <CardContent className="p-6 md:p-12">
+                  <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+                    {/* Step 1: Your Information */}
+                    {currentStep >= 1 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="space-y-6"
+                        role="region"
+                        aria-label="Your information"
+                      >
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-3">
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                              1
+                            </span>
+                            Your Information
+                          </h3>
+                        </div>
+
+                        <div className="grid gap-4 md:grid-cols-2">
+                          <div className="space-y-2">
+                            <Label htmlFor="name" className="font-semibold text-foreground">
+                              Full Name <span className="text-primary">*</span>
+                            </Label>
+                            <Input
+                              id="name"
+                              name="name"
+                              required
+                              aria-required="true"
+                              aria-describedby={formErrors.name ? 'name-error' : undefined}
+                              placeholder="Your full name"
+                              value={formData.name}
+                              onChange={handleInputChange}
+                              disabled={isSubmitting}
+                              className={`border-border bg-input text-foreground placeholder:text-muted-foreground ${
+                                formErrors.name ? 'border-destructive focus:ring-destructive' : ''
+                              }`}
+                            />
+                            {formErrors.name && (
+                              <p id="name-error" className="text-xs text-destructive">
+                                {formErrors.name}
+                              </p>
+                            )}
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label htmlFor="email" className="font-semibold text-foreground">
+                              Email Address <span className="text-primary">*</span>
+                            </Label>
+                            <Input
+                              id="email"
+                              name="email"
+                              type="email"
+                              required
+                              aria-required="true"
+                              aria-describedby={formErrors.email ? 'email-error' : undefined}
+                              placeholder="your@email.com"
+                              value={formData.email}
+                              onChange={handleInputChange}
+                              disabled={isSubmitting}
+                              className={`border-border bg-input text-foreground placeholder:text-muted-foreground ${
+                                formErrors.email ? 'border-destructive focus:ring-destructive' : ''
+                              }`}
+                            />
+                            {formErrors.email && (
+                              <p id="email-error" className="text-xs text-destructive">
+                                {formErrors.email}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label htmlFor="phone" className="font-semibold text-foreground">
+                            Phone <span className="text-primary">*</span>
+                          </Label>
+                          <Input
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            required
+                            aria-required="true"
+                            aria-describedby={formErrors.phone ? 'phone-error' : undefined}
+                            placeholder="+251 93 115 3813"
+                            value={formData.phone}
+                            onChange={handleInputChange}
+                            disabled={isSubmitting}
+                            className={`border-border bg-input text-foreground placeholder:text-muted-foreground ${
+                              formErrors.phone ? 'border-destructive focus:ring-destructive' : ''
+                            }`}
+                          />
+                          {formErrors.phone && (
+                            <p id="phone-error" className="text-xs text-destructive">
+                              {formErrors.phone}
+                            </p>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Step 2: Event Details */}
+                    {currentStep >= 2 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="space-y-6 pt-6 border-t border-border/50"
+                        role="region"
+                        aria-label="Event details"
+                      >
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-3">
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                              2
+                            </span>
+                            Event Details
+                          </h3>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label htmlFor="eventDate" className="font-semibold text-foreground">
+                            Preferred Event Date <span className="text-primary">*</span>
+                          </Label>
+                          <Input
+                            id="eventDate"
+                            name="eventDate"
+                            type="date"
+                            required
+                            aria-required="true"
+                            aria-describedby={formErrors.eventDate ? 'eventDate-error' : undefined}
+                            value={formData.eventDate}
+                            onChange={handleInputChange}
+                            disabled={isSubmitting}
+                            className={`border-border bg-input text-foreground ${
+                              formErrors.eventDate ? 'border-destructive focus:ring-destructive' : ''
+                            }`}
+                          />
+                          {formErrors.eventDate && (
+                            <p id="eventDate-error" className="text-xs text-destructive">
+                              {formErrors.eventDate}
+                            </p>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Step 3: Project Details */}
+                    {currentStep >= 3 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="space-y-6 pt-6 border-t border-border/50"
+                        role="region"
+                        aria-label="Project details"
+                      >
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-3">
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                              3
+                            </span>
+                            Project Details
+                          </h3>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label htmlFor="message" className="font-semibold text-foreground">
+                            Tell us about your project <span className="text-primary">*</span>
+                          </Label>
+                          <Textarea
+                            id="message"
+                            name="message"
+                            required
+                            aria-required="true"
+                            aria-describedby={formErrors.message ? 'message-error' : 'message-help'}
+                            placeholder="Share your vision, style preferences, location, theme, and any special requests..."
+                            rows={6}
+                            value={formData.message}
+                            onChange={handleInputChange}
+                            disabled={isSubmitting}
+                            className={`border-border bg-input text-foreground placeholder:text-muted-foreground resize-none ${
+                              formErrors.message ? 'border-destructive focus:ring-destructive' : ''
+                            }`}
+                          />
+                          {formErrors.message && (
+                            <p id="message-error" className="text-xs text-destructive">
+                              {formErrors.message}
+                            </p>
+                          )}
+                          {!formErrors.message && (
+                            <p id="message-help" className="text-xs text-muted-foreground">
+                              The more details you provide, the better we can plan your shoot.
+                            </p>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Step 4: Budget & Confirmation */}
+                    {currentStep >= 4 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="space-y-6 pt-6 border-t border-border/50"
+                        role="region"
+                        aria-label="Additional information"
+                      >
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-3">
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                              4
+                            </span>
+                            Additional Info
+                          </h3>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label htmlFor="budget" className="font-semibold text-foreground">
+                            Budget (Optional)
+                          </Label>
+                          <Input
+                            id="budget"
+                            name="budget"
+                            placeholder="e.g., $3,000 - $5,000"
+                            value={formData.budget}
+                            onChange={handleInputChange}
+                            disabled={isSubmitting}
+                            className="border-border bg-input text-foreground placeholder:text-muted-foreground"
+                          />
+                          <p className="text-xs text-muted-foreground">
+                            Help us tailor recommendations to your needs.
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Step 5: Review & Submit */}
+                    {currentStep >= 5 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="space-y-6 pt-6 border-t border-border/50"
+                        role="region"
+                        aria-label="Review and confirm"
+                      >
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground mb-5 flex items-center gap-3">
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                              5
+                            </span>
+                            Review & Confirm
+                          </h3>
+                        </div>
+
+                        <div className="bg-muted p-6 rounded-lg">
+                          <p className="text-muted-foreground mb-4">
+                            You're about to submit your booking inquiry for the{' '}
+                            <strong>{selectedPackageData?.name}</strong> package (
+                            {selectedPackageData?.price}). Our team will review your request and contact you
+                            within 24 hours.
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            By submitting, you agree to our booking terms and privacy policy.
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {/* Error Message */}
+                    {submitStatus === 'error' && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="rounded-md bg-destructive/10 border border-destructive/30 p-4 text-sm text-destructive"
+                        role="alert"
+                        aria-live="polite"
+                      >
+                        {errorMessage}
+                      </motion.div>
+                    )}
+
+                    {/* Navigation Buttons */}
+                    <motion.div className="pt-6 border-t border-border/50 flex gap-3 flex-col sm:flex-row">
+                      {currentStep > 1 && (
+                        <Button
+                          type="button"
+                          onClick={() => setCurrentStep(currentStep - 1)}
+                          variant="outline"
+                          className="sm:flex-1 h-12"
+                        >
+                          ← Previous
+                        </Button>
+                      )}
+
+                      {currentStep < 5 ? (
+                        <Button
+                          type="button"
+                          onClick={handleNextStep}
+                          className="sm:flex-1 bg-primary hover:bg-primary/90 h-12"
+                        >
+                          Next <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                      ) : (
+                        <Button
+                          type="submit"
+                          className="sm:flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-12 uppercase tracking-wide"
+                          disabled={isSubmitting}
+                          aria-busy={isSubmitting}
+                        >
+                          {isSubmitting ? (
+                            <span className="flex items-center gap-2">
+                              <div className="h-4 w-4 rounded-full border-2 border-transparent border-t-current animate-spin" />
+                              Submitting...
+                            </span>
+                          ) : (
+                            <span className="flex items-center gap-2">
+                              Confirm Booking Request
+                              <ArrowRight className="h-5 w-5" />
+                            </span>
+                          )}
+                        </Button>
+                      )}
+                    </motion.div>
+
+                    <p className="text-xs text-center text-muted-foreground">
+                      We respect your privacy. Your information will only be used to process your booking
+                      request.
+                    </p>
+                  </form>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      )}
     </PageLayout>
   );
 }

@@ -24,7 +24,9 @@ export function Header() {
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Portfolio', href: '/portfolio' },
+    { name: 'Videos', href: '/videos' },
     { name: 'Services', href: '/services' },
+    { name: 'Team', href: '/team' },
     { name: 'Collaborators', href: '/collaborators' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
@@ -73,7 +75,7 @@ export function Header() {
               className={`relative text-[11px] font-bold uppercase tracking-widest transition-colors duration-300 ${
                 pathname === item.href
                   ? 'text-primary'
-                  : 'text-foreground/70 hover:text-foreground'
+                  : 'text-foreground/90 hover:text-primary dark:text-foreground/80 dark:hover:text-foreground'
               }`}
             >
               {item.name}
@@ -187,7 +189,7 @@ export function Header() {
                     className={`flex items-center py-3 text-sm font-bold uppercase tracking-widest transition-colors border-b border-border/40 last:border-0 ${
                       pathname === item.href
                         ? 'text-primary'
-                        : 'text-foreground/70 hover:text-foreground'
+                        : 'text-foreground/80 hover:text-foreground'
                     }`}
                     onClick={() => {
                       setMobileMenuOpen(false);

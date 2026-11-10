@@ -261,8 +261,8 @@ export default function AboutPage() {
         >
           <div className="max-w-3xl">
             <p className="text-primary text-sm tracking-[0.2em] uppercase mb-4 font-bold">Based in</p>
-            <h3 className="text-white text-4xl md:text-6xl font-bold tracking-tight mb-6">Addis Ababa, Ethiopia</h3>
-            <p className="text-white/60 text-lg font-light">Let's create something extraordinary together.</p>
+            <h3 className="text-foreground dark:text-white text-4xl md:text-6xl font-bold tracking-tight mb-6">Addis Ababa, Ethiopia</h3>
+            <p className="text-foreground/60 dark:text-white/60 text-lg font-light">Let's create something extraordinary together.</p>
           </div>
         </motion.div>
       </motion.section>

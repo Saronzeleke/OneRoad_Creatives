@@ -130,9 +130,6 @@ function ReelCard({
       onMouseLeave={onLeave}
       onClick={onPlay}
     >
-      {/* Loading State */}
-      {isLoading && <VideoSkeleton />}
-
       {/* Error State */}
       {isError && (
         <div className="relative aspect-video bg-muted flex items-center justify-center">
@@ -143,10 +140,10 @@ function ReelCard({
         </div>
       )}
 
-      {/* Video Container */}
-      {!isLoading && !isError && (
+      {/* Video Container - Always Show Poster */}
+      {!isError && (
         <div className="relative aspect-video bg-black overflow-hidden">
-          {/* Poster Image */}
+          {/* Poster Image - Always visible, no loading state */}
           <Image
             src={reel.posterUrl}
             alt={reel.title}
@@ -154,6 +151,8 @@ function ReelCard({
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             priority={index === 0}
+            onLoad={onLoad}
+            onError={onError}
           />
 
           {/* Overlay */}

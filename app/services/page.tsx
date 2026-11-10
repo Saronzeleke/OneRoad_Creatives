@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { generateMetadata, seoConfig } from '@/lib/metadata/seo-metadata';
 import { PageLayout } from '@/components/layout/page-layout';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import type { Database } from '@/types/database';
@@ -7,6 +9,8 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { ServiceCard } from '@/components/services/service-card';
 import { HeroServices } from '@/components/services/hero-services';
+
+export const metadata: Metadata = generateMetadata(seoConfig.services);
 
 type Service = Database['public']['Tables']['services']['Row'];
 
@@ -34,28 +38,28 @@ const defaultServices = [
     description: 'Controlled studio environment with bespoke lighting. We build the frame to reveal who you actually are—not what you think a portrait should be.',
     price: 250,
     duration_minutes: 90,
-    image: '/images/patr.jpg',
+    image: '/images/serg.jpg',
   },
   {
     name: 'Event Photography',
     description: 'Presence from first guest to final moments. We blend into your event and emerge with images that prove something remarkable happened here.',
     price: 800,
     duration_minutes: 240,
-    image: '/images/eliana.jpg',
+    image: '/images/event.webp',
   },
   {
     name: 'Corporate Events',
     description: 'Professional coverage for conferences, galas, and team milestones. Branded color grading, edited for impact. Images that reinforce who you are as an organization.',
     price: 1000,
     duration_minutes: 360,
-    image: '/images/dawit.jpg',
+    image: '/images/ashenda.jpg',
   },
   {
     name: 'Graduation & Milestones',
     description: 'Academic achievement deserves cinematic treatment. We capture the significance—the work, the growth, the moment everything changes.',
     price: 600,
     duration_minutes: 180,
-    image: '/images/gra.webp',
+    image: '/images/graduate.webp',
   },
   {
     name: 'Commercial & Brand Photography',

@@ -1,0 +1,14 @@
+# OneRod Creatives - robots.txt
+# Allow all search engines to crawl and index
+
+User-agent: *
+Allow: /
+
+# Disallow admin routes
+Disallow: /admin/
+
+# Sitemap location
+Sitemap: https://onerodcreatives.com/sitemap.xml
+
+# Specific crawl delays to be respectful
+Crawl-delay: 1

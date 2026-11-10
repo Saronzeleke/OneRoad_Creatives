@@ -13,15 +13,14 @@ type TeamMember = Database['public']['Tables']['team_members']['Row'];
 const placeholderTeamMembers: TeamMember[] = [
   {
     id: '1',
-    name: 'Nathan Seyoum',
-    role: 'Founder & Creative Director',
-    bio: 'Visionary filmmaker with 12+ years in cinematic production. Nathan leads creative strategy and brings technical mastery to every project, specializing in visual storytelling.',
-    photo_path: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
-    email: 'nathan@onerod.com',
+    name: 'Serg',
+    role: 'Lead Cinematographer & Producer',
+    bio: 'Senior cinematographer with extensive experience in cinematic production. Serg brings technical mastery and creative vision to every project, specializing in visual storytelling and production excellence.',
+    photo_path: '/images/serg.jpg',
+    email: 'serg@onerod.com',
     social_links: JSON.parse(
       JSON.stringify({
-        linkedin: 'https://linkedin.com/in/nathan-seyoum',
-        instagram: 'https://instagram.com',
+        instagram: 'https://instagram.com/onerod_creative',
       })
     ),
     sort_order: 0,
@@ -31,14 +30,14 @@ const placeholderTeamMembers: TeamMember[] = [
   },
   {
     id: '2',
-    name: 'Yohannes Assefa',
-    role: 'Lead Cinematographer',
-    bio: 'Expert cinematographer with a distinctive eye for composition and lighting. Yohannes specializes in crafting cinematic narratives through video and brings emotion to every frame.',
-    photo_path: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop',
-    email: 'yohannes@onerod.com',
+    name: 'Shmglna',
+    role: 'Senior Photographer & Lighting Specialist',
+    bio: 'Award-winning photographer with expertise in portrait and event photography. Transforms light and shadow into captivating imagery with technical precision and creative vision.',
+    photo_path: '/images/shmglna.jpg',
+    email: 'shmglna@onerod.com',
     social_links: JSON.parse(
       JSON.stringify({
-        instagram: 'https://instagram.com',
+        instagram: 'https://instagram.com/onerod_creative',
       })
     ),
     sort_order: 1,
@@ -48,14 +47,14 @@ const placeholderTeamMembers: TeamMember[] = [
   },
   {
     id: '3',
-    name: 'Lidna Kebede',
-    role: 'Production Manager & Editor',
-    bio: 'Meticulous production specialist ensuring precision at every stage. Lidna coordinates complex shoots, manages timelines, and leads post-production to deliver flawless final deliverables.',
-    photo_path: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop',
-    email: 'lidna@onerod.com',
+    name: 'Eliana',
+    role: 'Creative Director & Editor',
+    bio: 'Meticulous creative specialist ensuring precision at every stage. Coordinates complex shoots, manages creative direction, and leads post-production to deliver flawless final deliverables.',
+    photo_path: '/images/shmglna.jpg',
+    email: 'eliana@onerod.com',
     social_links: JSON.parse(
       JSON.stringify({
-        linkedin: 'https://linkedin.com/in/lidna-kebede',
+        instagram: 'https://instagram.com/onerod_creative',
       })
     ),
     sort_order: 2,
@@ -65,14 +64,14 @@ const placeholderTeamMembers: TeamMember[] = [
   },
   {
     id: '4',
-    name: 'Eliana Williams',
-    role: 'Senior Photographer & Lighting Specialist',
-    bio: 'Award-winning photographer with expertise in portrait and event photography. Eliana brings technical precision and creative vision, transforming light and shadow into captivating imagery.',
-    photo_path: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop',
-    email: 'eliana@onerod.com',
+    name: 'Dawit',
+    role: 'Production Manager & Technical Director',
+    bio: 'Expert production specialist with deep technical knowledge across all aspects of production. Ensures seamless execution, manages timelines, and optimizes all technical requirements for project success.',
+    photo_path: '/images/serg.jpg',
+    email: 'dawit@onerod.com',
     social_links: JSON.parse(
       JSON.stringify({
-        instagram: 'https://instagram.com',
+        instagram: 'https://instagram.com/onerod_creative',
       })
     ),
     sort_order: 3,
@@ -170,7 +169,7 @@ export default function TeamPage() {
                               href={url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-2.5 rounded-lg bg-white/20 hover:bg-primary text-white backdrop-blur-sm transition-all duration-200 hover:scale-110"
+                              className="p-2.5 rounded-lg bg-foreground/10 dark:bg-white/20 hover:bg-primary text-foreground dark:text-white backdrop-blur-sm transition-all duration-200 hover:scale-110"
                               title={platform.charAt(0).toUpperCase() + platform.slice(1)}
                               aria-label={`${member.name}'s ${platform}`}
                             >

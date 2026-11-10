@@ -3,12 +3,15 @@
 import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
 import { FeaturedReels, type VideoReel } from '@/components/video/featured-reels';
+import { TestimonialsSection } from '@/components/testimonials/testimonials-section';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Camera, Sparkles, Users, ArrowRight, Play, Aperture, Video, Images } from 'lucide-react';
+import { Camera, Sparkles, Users, ArrowRight, Play, Aperture, Video, Images, Star } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { getFeaturedVideos } from '@/lib/video/video-manager';
+import { getFeaturedTestimonials } from '@/lib/testimonials/testimonials-manager';
+import type { Testimonial } from '@/lib/testimonials/testimonials-manager';
 
 const fadeUp: any = {
   hidden: { opacity: 0, y: 30 },
@@ -26,15 +29,15 @@ const featuredReels: VideoReel[] = [
     title: 'Wedding Highlights Reel',
     description: 'Cinematic capture of love and celebration',
     videoUrl: '/videos/wedd.mp4',
-    posterUrl: '/images/3.jpg',
+    posterUrl: '/images/musilm_wedding_cover.jpg',
     category: 'Wedding',
   },
   {
     id: 'reel-2',
     title: 'Event Showreel',
     description: 'Professional event coverage and moments',
-    videoUrl: '/videos/showreel.mp4',
-    posterUrl: '/images/showreel.webp',
+    videoUrl: '/videos/videoshoot.mp4',
+    posterUrl: '/images/event.webp',
     category: 'Event',
   },
   {
@@ -42,22 +45,24 @@ const featuredReels: VideoReel[] = [
     title: 'Graduation Celebration',
     description: 'Capturing academic achievement and joy',
     videoUrl: '/videos/graduation.mp4',
-    posterUrl: '/images/gra.webp',
+    posterUrl: '/images/graduate.webp',
     category: 'Graduation',
   },
 ];
 
 export default function Home() {
   const [dynamicReels, setDynamicReels] = useState<VideoReel[]>(featuredReels);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Fetch featured videos from database
-    const loadFeaturedVideos = async () => {
-      const result = await getFeaturedVideos(3);
-      if (result.success && result.data && result.data.length > 0) {
+    // Fetch featured videos and testimonials from database/managers
+    const loadContent = async () => {
+      // Fetch featured videos
+      const videosResult = await getFeaturedVideos(3);
+      if (videosResult.success && videosResult.data && videosResult.data.length > 0) {
         // Convert database items to VideoReel format
-        const reels = (result.data as any[]).map((item: any) => ({
+        const reels = (videosResult.data as any[]).map((item: any) => ({
           id: item.id,
           title: item.title,
           description: item.description || '',
@@ -67,17 +72,24 @@ export default function Home() {
         }));
         setDynamicReels(reels);
       }
+
+      // Fetch featured testimonials
+      const testimonialsResult = await getFeaturedTestimonials(3);
+      if (testimonialsResult.success && testimonialsResult.data) {
+        setTestimonials(testimonialsResult.data);
+      }
+
       setIsLoading(false);
     };
 
-    loadFeaturedVideos();
+    loadContent();
   }, []);
 
   return (
     <PageLayout>
       {/* ── Hero ───────────────────────────────────────────── */}
       <section className="relative flex min-h-[100vh] items-center justify-center overflow-hidden">
-        
+
         {/* Background Video */}
         <div className="absolute inset-0 z-0">
           <video
@@ -90,7 +102,7 @@ export default function Home() {
           >
             <source src="/videos/back.mp4" type="video/mp4" />
           </video>
-          
+
           {/* Deep, moody overlays */}
           <div className="absolute inset-0 bg-[#050505]/75" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/40" />
@@ -103,7 +115,7 @@ export default function Home() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-8 flex justify-center"
           >
-            <span className="label-pill bg-white/5 border-white/10 text-white backdrop-blur-md">
+            <span className="label-pill bg-foreground/10 dark:bg-white/5 border-foreground/20 dark:border-white/10 text-foreground dark:text-white backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse mr-2" />
               Photography & Film Studio
             </span>
@@ -114,19 +126,18 @@ export default function Home() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mb-8 text-6xl font-serif tracking-tight text-white md:text-8xl lg:text-[100px] leading-[1.15] text-balance"
+            className="mb-8 text-6xl font-serif tracking-tight text-foreground dark:text-white md:text-8xl lg:text-[100px] leading-[1.15] text-balance"
           >
             Every frame tells a story. <br />
             <span className="text-primary italic pr-2">Make yours unforgettable.</span>
           </motion.h1>
 
-          {/* FIXED: Properly closed the motion.p tag here */}
           <motion.p
             custom={0.5}
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mb-12 mx-auto max-w-xl text-lg text-white/70 md:text-xl font-light leading-relaxed"
+            className="mb-12 mx-auto max-w-xl text-lg text-foreground/70 dark:text-white/70 md:text-xl font-light leading-relaxed"
           >
             We create striking photos and films for people, events, and brands worth remembering.
           </motion.p>
@@ -151,7 +162,7 @@ export default function Home() {
               asChild
               variant="outline"
               size="lg"
-              className="border-white/20 text-white bg-transparent hover:bg-white/10 hover:border-white/40 backdrop-blur-sm h-14 px-10 text-sm font-bold tracking-widest uppercase transition-all duration-300 w-full sm:w-auto"
+              className="border-foreground/20 dark:border-white/20 text-foreground dark:text-white bg-transparent hover:bg-foreground/10 dark:hover:bg-white/10 hover:border-foreground/40 dark:hover:border-white/40 backdrop-blur-sm h-14 px-10 text-sm font-bold tracking-widest uppercase transition-all duration-300 w-full sm:w-auto"
             >
               <Link href="/portfolio">View Portfolio</Link>
             </Button>
@@ -165,8 +176,8 @@ export default function Home() {
           transition={{ delay: 1.5, duration: 1 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
         >
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/30">Scroll</span>
-          <div className="h-12 w-px bg-gradient-to-b from-white/30 to-transparent" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-foreground/30 dark:text-white/30">Scroll</span>
+          <div className="h-12 w-px bg-gradient-to-b from-foreground/30 dark:from-white/30 to-transparent" />
         </motion.div>
       </section>
 
@@ -183,8 +194,8 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="mb-20 text-center"
           >
-            <span className="label-pill mb-5 inline-flex bg-white/5 border-white/10 text-white">The ONEROAD Standard</span>
-            <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">
+            <span className="label-pill mb-5 inline-flex bg-foreground/10 dark:bg-white/5 border-foreground/20 dark:border-white/10 text-foreground dark:text-white">The ONEROAD Standard</span>
+            <h2 className="text-4xl font-bold tracking-tight text-foreground dark:text-white md:text-5xl">
               Precision. Intention. Artistry.
             </h2>
           </motion.div>
@@ -218,8 +229,8 @@ export default function Home() {
                 <div className="mb-6">
                   <feature.icon className="h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-white tracking-tight">{feature.title}</h3>
-                <p className="text-sm text-white/70 leading-relaxed font-light">{feature.description}</p>
+                <h3 className="mb-3 text-xl font-bold text-foreground dark:text-white tracking-tight">{feature.title}</h3>
+                <p className="text-sm text-foreground/70 dark:text-white/70 leading-relaxed font-light">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -246,7 +257,7 @@ export default function Home() {
               href="/services"
               className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
             >
-             See All Services
+              See All Services
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>
@@ -264,28 +275,28 @@ export default function Home() {
                 id: 'service-2',
                 title: 'Portraiture',
                 description: 'Professional portraits that reveal personality with precision lighting and composition.',
-                image: '/images/patr.jpg',
+                image: '/images/serg.jpg',
                 tag: 'Portrait',
               },
               {
                 id: 'service-3',
                 title: 'Events',
                 description: 'Comprehensive event coverage from intimate gatherings to grand celebrations.',
-                image: '/images/eliana.jpg',
+                image: '/images/event.webp',
                 tag: 'Event',
               },
               {
                 id: 'service-4',
                 title: 'Corporate',
                 description: 'Professional photography for corporate events, conferences, and team experiences.',
-                image: '/images/dawit.jpg',
+                image: '/images/ashenda.jpg',
                 tag: 'Corporate',
               },
-               {
+              {
                 id: 'service-5',
                 title: 'Graduation',
                 description: 'Cinematic capture of academic milestones and celebratory moments.',
-                image: '/images/gra.webp',
+                image: '/images/graduate.webp',
                 tag: 'Graduation',
               },
               {
@@ -316,14 +327,14 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent opacity-90 group-hover:opacity-80 transition-opacity duration-500" />
 
                 <div className="absolute top-6 left-6 z-10">
-                  <span className="px-3 py-1 bg-black/50 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">
+                  <span className="px-3 py-1 bg-black/50 backdrop-blur-md border border-foreground/20 dark:border-white/20 text-foreground dark:text-white text-[10px] font-bold uppercase tracking-widest rounded-sm">
                     {service.tag}
                   </span>
                 </div>
-                
+
                 <div className="absolute bottom-0 left-0 right-0 p-8 z-10 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="mb-2 text-2xl font-bold text-white tracking-tight">{service.title}</h3>
-                  <p className="text-sm text-white/60 leading-relaxed font-light mb-4">{service.description}</p>
+                  <h3 className="mb-2 text-2xl font-bold text-foreground dark:text-white tracking-tight">{service.title}</h3>
+                  <p className="text-sm text-foreground/60 dark:text-white/60 leading-relaxed font-light mb-4">{service.description}</p>
                   <div className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
                     Explore <ArrowRight className="h-3.5 w-3.5" />
                   </div>
@@ -333,6 +344,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Client Testimonials ────────────────────────────── */}
+      {testimonials.length > 0 && <TestimonialsSection testimonials={testimonials} featured />}
 
       {/* ── Featured Reels (Video Showcase) ────────────────── */}
       <section className="py-32 relative overflow-hidden bg-[#0a0a0a]">
@@ -344,11 +358,11 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="mb-16 text-center"
           >
-            <span className="label-pill mb-5 inline-flex">Featured Work</span>
-            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl mb-4">
+            <span className="label-pill mb-5 inline-flex bg-primary/20 border-primary/40">Featured Work</span>
+            <h2 className="text-4xl font-bold tracking-tight text-foreground dark:text-white md:text-5xl mb-4">
               See Our Work in Motion
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-foreground/70 dark:text-white/70 max-w-2xl mx-auto text-lg leading-relaxed font-light">
               Cinematic photos and films that capture every precious moment.
             </p>
           </motion.div>
@@ -370,11 +384,11 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="label-pill bg-white/5 border-white/10 text-white mb-6 inline-flex">Motion</span>
-              <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl mb-6 text-balance leading-[1.1]">
+              <span className="label-pill bg-foreground/10 dark:bg-white/5 border-foreground/20 dark:border-white/10 text-foreground dark:text-white mb-6 inline-flex">Motion</span>
+              <h2 className="text-4xl font-bold tracking-tight text-foreground dark:text-white md:text-5xl mb-6 text-balance leading-[1.1]">
                 Emotion in <br/> <span className="text-gradient font-serif italic">Motion.</span>
               </h2>
-              <p className="text-white/50 leading-relaxed mb-10 max-w-md font-light text-lg">
+              <p className="text-foreground/50 dark:text-white/50 leading-relaxed mb-10 max-w-md font-light text-lg">
                 From the first shot to the final edit, we create films that capture atmosphere, emotion, and detail.
               </p>
               <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 text-sm font-bold uppercase tracking-widest">
@@ -400,8 +414,8 @@ export default function Home() {
                 className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-70 group-hover:opacity-90"
               />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="play-glow flex h-20 w-20 items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-white/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20 group-hover:border-primary">
-                  <Play className="h-8 w-8 text-white fill-white ml-1 group-hover:text-primary transition-colors" />
+                <div className="play-glow flex h-20 w-20 items-center justify-center rounded-full bg-black/40 backdrop-blur-md border border-foreground/20 dark:border-white/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20 group-hover:border-primary">
+                  <Play className="h-8 w-8 text-foreground dark:text-white fill-foreground dark:fill-white ml-1 group-hover:text-primary transition-colors" />
                 </div>
               </div>
             </motion.div>
@@ -417,7 +431,7 @@ export default function Home() {
             alt="Photography studio background"
             fill
             sizes="100vw"
-            loading="lazy"
+            loading="eager"
             className="object-cover"
           />
           <div className="absolute inset-0 bg-[#050505]/85" />
@@ -430,10 +444,10 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="mb-6 text-5xl font-bold tracking-tighter text-white md:text-7xl text-balance">
+            <h2 className="mb-6 text-5xl font-bold tracking-tighter text-foreground dark:text-white md:text-7xl text-balance">
               Let's Make Something <br/> <span className="text-gradient font-serif italic">Worth Remembering.</span>
             </h2>
-            <p className="mb-12 text-white/50 max-w-md mx-auto text-lg font-light">
+            <p className="mb-12 text-foreground/50 dark:text-white/50 max-w-md mx-auto text-lg font-light">
               Tell us what you have in mind. We'll help turn your idea into unforgettable photos or film.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -450,7 +464,7 @@ export default function Home() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white/20 text-white bg-transparent hover:bg-white/10 hover:border-white/40 h-14 px-10 text-sm font-bold uppercase tracking-widest"
+                className="border-foreground/20 dark:border-white/20 text-foreground dark:text-white bg-transparent hover:bg-foreground/10 dark:hover:bg-white/10 hover:border-foreground/40 dark:hover:border-white/40 h-14 px-10 text-sm font-bold uppercase tracking-widest"
               >
                 <Link href="/contact">Contact Us</Link>
               </Button>
