@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, X, Volume2, VolumeX, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
@@ -119,6 +120,21 @@ function ReelCard({
   onLoad,
   onError,
 }: ReelCardProps) {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    if (videoRef.current) {
+      if (isHovered) {
+        videoRef.current.play().catch(() => {
+          // Autoplay might fail due to browser policies - that's ok
+        });
+      } else {
+        videoRef.current.pause();
+        videoRef.current.currentTime = 0;
+      }
+    }
+  }, [isHovered]);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -143,16 +159,27 @@ function ReelCard({
       {/* Video Container - Always Show Poster */}
       {!isError && (
         <div className="relative aspect-video bg-black overflow-hidden">
-          {/* Poster Image - Always visible, no loading state */}
-          <Image
-            src={reel.posterUrl}
-            alt={reel.title}
-            fill
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            priority={index === 0}
-            onLoad={onLoad}
-            onError={onError}
+          {/* Poster Image - Only render if provided */}
+          {reel.posterUrl && (
+            <Image
+              src={reel.posterUrl}
+              alt={reel.title}
+              fill
+              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 absolute inset-0"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              priority={index === 0}
+              onLoad={onLoad}
+              onError={onError}
+            />
+          )}
+
+          {/* Hidden video for hover autoplay */}
+          <video
+            ref={videoRef}
+            src={reel.videoUrl}
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           />
 
           {/* Overlay */}

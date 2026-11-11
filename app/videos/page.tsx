@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Play, Film, Zap } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
+import React from 'react';
 import type { Variants } from 'framer-motion';
 
 // Video portfolio organized by type
@@ -15,12 +16,82 @@ const SHOWREEL = {
   title: 'Professional Showreel',
   description: 'Our best creative work. 3 minutes of cinematic excellence.',
   videoPath: '/videos/videoshoot.mp4',
-  posterPath: '/images/event.webp',
+  posterPath: '',
   duration: '3:00',
   featured: true,
 };
 
 const VIDEO_CATEGORIES = [
+  {
+    category: 'Commercial & Product',
+    description: 'High-impact product and commercial videography showcasing brands and products',
+    icon: '🎯',
+    videos: [
+      {
+        id: 'hema-1',
+        title: 'Hema Burger Commercial',
+        description: 'Product showcase - professional commercial videography',
+        videoPath: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/Hema burger-.mp4',
+        posterPath: '/images/chef.jpg',
+        duration: '0:30',
+      },
+      {
+        id: 'hema-2',
+        title: 'Hema Sandwich Commercial',
+        description: 'Product showcase - commercial food videography',
+        videoPath: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/Hema sandwich .mp4',
+        posterPath: '/images/chef.jpg',
+        duration: '0:30',
+      },
+    ],
+  },
+  {
+    category: 'Social Media & Reels',
+    description: 'Professional short-form content designed for social platforms and digital engagement',
+    icon: '📱',
+    videos: [
+      {
+        id: 'social-1',
+        title: 'Real Estate Video',
+        description: 'Professional property showcase content',
+        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/REALSTATE_VIDEO.mp4',
+        posterPath: '',
+        duration: '1:15',
+      },
+      {
+        id: 'social-2',
+        title: 'Social Media Reel 1',
+        description: 'Professional social content creation',
+        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/socialmedia.mp4',
+        posterPath: '',
+        duration: '0:45',
+      },
+      {
+        id: 'social-3',
+        title: 'Professional Showreel Alt',
+        description: 'Alternative showreel for digital platforms',
+        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_t.mp4',
+        posterPath: '',
+        duration: '2:30',
+      },
+      {
+        id: 'social-4',
+        title: 'Hadas Video',
+        description: 'Specialized content creation',
+        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/6(hadas.mp4',
+        posterPath: '',
+        duration: '1:50',
+      },
+      {
+        id: 'social-5',
+        title: 'Content Video 1',
+        description: 'Digital engagement content',
+        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/1.mp4',
+        posterPath: '',
+        duration: '1:05',
+      },
+    ],
+  },
   {
     category: 'Weddings',
     description: 'Cinematic wedding films capturing love and celebration',
@@ -31,16 +102,24 @@ const VIDEO_CATEGORIES = [
         title: 'Wedding Celebration',
         description: 'Complete documentary-style coverage',
         videoPath: '/videos/wedd.mp4',
-        posterPath: '/images/wedding.jpg',
+        posterPath: '/images/Ortodox_wedding.webp',
         duration: '4:32',
       },
       {
         id: '2',
-        title: 'Muslim Wedding Part 2',
+        title: 'Muslim Wedding Celebration',
         description: 'Cultural ceremony + reception highlights',
-        videoPath: '/videos/muslim_weddin2.mp4',
+        videoPath: '/videos/musilm_wedding.mp4',
         posterPath: '/images/musilm_wedding_cover.jpg',
         duration: '5:15',
+      },
+      {
+        id: '2a',
+        title: 'Muslim Wedding Part 2',
+        description: 'Extended wedding coverage and details',
+        videoPath: '/videos/muslim_weddin2.mp4',
+        posterPath: '/images/musilm_wedding_cover.jpg',
+        duration: '4:45',
       },
     ],
   },
@@ -58,21 +137,6 @@ const VIDEO_CATEGORIES = [
         duration: '3:45',
       },
       {
-        id: '5',
-        title: 'Event Highlight Reel',
-        description: 'Professional corporate event montage',
-        videoPath: '/videos/back.mp4',
-        posterPath: '/images/event.webp',
-        duration: '3:20',
-      },
-    ],
-  },
-  {
-    category: 'Cultural Events',
-    description: 'Celebration of tradition and cultural heritage',
-    icon: '🎭',
-    videos: [
-      {
         id: '4',
         title: 'Ashenda Traditional Event',
         description: 'Ethiopian cultural celebration documentation',
@@ -81,12 +145,66 @@ const VIDEO_CATEGORIES = [
         duration: '5:12',
       },
       {
+        id: '5',
+        title: 'Baptism Ceremony',
+        description: 'Sacred ceremony documentation',
+        videoPath: '/videos/baptzing.mp4',
+        posterPath: '/images/baptz1.webp',
+        duration: '4:20',
+      },
+      {
         id: '6',
+        title: 'Event Highlights',
+        description: 'Professional corporate event montage',
+        videoPath: '/videos/back.mp4',
+        posterPath: '',
+        duration: '3:20',
+      },
+    ],
+  },
+  {
+    category: 'Cultural & Music',
+    description: 'Celebration of tradition, heritage, and artistic expression',
+    icon: '🎭',
+    videos: [
+      {
+        id: '7',
         title: 'Melse Ceremony',
         description: 'Traditional Ethiopian ceremony',
         videoPath: '/videos/Melse.mp4',
         posterPath: '/images/mels_cover.webp',
         duration: '6:20',
+      },
+      {
+        id: '8',
+        title: 'Shmglna Event',
+        description: 'Cultural celebration documentation',
+        videoPath: '/videos/shmglna.mp4',
+        posterPath: '/images/shmglna.jpg',
+        duration: '5:30',
+      },
+      {
+        id: '9',
+        title: 'ACSIS Haile Grand Recap',
+        description: 'Major event highlights and moments',
+        videoPath: '/videos/ACSIS HAILE GRAND RECAP.mp4',
+        posterPath: '/images/event2.webp',
+        duration: '7:15',
+      },
+    ],
+  },
+  {
+    category: 'Professional Showreels',
+    description: 'Our best creative work and portfolio highlights',
+    icon: '⭐',
+    videos: [
+      {
+        id: '10',
+        title: 'Professional Showreel',
+        description: 'Best work highlights and cinematic excellence',
+        videoPath: '/videos/showreel.mp4',
+        posterPath: '',
+        duration: '3:45',
       },
     ],
   },
@@ -140,14 +258,36 @@ export default function VideosPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
             className="relative aspect-video rounded-2xl overflow-hidden border border-border/40 shadow-2xl bg-black/40 backdrop-blur-sm group"
+            onMouseEnter={() => {
+              const videoEl = document.getElementById('showreel-video') as HTMLVideoElement;
+              if (videoEl) videoEl.play().catch(() => {});
+            }}
+            onMouseLeave={() => {
+              const videoEl = document.getElementById('showreel-video') as HTMLVideoElement;
+              if (videoEl) {
+                videoEl.pause();
+                videoEl.currentTime = 0;
+              }
+            }}
           >
-            {/* Poster Image */}
-            <Image
-              src={SHOWREEL.posterPath}
-              alt={SHOWREEL.title}
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              priority
+            {/* Poster Image - Only render if provided */}
+            {SHOWREEL.posterPath && (
+              <Image
+                src={SHOWREEL.posterPath}
+                alt={SHOWREEL.title}
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out absolute inset-0"
+                priority
+              />
+            )}
+
+            {/* Autoplay Video on Hover */}
+            <video
+              id="showreel-video"
+              src={SHOWREEL.videoPath}
+              muted
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
 
             {/* Dark Gradient Overlay */}
@@ -155,7 +295,7 @@ export default function VideosPage() {
 
             {/* Play Button */}
             <motion.div
-              className="absolute inset-0 flex items-center justify-center"
+              className="absolute inset-0 flex items-center justify-center z-10"
               whileHover={{ scale: 1.08 }}
             >
               <button
@@ -167,7 +307,7 @@ export default function VideosPage() {
             </motion.div>
 
             {/* Info Overlay */}
-            <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
+            <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent translate-y-8 group-hover:translate-y-0 transition-transform duration-500 z-10">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2">Featured Showreel</p>
@@ -360,12 +500,12 @@ export default function VideosPage() {
               Let's create something unforgettable. Professional videography for weddings, events, and your most important moments.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 h-14 px-10 gap-2">
-                <Link href="/book">
-                  <Zap className="h-5 w-5" />
-                  Book Now
-                </Link>
-              </Button>
+            <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest">
+              <Link href="/book">
+                <Zap className="h-5 w-5" />
+                Book Now
+              </Link>
+            </Button>
               <Button
                 asChild
                 size="lg"
@@ -389,6 +529,24 @@ export default function VideosPage() {
 
 /* ──────────────────────────────────── Video Card Component ──────────────────────────────── */
 function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay: () => void }) {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isHovered, setIsHovered] = React.useState(false);
+
+  React.useEffect(() => {
+    if (videoRef.current) {
+      if (isHovered) {
+        // Play video on hover - muted for autoplay
+        videoRef.current.play().catch(() => {
+          // Silently handle autoplay restrictions
+        });
+      } else {
+        // Reset on leave
+        videoRef.current.pause();
+        videoRef.current.currentTime = 0;
+      }
+    }
+  }, [isHovered]);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -396,14 +554,27 @@ function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
       onClick={onPlay}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       className="group relative aspect-video rounded-lg overflow-hidden border border-border/30 hover:border-primary/50 bg-muted cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
     >
-      {/* Poster */}
-      <Image
-        src={video.posterPath}
-        alt={video.title}
-        fill
-        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+      {/* Poster - Only render if provided */}
+      {video.posterPath && (
+        <Image
+          src={video.posterPath}
+          alt={video.title}
+          fill
+          className="object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 ease-out"
+        />
+      )}
+
+      {/* Autoplay Video - Overlays poster on hover */}
+      <video
+        ref={videoRef}
+        src={video.videoPath}
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       />
 
       {/* Dark Overlay */}
@@ -417,7 +588,7 @@ function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay
       </div>
 
       {/* Info */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+      <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 z-10">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h4 className="font-semibold text-white text-sm leading-tight">{video.title}</h4>

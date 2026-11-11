@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     // STEP 4: Send email to studio
     const inquiryEmail = await sendEmail({
-      to: process.env.EMAIL_STUDIO_ADDRESS || 'amanuelendashaw75@gmail.com',
+      to: process.env.EMAIL_STUDIO_ADDRESS || 'oneroadfilms1@gmail.com',
       subject: `New Inquiry: ${data?.service || 'General'} - ${data?.name}`,
       html: generateInquiryEmailTemplate({
         clientName: data?.name || '',

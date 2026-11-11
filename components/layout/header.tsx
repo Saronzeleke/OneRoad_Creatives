@@ -26,7 +26,6 @@ export function Header() {
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Videos', href: '/videos' },
     { name: 'Services', href: '/services' },
-    { name: 'Team', href: '/team' },
     { name: 'Collaborators', href: '/collaborators' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
@@ -52,7 +51,6 @@ export function Header() {
         {/* ── Logo ─────────────────────────────────────────── */}
         <Link href="/" className="group flex items-center focus:outline-none">
           {/* 
-            IMPORTANT: Save your uploaded logo as `oneroad-logo.png` inside your `public/images/` folder.
             If you use the black-background version, the transparent background of your PNG will blend seamlessly.
           */}
           <Image

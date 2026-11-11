@@ -209,7 +209,7 @@ export default function BookPage() {
             <p className="mb-8 text-lg text-muted-foreground leading-relaxed">
               Thank you for choosing OneRod Creatives. We've received your booking inquiry and will review your project details. Our team will be in touch within 24 hours to confirm availability and discuss your vision.
             </p>
-            <Button asChild className="bg-primary hover:bg-primary/90 h-12 px-8">
+            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest">
               <a href="/">Return Home</a>
             </Button>
           </motion.div>

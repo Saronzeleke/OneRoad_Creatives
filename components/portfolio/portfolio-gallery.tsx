@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, X, ZoomIn, AlertCircle, Film } from 'lucide-react';
@@ -148,7 +149,7 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
   );
 }
 
-/* -------------------- Helper Functions -------------------- */
+/* Helper Functions */
 
 function getMediaPath(item: PortfolioItem): string {
   return item.media_path || item.image_path || '';
@@ -183,7 +184,7 @@ function isVideo(item: PortfolioItem): boolean {
   );
 }
 
-/* -------------------- Category Button -------------------- */
+/* Category Button */
 
 function CategoryButton({
   category,
@@ -220,7 +221,7 @@ function CategoryButton({
   );
 }
 
-/* -------------------- Portfolio Card -------------------- */
+/*  Portfolio Card */
 
 function PortfolioCard({
   item,
@@ -236,6 +237,24 @@ function PortfolioCard({
   const posterPath = getPosterPath(item);
   const [mediaError, setMediaError] = useState(false);
   const [imageLoading, setImageLoading] = useState(index !== 0);
+  const [isHovered, setIsHovered] = useState(false);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  // Hover autoplay effect for videos
+  React.useEffect(() => {
+    if (videoRef.current && isVideoItem) {
+      if (isHovered) {
+        // Play video on hover - muted for autoplay compatibility
+        videoRef.current.play().catch(() => {
+          // Silently handle autoplay restrictions
+        });
+      } else {
+        // Reset on leave
+        videoRef.current.pause();
+        videoRef.current.currentTime = 0;
+      }
+    }
+  }, [isHovered, isVideoItem]);
 
   if (!mediaPath) {
     return (
@@ -259,6 +278,8 @@ function PortfolioCard({
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="card-luxury group relative overflow-hidden cursor-pointer h-full"
       onClick={onOpen}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {/* Video aspect ratio 16:9, Image aspect ratio 1:1 */}
       <div className={`relative overflow-hidden bg-secondary ${isVideoItem ? 'aspect-video' : 'aspect-square'}`}>
@@ -272,7 +293,7 @@ function PortfolioCard({
                 src={posterPath}
                 alt={item.alt_text || item.title}
                 fill
-                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
+                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 absolute inset-0"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 66vw"
                 loading={index === 0 ? 'eager' : 'lazy'}
               />
@@ -284,11 +305,20 @@ function PortfolioCard({
                 </div>
               </div>
             )}
+
+            {/* Autoplay video overlay on hover */}
+            <video
+              ref={videoRef}
+              src={mediaPath}
+              muted
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            />
             
             {/* Video overlay play button */}
             {posterPath && !mediaError && (
               <motion.div 
-                className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
                 whileHover={{ scale: 1.05 }}
               >
                 <motion.div 
@@ -330,7 +360,7 @@ function PortfolioCard({
         {/* Video indicator badge */}
         {isVideoItem && (
           <motion.div 
-            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
             initial={{ opacity: 0, scale: 0.8 }}
             whileHover={{ opacity: 1, scale: 1 }}
           >
@@ -343,7 +373,7 @@ function PortfolioCard({
         {/* Zoom icon for photos */}
         {!isVideoItem && (
           <motion.div 
-            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
             initial={{ opacity: 0, scale: 0.8 }}
             whileHover={{ opacity: 1, scale: 1 }}
           >
@@ -372,7 +402,7 @@ function PortfolioCard({
   );
 }
 
-/* -------------------- Lightbox -------------------- */
+/*  Lightbox */
 
 function LightboxModal({
   item,

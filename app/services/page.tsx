@@ -79,6 +79,39 @@ export default async function ServicesPage() {
       {/* Hero Section - Redesigned with Visual Interest */}
       <HeroServices />
 
+      {/* Services List - Stylized */}
+      <section className="py-32 bg-background">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="mb-16 text-center">
+              <span className="label-pill mb-6 inline-flex">Our Services</span>
+              <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-6 text-balance">
+                What We <span className="text-gradient">Offer</span>
+              </h2>
+            </div>
+
+            <div className="space-y-6 text-center">
+              {[
+                'CONTENT AND PRODUCTION',
+                'COMMERCIAL AND CORPORATE FILM PRODUCTION',
+                'COMMERCIAL AND CORPORATE VIDEO PRODUCTION',
+                'PHOTOGRAPHY AND CREATIVE DIRECTION',
+                'DOCUMENTARIES AND VIDEO PRODUCTION',
+              ].map((service) => (
+                <div
+                  key={service}
+                  className="py-4 border-b border-border/40 last:border-0"
+                >
+                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground hover:text-primary transition-colors duration-300">
+                    {service}
+                  </h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Services Grid */}
       <section className="py-32 bg-muted" id="services-grid">
         <div className="container mx-auto px-6">
@@ -94,7 +127,7 @@ export default async function ServicesPage() {
             <p className="text-muted-foreground mb-8 text-lg max-w-2xl mx-auto">
               Need something custom? We tailor packages to your vision.
             </p>
-            <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10">
+            <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest">
               <Link href="/contact">
                 Discuss Your Project
                 <ArrowRight className="ml-2 h-5 w-5" />

@@ -17,8 +17,8 @@ export function Footer() {
   ];
 
   const contact = [
-    { icon: Mail, label: 'Email', value: 'amanuelendashaw75@gmail.com', href: 'mailto:amanuelendashaw75@gmail.com' },
-    { icon: Phone, label: 'Phone', value: '+251 93 115 3813', href: 'tel:+251931153813' },
+    { icon: Mail, label: 'Email', value: 'oneroadfilms1@gmail.com', href: 'mailto:oneroadfilms1@gmail.com' },
+    { icon: Phone, label: 'Phone', value: '+251 9 31 15 38 13', href: 'tel:+251931153813' },
     { icon: MapPin, label: 'Location', value: 'Addis Ababa, Ethiopia', href: '#' },
   ];
 
@@ -45,11 +45,11 @@ export function Footer() {
               </div>
               <span className="text-lg font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
                 ONEROAD
-                <span className="font-light text-muted-foreground/80"> CREATIVES</span>
+                <span className="font-light text-foreground/90"> CREATIVES</span>
               </span>
             </Link>
             
-            <p className="text-base text-foreground/75 dark:text-muted-foreground leading-relaxed mb-2">
+            <p className="text-base text-foreground/90 dark:text-foreground/85 leading-relaxed mb-2">
               We capture stories with precision, craft visuals with intention.
             </p>
             {/* <p className="text-sm text-muted-foreground/70 mb-8">
@@ -80,7 +80,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-foreground/80">Navigate</h4>
+            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-foreground/95">Navigate</h4>
             <ul className="space-y-3">
               {links.map((link) => (
                 <li key={link.href}>
@@ -104,7 +104,7 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-foreground/80">Get in Touch</h4>
+            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-foreground/95">Get in Touch</h4>
             <div className="space-y-4">
               {contact.map((item) => (
                 <a
@@ -116,7 +116,7 @@ export function Footer() {
                     <item.icon className="h-4 w-4 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-xs font-semibold text-muted-foreground/70 uppercase tracking-wide">{item.label}</p>
+                    <p className="text-xs font-semibold text-foreground/85 uppercase tracking-wide">{item.label}</p>
                     <p className="text-sm text-foreground group-hover:text-primary transition-colors">{item.value}</p>
                   </div>
                 </a>
@@ -131,7 +131,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
           <motion.p 
-            className="text-xs text-muted-foreground/60 font-medium"
+            className="text-xs text-foreground/75 font-medium"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -140,7 +140,7 @@ export function Footer() {
             &copy; {currentYear} ONEROAD CREATIVES.
           </motion.p>
           <motion.div 
-            className="flex items-center gap-6 text-xs text-muted-foreground/60"
+            className="flex items-center gap-6 text-xs text-foreground/75"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

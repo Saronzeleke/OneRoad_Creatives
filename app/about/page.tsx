@@ -26,14 +26,26 @@ export default function AboutPage() {
                 We don't just take photos. <br className="hidden lg:block" />
                 <span className="text-gradient">We direct memories.</span>
               </h1>
-              <p className="mb-5 text-muted-foreground leading-relaxed text-lg font-light">
+              <motion.p 
+                className="mb-5 text-muted-foreground leading-relaxed text-lg font-light"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2, duration: 0.6 }}
+              >
                 We believe a single frame can hold a universe of emotion. We don't chase trends—we craft timeless visual narratives.
-              </p>
-              <p className="text-muted-foreground leading-relaxed font-light">
+              </motion.p>
+              <motion.p 
+                className="text-muted-foreground leading-relaxed font-light"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3, duration: 0.6 }}
+              >
                 From cinematic weddings to intimate portraits, we blend technical mastery with obsessive storytelling.
-              </p>
+              </motion.p>
               <div className="mt-10 flex flex-wrap gap-4">
-                <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow-primary-sm transition-all duration-300 h-12 px-8 font-semibold tracking-wide">
+                <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow-primary-sm transition-all duration-300 h-14 px-10 text-sm font-bold uppercase tracking-widest">
                   <Link href="/contact">
                     Book Your Session
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -107,17 +119,22 @@ export default function AboutPage() {
       {/* ── Mission & Vision ──────────────────────────────── */}
       <section className="py-32 bg-muted">
         <div className="container mx-auto px-6">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-3">
             {[
               {
                 icon: Target,
                 title: 'Our Mission',
-                description: 'To immortalize moments with precision. Photography and film that does not just document - it elevates.',
+                description: 'To push creative boundaries and redefine visual storytelling, we aim to produce bold, original, and impactful content that captivates audiences and elevates brands. Our goal is to understand our clients\' visions and transform them into compelling visual experiences. We blend creativity, collaboration, and technical excellence to deliver productions that consistently exceed expectations.',
               },
               {
                 icon: Eye,
                 title: 'Our Vision',
-                description: 'To be the studio for those who demand visual excellence. One frame, one vision, one legacy.',
+                description: 'To establish ourselves as a leading creative production company known for original ideas, exceptional visual quality, and meaningful storytelling, we must focus on innovation and nurturing talent. Our commitment to excellence and creativity will set us apart in the industry.',
+              },
+              {
+                icon: Award,
+                title: 'About Us',
+                description: 'OneRoad Creatives is a creative production company devoted to bringing impactful ideas to life through film, video, photography, and visual storytelling. We blend creativity, technical expertise, and professional production to craft content that resonates with brands, organizations, and audiences. From concept development to final delivery, we collaborate closely with clients to transform their ideas into captivating visual experiences.',
               },
             ].map((item, idx) => (
               <motion.div
@@ -136,7 +153,7 @@ export default function AboutPage() {
                   <item.icon className="h-6 w-6 text-primary group-hover:text-primary/80 transition-colors" />
                 </motion.div>
                 <h3 className="mb-3 text-2xl font-bold text-card-foreground tracking-tight">{item.title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-lg font-light">{item.description}</p>
+                <p className="text-muted-foreground leading-relaxed font-light">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -233,6 +250,114 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── The Team ──────────────────────────────────────── */}
+      <section className="py-32 bg-background">
+        <div className="container mx-auto px-6">
+          {/* Founders Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-20"
+          >
+            <span className="label-pill mb-6 inline-flex">Leadership</span>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 text-balance">
+              Our <span className="text-gradient">Founders</span>
+            </h2>
+          </motion.div>
+
+          <motion.div
+            className="grid gap-12 md:grid-cols-2 max-w-4xl mx-auto mb-32"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            {[
+              {
+                name: 'Amanuel Endashaw',
+                role: 'Founder & General Manager',
+                bio: 'Visionary leader and creative entrepreneur with a passion for cinematic storytelling and technical excellence. Amanuel drives the strategic direction and creative vision of OneRoad Creatives.',
+              },
+              {
+                name: 'Bitsiet Abel',
+                role: 'Co-founder & Client Manager',
+                bio: 'Dedicated professional specializing in client relations and project coordination. Bitsiet ensures seamless collaboration with clients and manages operational excellence across all projects.',
+              },
+            ].map((founder, index) => (
+              <motion.div
+                key={founder.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.15, duration: 0.5 }}
+                className="group"
+              >
+                <div className="relative aspect-square mb-6 rounded-xl overflow-hidden bg-muted border border-border/50 group-hover:border-primary/50 transition-all duration-300 shadow-md group-hover:shadow-lg">
+                  <Image
+                    src="/images/teamphoto.jpg"
+                    alt={founder.name}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-1 tracking-tight">{founder.name}</h3>
+                <p className="text-sm font-semibold text-primary mb-4 tracking-wide uppercase">{founder.role}</p>
+                <p className="text-muted-foreground leading-relaxed">
+                  {founder.bio}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Unified Team Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <span className="label-pill mb-6 inline-flex">Our Creative Team</span>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
+              The Collective Behind <span className="text-gradient">ONEROAD</span>
+            </h2>
+            <motion.p 
+              className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              A unified group of award-winning photographers, cinematographers, and production specialists working as one team to bring your stories to life with technical mastery and creative excellence.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="max-w-4xl mx-auto"
+          >
+            <div className="relative aspect-video rounded-xl overflow-hidden bg-muted border border-border/50 shadow-lg group hover:border-primary/50 transition-all duration-300">
+              <Image
+                src="/images/teamphoto.jpg"
+                alt="ONEROAD Creative Team"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 90vw"
+              />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
+            </div>
+          </motion.div>
         </div>
       </section>
 

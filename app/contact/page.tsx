@@ -13,14 +13,14 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: 'Email',
-      value: 'amanuelendashaw75@gmail.com',
-      href: 'mailto:amanuelendashaw75@gmail.com',
+      value: 'oneroadfilms1@gmail.com',
+      href: 'mailto:oneroadfilms1@gmail.com',
       description: "Response within 24 hours.",
     },
     {
       icon: Phone,
       title: 'Phone',
-      value: '+251 93 115 3813',
+      value: '+251 9 31 15 38 13',
       href: 'tel:+251931153813',
       description: 'Quick consultations for urgent inquiries.',
     },
@@ -185,7 +185,7 @@ export default function ContactPage() {
             <Button
               asChild
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest"
             >
               <Link href="/book">Start Your Project</Link>
             </Button>
