@@ -10,6 +10,7 @@ interface ProductShowcaseProps {
     id: string;
     src: string;
     alt: string;
+    caption?: string;
   }>;
 }
 
@@ -18,42 +19,50 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
     {
       id: 'product-1',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product1.PNG',
-      alt: 'Commercial product photography 1',
+      alt: 'Food & beverage product photography',
+      caption: 'Culinary Excellence',
     },
     {
       id: 'product-2',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product2.PNG',
-      alt: 'Commercial product photography 2',
+      alt: 'Premium beverage photography',
+      caption: 'Beverage Showcase',
     },
     {
       id: 'product-3',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product3.PNG',
-      alt: 'Commercial product photography 3',
+      alt: 'Product detail photography',
+      caption: 'Detail & Texture',
     },
     {
       id: 'product-4',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product4.PNG',
-      alt: 'Commercial product photography 4',
+      alt: 'Commercial product display',
+      caption: 'Brand Presentation',
     },
     {
       id: 'product-5',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product5.jpg',
-      alt: 'Commercial product photography 5',
+      alt: 'Food service photography',
+      caption: 'Culinary Artistry',
     },
     {
       id: 'product-6',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product6.jpg',
-      alt: 'Commercial product photography 6',
+      alt: 'Professional product shot',
+      caption: 'Commercial Quality',
     },
     {
       id: 'product-7',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product7.jpg',
-      alt: 'Commercial product photography 7',
+      alt: 'Premium product photography',
+      caption: 'Visual Impact',
     },
     {
       id: 'product-8',
       src: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product8.jpg',
-      alt: 'Commercial product photography 8',
+      alt: 'High-end product imagery',
+      caption: 'Brand Excellence',
     },
   ];
 
@@ -115,6 +124,13 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
               />
               {/* Subtle overlay */}
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
+              
+              {/* Caption - visible on hover */}
+              {product.caption && (
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+                  <p className="text-white text-sm font-semibold">{product.caption}</p>
+                </div>
+              )}
             </motion.div>
           ))}
         </div>

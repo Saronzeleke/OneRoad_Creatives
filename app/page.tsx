@@ -3,7 +3,6 @@
 import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
 import { FeaturedReels, type VideoReel } from '@/components/video/featured-reels';
-import { TestimonialsSection } from '@/components/testimonials/testimonials-section';
 import { ProductShowcase } from '@/components/portfolio/product-showcase';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -38,7 +37,7 @@ const featuredReels: VideoReel[] = [
     title: 'Event Showreel',
     description: 'Professional event coverage and moments',
     videoUrl: '/videos/showreel.mp4',
-    posterUrl: '',
+    posterUrl: '/images/socialmediacover.webp',
     category: 'Event',
   },
   {
@@ -341,6 +340,67 @@ export default function Home() {
       {/* ── Product & Commercial Showcase ──────────────────── */}
       <ProductShowcase />
 
+      {/* ── Services Showcase (Premium Pill Cards) ──────────── */}
+      <section className="py-24 md:py-32 relative overflow-hidden bg-background">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <span className="label-pill mb-5 inline-flex">Service Categories</span>
+            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl mb-6">
+              What We Specialize In
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed font-light">
+              Professional creative services tailored to bring your vision to life.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-8 md:grid-cols-3 max-w-4xl mx-auto">
+            {[
+              {
+                icon: Camera,
+                title: 'Photography',
+                description: 'Stunning visual moments captured with precision and artistry. From portraits to events.',
+              },
+              {
+                icon: Video,
+                title: 'Cinematography',
+                description: 'Cinematic films that tell your story with emotion and technical excellence.',
+              },
+              {
+                icon: Images,
+                title: 'Production',
+                description: 'Full creative direction and execution from concept to final delivery.',
+              },
+            ].map((service, index) => (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                className="group relative p-8 rounded-2xl border-2 border-border/30 hover:border-primary/60 bg-card/40 hover:bg-card/70 transition-all duration-300 cursor-pointer"
+              >
+                <div className="mb-6 inline-flex p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                  <service.icon className="h-7 w-7 text-primary" strokeWidth={1.5} />
+                </div>
+                <h3 className="mb-3 text-xl font-bold text-foreground">{service.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed font-light">
+                  {service.description}
+                </p>
+                <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="text-primary text-sm font-bold">Learn More →</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Featured Event Gallery ─────────────────────────── */}
       <section className="py-32 relative overflow-hidden bg-background">
         <div className="container mx-auto px-6">
@@ -402,8 +462,137 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Client Testimonials ────────────────────────────── */}
-      {testimonials.length > 0 && <TestimonialsSection testimonials={testimonials} featured />}
+      {/* ── Client Testimonials (Premium Design) ────────────────────────────── */}
+      {testimonials.length > 0 && (
+        <section className="relative py-20 md:py-32 px-6 overflow-hidden">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background pointer-events-none" />
+
+          <div className="container mx-auto max-w-6xl relative z-10">
+            {/* Header */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mb-16 text-center"
+            >
+              <span className="label-pill mb-5 inline-flex">Client Stories</span>
+              <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+                Words From Our Clients
+              </h2>
+              <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
+                Hear what our satisfied clients have to say about their experience.
+              </p>
+            </motion.div>
+
+            {/* Testimonials Grid - 3 Column */}
+            <div className="grid gap-8 md:gap-10 grid-cols-1 md:grid-cols-3">
+              {testimonials.slice(0, 3).map((testimonial, index) => (
+                <motion.div
+                  key={testimonial.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.12, duration: 0.6 }}
+                  className="group relative h-full"
+                >
+                  {/* Premium Card */}
+                  <motion.div
+                    className="card-luxury relative h-full overflow-hidden border border-border/40 p-8 bg-background/50 rounded-2xl flex flex-col"
+                    whileHover={{
+                      borderColor: 'rgba(245, 166, 35, 0.6)',
+                      y: -4,
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {/* Client Photo - Top Centered */}
+                    <div className="mb-6 flex justify-center">
+                      <motion.div
+                        className="relative h-20 w-20 overflow-hidden rounded-full border-3 border-primary/30 group-hover:border-primary/60 transition-colors"
+                        whileHover={{ scale: 1.1 }}
+                      >
+                        {testimonial.client_photo_path ? (
+                          <Image
+                            src={testimonial.client_photo_path}
+                            alt={testimonial.client_name}
+                            fill
+                            className="object-cover"
+                          />
+                        ) : (
+                          <div className="h-full w-full rounded-full border border-primary/30 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+                            <span className="text-lg font-bold text-primary">
+                              {testimonial.client_name.charAt(0)}
+                            </span>
+                          </div>
+                        )}
+                      </motion.div>
+                    </div>
+
+                    {/* Stars */}
+                    {testimonial.rating && testimonial.rating > 0 && (
+                      <div className="mb-4 flex gap-2 justify-center">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <motion.div
+                            key={i}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            transition={{ delay: index * 0.12 + 0.1 + i * 0.05 }}
+                          >
+                            <Star
+                              className={`h-4 w-4 ${
+                                i < (testimonial.rating || 0)
+                                  ? 'fill-primary text-primary'
+                                  : 'text-muted-foreground/30'
+                              }`}
+                            />
+                          </motion.div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Testimonial Text */}
+                    <motion.p
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.12 + 0.2, duration: 0.6 }}
+                      className="mb-6 text-base leading-relaxed text-foreground italic flex-grow"
+                    >
+                      "{testimonial.testimonial_text}"
+                    </motion.p>
+
+                    {/* Client Info - Bottom */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.12 + 0.3, duration: 0.6 }}
+                      className="text-center border-t border-border/30 pt-4"
+                    >
+                      <div className="font-semibold text-foreground">
+                        {testimonial.client_name}
+                      </div>
+                      {(testimonial.client_title || testimonial.client_company) && (
+                        <div className="text-sm text-muted-foreground">
+                          {testimonial.client_title}
+                          {testimonial.client_title && testimonial.client_company && ' • '}
+                          {testimonial.client_company}
+                        </div>
+                      )}
+                    </motion.div>
+
+                    {/* Hover glow */}
+                    <motion.div
+                      className="absolute inset-0 rounded-2xl border-2 border-primary/0 pointer-events-none"
+                      whileHover={{ borderColor: 'rgba(245, 166, 35, 0.3)' }}
+                      transition={{ duration: 0.4 }}
+                    />
+                  </motion.div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── Featured Reels (Video Showcase) ────────────────── */}
       <section className="py-32 relative overflow-hidden bg-muted">

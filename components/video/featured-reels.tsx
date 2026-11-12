@@ -159,8 +159,8 @@ function ReelCard({
       {/* Video Container - Always Show Poster */}
       {!isError && (
         <div className="relative aspect-video bg-black overflow-hidden">
-          {/* Poster Image - Only render if provided */}
-          {reel.posterUrl && (
+          {/* Poster Image - Only render if provided, else gradient fallback */}
+          {reel.posterUrl ? (
             <Image
               src={reel.posterUrl}
               alt={reel.title}
@@ -171,6 +171,9 @@ function ReelCard({
               onLoad={onLoad}
               onError={onError}
             />
+          ) : (
+            /* Professional gradient fallback when no poster */
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/50 via-primary/30 to-black/80 group-hover:from-primary/60 group-hover:via-primary/40 transition-all duration-700" />
           )}
 
           {/* Hidden video for hover autoplay */}

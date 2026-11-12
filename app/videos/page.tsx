@@ -52,42 +52,42 @@ const VIDEO_CATEGORIES = [
     videos: [
       {
         id: 'social-1',
-        title: 'Real Estate Video',
-        description: 'Professional property showcase content',
+        title: 'Real Estate Showcase',
+        description: 'Professional property photography bringing spaces to life',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/REALSTATE_VIDEO.mp4',
-        posterPath: '',
+        posterPath: '/images/socialmediacover.webp',
         duration: '1:15',
       },
       {
         id: 'social-2',
-        title: 'Social Media Reel 1',
-        description: 'Professional social content creation',
+        title: 'Social Media Reel',
+        description: 'Engaging short-form content for digital platforms',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/socialmedia.mp4',
-        posterPath: '',
+        posterPath: '/images/socialmediacover.webp',
         duration: '0:45',
       },
       {
         id: 'social-3',
-        title: 'Professional Showreel Alt',
-        description: 'Alternative showreel for digital platforms',
+        title: 'Professional Showcase',
+        description: 'Cinematic highlights of our best work',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_t.mp4',
-        posterPath: '',
+        posterPath: '/images/socialmediacover.webp',
         duration: '2:30',
       },
       {
         id: 'social-4',
-        title: 'Hadas Video',
-        description: 'Specialized content creation',
+        title: 'Creative Content',
+        description: 'Dynamic visual storytelling for brands',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/6(hadas.mp4',
-        posterPath: '',
+        posterPath: '/images/socialmediacover.webp',
         duration: '1:50',
       },
       {
         id: 'social-5',
-        title: 'Content Video 1',
-        description: 'Digital engagement content',
+        title: 'Digital Engagement',
+        description: 'High-impact content designed for social media',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/1.mp4',
-        posterPath: '',
+        posterPath: '/images/socialmediacover.webp',
         duration: '1:05',
       },
     ],
@@ -203,7 +203,7 @@ const VIDEO_CATEGORIES = [
         title: 'Professional Showreel',
         description: 'Best work highlights and cinematic excellence',
         videoPath: '/videos/showreel.mp4',
-        posterPath: '',
+        posterPath: '/images/socialmediacover.webp',
         duration: '3:45',
       },
     ],
@@ -270,8 +270,8 @@ export default function VideosPage() {
               }
             }}
           >
-            {/* Poster Image - Only render if provided */}
-            {SHOWREEL.posterPath && (
+            {/* Poster Image - Only render if provided, else gradient fallback */}
+            {SHOWREEL.posterPath ? (
               <Image
                 src={SHOWREEL.posterPath}
                 alt={SHOWREEL.title}
@@ -279,6 +279,8 @@ export default function VideosPage() {
                 className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out absolute inset-0"
                 priority
               />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/50 via-primary/30 to-black/80 group-hover:from-primary/60 group-hover:via-primary/40 transition-all duration-700" />
             )}
 
             {/* Autoplay Video on Hover */}
@@ -559,13 +561,16 @@ function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay
       className="group relative aspect-video rounded-lg overflow-hidden border border-border/30 hover:border-primary/50 bg-muted cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
     >
       {/* Poster - Only render if provided */}
-      {video.posterPath && (
+      {video.posterPath ? (
         <Image
           src={video.posterPath}
           alt={video.title}
           fill
           className="object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 ease-out"
         />
+      ) : (
+        /* Professional gradient fallback when no poster */
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-primary/20 to-black/80 group-hover:from-primary/50 group-hover:via-primary/30 transition-all duration-700" />
       )}
 
       {/* Autoplay Video - Overlays poster on hover */}

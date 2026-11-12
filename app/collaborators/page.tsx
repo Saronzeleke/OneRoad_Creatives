@@ -250,44 +250,73 @@ export default function CollaboratorsPage() {
       {/* Collaborators Grid */}
       <section className="py-32 relative">
         <div className="container mx-auto px-6">
+          <div className="mb-16 text-center">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-4xl font-bold mb-3 text-foreground"
+            >
+              Trusted Partners & Collaborators
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-muted-foreground text-lg max-w-2xl mx-auto"
+            >
+              We're proud to work with premium brands and industry leaders. Each partnership reflects our commitment to excellence.
+            </motion.p>
+          </div>
+
           <motion.div
-            className="grid gap-12 md:gap-16 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-center justify-items-center"
+            className="grid gap-8 md:gap-12 lg:gap-16 grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             {displayCollaborators.map((collaborator, index) => (
-              <motion.a
+              <motion.div
                 key={collaborator.id}
-                href={collaborator.website_url || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.4 }}
-                className="group relative flex items-center justify-center h-24 w-24 md:h-28 md:w-28 lg:h-32 lg:w-32 rounded-lg hover:scale-110 transition-transform duration-300"
-                title={collaborator.company_name}
+                transition={{ delay: index * 0.08, duration: 0.4 }}
+                className="group relative flex flex-col items-center"
               >
                 {/* Logo Container */}
-                <div className="relative h-full w-full flex items-center justify-center bg-white/5 hover:bg-white/10 rounded-lg border border-border hover:border-primary/30 transition-all duration-300 overflow-hidden backdrop-blur-sm">
-                  <Image
-                    src={collaborator.logo_path}
-                    alt={collaborator.company_name}
-                    width={120}
-                    height={120}
-                    className="object-contain h-16 w-16 md:h-20 md:w-20 lg:h-24 lg:w-24 opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-                  />
+                <div className="relative w-full aspect-square flex items-center justify-center bg-white/3 hover:bg-white/8 rounded-xl border-2 border-border/40 hover:border-primary/60 transition-all duration-300 p-6 shadow-sm hover:shadow-lg">
+                  <a
+                    href={collaborator.website_url || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative h-full w-full flex items-center justify-center group/logo"
+                    title={collaborator.company_name}
+                  >
+                    <Image
+                      src={collaborator.logo_path}
+                      alt={collaborator.company_name}
+                      fill
+                      className="object-contain p-4 opacity-75 group-hover/logo:opacity-100 transition-opacity duration-300"
+                    />
+                  </a>
+
+                  {/* Glow effect on hover */}
+                  <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0_0_20px_rgba(245,166,35,0.2)]" />
                 </div>
 
-                {/* Tooltip */}
-                <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
-                  <div className="px-3 py-1 bg-foreground text-background text-xs font-semibold rounded-md">
+                {/* Company Name Label */}
+                <div className="mt-4 text-center w-full">
+                  <h4 className="font-semibold text-foreground text-sm md:text-base line-clamp-2">
                     {collaborator.company_name}
-                  </div>
+                  </h4>
+                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                    {collaborator.description}
+                  </p>
                 </div>
-              </motion.a>
+              </motion.div>
             ))}
           </motion.div>
         </div>
