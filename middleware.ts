@@ -1,13 +1,19 @@
 import { createServerClient } from '@supabase/ssr';
-import { type NextRequest } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
+/**
+ * Proxy middleware for Supabase auth session refresh
+ * Replaces the deprecated middleware file convention
+ */
 export async function middleware(request: NextRequest) {
   // Skip middleware if Supabase credentials are not configured
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    return undefined; // Use default routing
+    return NextResponse.next();
   }
 
   try {
+    const response = NextResponse.next();
+
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
@@ -18,7 +24,7 @@ export async function middleware(request: NextRequest) {
           },
           setAll(cookiesToSet) {
             cookiesToSet.forEach(({ name, value, options }) => {
-              request.cookies.set(name, value);
+              response.cookies.set(name, value, options);
             });
           },
         },
@@ -27,12 +33,13 @@ export async function middleware(request: NextRequest) {
 
     // Refresh session if expired
     await supabase.auth.getUser();
+
+    return response;
   } catch (error) {
     // Silently handle errors in middleware
     console.debug('[Middleware] Auth check failed (non-blocking):', error instanceof Error ? error.message : 'Unknown error');
+    return NextResponse.next();
   }
-
-  return undefined; // Continue to next middleware or route handler
 }
 
 export const config = {

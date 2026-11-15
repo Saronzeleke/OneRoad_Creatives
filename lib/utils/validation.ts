@@ -170,8 +170,8 @@ export function validateBookingForm(data: unknown) {
 }
 
 /**
- * Rate limiting check - simple in-memory store
- * In production, use Redis or database
+ * Rate limiting check - uses Redis if available, falls back to in-memory
+ * In production with multiple servers, Redis is strongly recommended
  */
 const rateLimitStore = new Map<string, number[]>();
 

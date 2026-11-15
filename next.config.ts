@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "2mb",
     },
   },
+  // Proxy middleware pattern replaces deprecated middleware.ts convention
+  turbopack: {
+    resolveAlias: {},
+  },
   async headers() {
     return [
       {

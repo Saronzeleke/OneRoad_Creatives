@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { validateContactForm, checkRateLimit } from '@/lib/utils/validation';
+import { validateContactForm } from '@/lib/utils/validation';
+import { checkRateLimitAsync } from '@/lib/rate-limit/redis-limiter';
 import { sendEmail, generateInquiryEmailTemplate, generateConfirmationEmailTemplate } from '@/lib/utils/email';
 import { validateRequestCsrfToken } from '@/lib/csrf';
 
@@ -33,8 +34,8 @@ export async function POST(request: NextRequest) {
     }
 
     // STEP 2: Rate limiting - max 5 requests per hour per IP
-    if (!checkRateLimit(clientIp, 5, 3600000)) {
-      console.warn(`Rate limit exceeded for IP: ${clientIp}`);
+    if (!(await checkRateLimitAsync(clientIp, 5, 3600000))) {
+      console.warn(`[CONTACT] Rate limit exceeded for IP: ${clientIp}`);
       return NextResponse.json(
         { 
           success: false,

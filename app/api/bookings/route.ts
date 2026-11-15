@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { validateBookingForm, checkRateLimit } from '@/lib/utils/validation';
+import { validateBookingForm } from '@/lib/utils/validation';
+import { checkRateLimitAsync } from '@/lib/rate-limit/redis-limiter';
 import { sendEmail, generateInquiryEmailTemplate, generateConfirmationEmailTemplate } from '@/lib/utils/email';
+import { validateRequestCsrfToken } from '@/lib/csrf';
 
 /**
  * POST /api/bookings
  * Enterprise-grade booking submission with:
+ * - CSRF protection via token validation
  * - Input validation & sanitization (Zod with enhanced date/phone validation)
  * - Rate limiting (5 requests per hour per IP)
  * - Email notifications
- * - CSRF protection via Next.js
  * - Error handling & logging
  * - Comprehensive security hardening
  */
@@ -19,8 +21,21 @@ export async function POST(request: NextRequest) {
                    'unknown';
 
   try {
-    // STEP 1: Rate limiting - max 5 requests per hour per IP
-    if (!checkRateLimit(clientIp, 5, 3600000)) {
+    // STEP 1: CSRF Token Validation
+    const isCsrfValid = await validateRequestCsrfToken(request);
+    if (!isCsrfValid) {
+      console.warn(`[BOOKINGS] CSRF validation failed for IP: ${clientIp}`);
+      return NextResponse.json(
+        { 
+          success: false,
+          message: 'Security validation failed. Please refresh and try again.' 
+        },
+        { status: 403 }
+      );
+    }
+
+    // STEP 2: Rate limiting - max 5 requests per hour per IP
+    if (!(await checkRateLimitAsync(clientIp, 5, 3600000))) {
       console.warn(`[BOOKINGS] Rate limit exceeded for IP: ${clientIp}`);
       return NextResponse.json(
         { 
@@ -34,7 +49,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // STEP 2: Parse request body (JSON)
+    // STEP 3: Parse request body (JSON)
     let formData;
     try {
       formData = await request.json();
@@ -49,7 +64,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // STEP 3: Validate input using Zod schema with enhanced validation
+    // STEP 4: Validate input using Zod schema with enhanced validation
     // - Email format (RFC 5322)
     // - Phone format (international)
     // - Date validation (no past dates)
@@ -73,7 +88,7 @@ export async function POST(request: NextRequest) {
 
     const { data } = validation;
 
-    // STEP 4: Send email to studio with booking details
+    // STEP 5: Send email to studio with booking details
     const inquiryEmail = await sendEmail({
       to: process.env.EMAIL_STUDIO_ADDRESS || 'oneroadfilms1@gmail.com',
       subject: `New Booking Request: ${data?.packageName} - ${data?.name}`,
@@ -94,7 +109,7 @@ export async function POST(request: NextRequest) {
       // Log but don't fail - client confirmation still sends
     }
 
-    // STEP 5: Send confirmation email to client
+    // STEP 6: Send confirmation email to client
     const confirmationEmail = await sendEmail({
       to: data?.email || '',
       subject: 'Booking Request Received - ONEROAD CREATIVES',
@@ -105,7 +120,7 @@ export async function POST(request: NextRequest) {
       console.error('[BOOKINGS] Failed to send confirmation email:', confirmationEmail.error);
     }
 
-    // STEP 6: Log successful submission
+    // STEP 7: Log successful submission
     console.log('[BOOKINGS] ✓ Booking submitted successfully:', {
       name: data?.name,
       email: data?.email,
@@ -116,7 +131,7 @@ export async function POST(request: NextRequest) {
       confirmationEmailSent: confirmationEmail.success,
     });
 
-    // STEP 7: Return success response
+    // STEP 8: Return success response
     return NextResponse.json(
       {
         success: true,

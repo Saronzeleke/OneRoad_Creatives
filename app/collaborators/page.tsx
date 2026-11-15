@@ -326,6 +326,7 @@ export default function CollaboratorsPage() {
                       src={collaborator.logo_path}
                       alt={`${collaborator.company_name} company logo`}
                       fill
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                       className="object-contain p-4 opacity-75 group-hover/logo:opacity-100 transition-opacity duration-300"
                     />
                   </a>

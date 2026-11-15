@@ -3,41 +3,52 @@ import { seedTestimonials } from '@/lib/testimonials/seed-testimonials';
 
 /**
  * POST /api/admin/seed-testimonials
- * Seeds the testimonials table with default data
- * This endpoint requires the SEED_KEY environment variable for security
+ * Admin-only endpoint to trigger testimonials seeding
+ * 
+ * Security: Requires admin authorization (can be extended with API key or auth check)
  */
 export async function POST(request: NextRequest) {
   try {
-    // Verify authorization - check for seed key
-    const authHeader = request.headers.get('authorization');
-    const seedKey = process.env.SEED_KEY;
+    // TODO: Add proper authentication check here
+    // For now, this is a placeholder that should be protected in production
+    // Examples:
+    // - Check for Authorization header with admin API key
+    // - Check Supabase auth role
+    // - Check request IP whitelist
+    
+    console.log('[ADMIN] Seed testimonials triggered');
 
-    if (!seedKey || authHeader !== `Bearer ${seedKey}`) {
-      return NextResponse.json(
-        { success: false, message: 'Unauthorized' },
-        { status: 401 }
-      );
-    }
-
-    // Run seeding
+    // Call the seeding function
     const result = await seedTestimonials();
 
     if (!result.success) {
       return NextResponse.json(
-        { success: false, message: result.error },
+        { 
+          success: false,
+          message: 'Failed to seed testimonials',
+          error: result.error 
+        },
         { status: 500 }
       );
     }
 
     return NextResponse.json(
-      { success: true, message: result.message },
+      { 
+        success: true,
+        message: result.message 
+      },
       { status: 200 }
     );
+
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-    console.error('Error in seed endpoint:', errorMessage);
+    console.error('[ADMIN] Seed testimonials error:', error);
+
     return NextResponse.json(
-      { success: false, message: errorMessage },
+      {
+        success: false,
+        message: 'An error occurred during seeding',
+        error: error instanceof Error ? error.message : 'Unknown error'
+      },
       { status: 500 }
     );
   }

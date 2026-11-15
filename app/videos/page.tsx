@@ -14,9 +14,9 @@ import type { Variants } from 'framer-motion';
 const SHOWREEL = {
   id: 'showreel',
   title: 'Professional Showreel',
-  description: 'Our best creative wor.',
+  description: 'Our best creative work.',
   videoPath: '/videos/showreel.mp4',
-  posterPath: '/images/vaccation.jpg',
+  posterPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_cover.png',
   duration: '3:00',
   featured: true,
 };
@@ -276,6 +276,7 @@ export default function VideosPage() {
                 src={SHOWREEL.posterPath}
                 alt={SHOWREEL.title}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 90vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out absolute inset-0"
                 priority
               />
@@ -567,6 +568,7 @@ function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay
           src={video.posterPath}
           alt={video.title}
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover absolute inset-0 group-hover:scale-110 transition-transform duration-700 ease-out"
         />
       ) : (

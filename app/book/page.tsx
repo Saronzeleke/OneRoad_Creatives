@@ -7,8 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { ArrowRight, Check, CheckCircle, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { BookingFormSchema, validateBookingForm } from '@/lib/utils/validation';
 
 interface FormErrors {
   [key: string]: string;
@@ -21,6 +22,7 @@ export default function BookPage() {
   const [errorMessage, setErrorMessage] = useState('');
   const [currentStep, setCurrentStep] = useState(1);
   const [formErrors, setFormErrors] = useState<FormErrors>({});
+  const [csrfToken, setCsrfToken] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -29,6 +31,24 @@ export default function BookPage() {
     eventDate: '',
     budget: '',
   });
+
+  // Fetch CSRF token on component mount
+  useEffect(() => {
+    const fetchCsrfToken = async () => {
+      try {
+        const response = await fetch('/api/csrf-token');
+        if (response.ok) {
+          const data = await response.json();
+          setCsrfToken(data.token);
+        }
+      } catch (error) {
+        console.warn('Failed to fetch CSRF token:', error);
+        // Continue without CSRF token if fetch fails (form will still work)
+      }
+    };
+
+    fetchCsrfToken();
+  }, []);
 
   const packages = [
     {
@@ -93,20 +113,46 @@ export default function BookPage() {
     const errors: FormErrors = {};
 
     if (step === 1) {
-      if (!formData.name.trim()) errors.name = 'Full name is required';
-      if (!formData.email.trim()) errors.email = 'Email is required';
-      if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-        errors.email = 'Please enter a valid email address';
+      // Use Zod schema validation for immediate feedback
+      const validation = validateBookingForm({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message || 'placeholder',
+        package: selectedPackage || 'starter',
+        eventDate: formData.eventDate || new Date().toISOString().split('T')[0],
+      });
+
+      if (!validation.success) {
+        if (validation.errors?.name) errors.name = validation.errors.name;
+        if (validation.errors?.email) errors.email = validation.errors.email;
+        if (validation.errors?.phone) errors.phone = validation.errors.phone;
       }
-      if (!formData.phone.trim()) errors.phone = 'Phone is required';
     }
 
     if (step === 2) {
-      if (!formData.eventDate) errors.eventDate = 'Preferred date is required';
+      if (!formData.eventDate) {
+        errors.eventDate = 'Preferred date is required';
+      } else {
+        // Validate date with Zod schema
+        const validation = validateBookingForm({
+          name: formData.name || 'test',
+          email: formData.email || 'test@test.com',
+          phone: formData.phone || '+1234567890',
+          message: formData.message || 'test',
+          package: selectedPackage || 'starter',
+          eventDate: formData.eventDate,
+        });
+
+        if (!validation.success && validation.errors?.eventDate) {
+          errors.eventDate = validation.errors.eventDate;
+        }
+      }
     }
 
     if (step === 3) {
       if (!formData.message.trim()) errors.message = 'Please tell us about your project';
+      else if (formData.message.length < 10) errors.message = 'Message must be at least 10 characters';
     }
 
     setFormErrors(errors);
@@ -165,11 +211,19 @@ export default function BookPage() {
     };
 
     try {
-      const response = await fetch('/api/contact', {
+      // Prepare headers with CSRF token if available
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      
+      if (csrfToken) {
+        headers['x-csrf-token'] = csrfToken;
+      }
+
+      // Send to /api/bookings endpoint
+      const response = await fetch('/api/bookings', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify(submitData),
       });
 

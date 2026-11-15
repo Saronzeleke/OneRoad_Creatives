@@ -107,6 +107,7 @@ export function TestimonialCard({ testimonial, index = 0 }: TestimonialCardProps
                 src={testimonial.client_photo_path}
                 alt={testimonial.client_name}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover"
               />
             </motion.div>
