@@ -4,7 +4,7 @@ import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Play, Film, Zap } from 'lucide-react';
+import { Play, Film, Zap, Target, Smartphone, Heart, Gift, Palette, Clapperboard, Zap as ZapIcon } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import React from 'react';
@@ -25,7 +25,7 @@ const VIDEO_CATEGORIES = [
   {
     category: 'Commercial & Product',
     description: 'High-impact product and commercial videography showcasing brands and products',
-    icon: '🎯',
+    icon: Target,
     videos: [
       {
         id: 'hema-1',
@@ -48,7 +48,7 @@ const VIDEO_CATEGORIES = [
   {
     category: 'Social Media & Reels',
     description: 'Professional short-form content designed for social platforms and digital engagement',
-    icon: '📱',
+    icon: Smartphone,
     videos: [
       {
         id: 'social-1',
@@ -95,7 +95,7 @@ const VIDEO_CATEGORIES = [
   {
     category: 'Weddings',
     description: 'Cinematic wedding films capturing love and celebration',
-    icon: '💍',
+    icon: Heart,
     videos: [
       {
         id: '1',
@@ -126,7 +126,7 @@ const VIDEO_CATEGORIES = [
   {
     category: 'Events & Celebrations',
     description: 'Dynamic coverage of graduations, corporate events, and celebrations',
-    icon: '🎉',
+    icon: Gift,
     videos: [
       {
         id: '3',
@@ -165,7 +165,7 @@ const VIDEO_CATEGORIES = [
   {
     category: 'Cultural & Music',
     description: 'Celebration of tradition, heritage, and artistic expression',
-    icon: '🎭',
+    icon: Palette,
     videos: [
       {
         id: '7',
@@ -196,7 +196,7 @@ const VIDEO_CATEGORIES = [
   {
     category: 'Professional Showreels',
     description: 'Our best creative work and portfolio highlights',
-    icon: '⭐',
+    icon: Film,
     videos: [
       {
         id: '10',
@@ -365,13 +365,14 @@ export default function VideosPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: idx * 0.05 }}
                 onClick={() => setSelectedCategory(cat.category)}
-                className={`px-6 py-3 rounded-full font-semibold uppercase text-sm tracking-wide transition-all duration-300 ${
+                className={`px-6 py-3 rounded-full font-semibold uppercase text-sm tracking-wide transition-all duration-300 flex items-center gap-2 ${
                   selectedCategory === cat.category
                     ? 'bg-primary text-primary-foreground shadow-lg'
                     : 'bg-muted text-foreground/70 hover:bg-muted/70 border border-border/60'
                 }`}
               >
-                {cat.icon} {cat.category}
+                <cat.icon className="h-4 w-4" />
+                {cat.category}
               </motion.button>
             ))}
           </div>
@@ -388,8 +389,8 @@ export default function VideosPage() {
                   viewport={{ once: true }}
                   transition={{ delay: catIdx * 0.1 }}
                 >
-                  <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center gap-2">
-                    <span className="text-3xl">{catGroup.icon}</span>
+                  <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center gap-3">
+                    <catGroup.icon className="h-6 w-6 text-primary" />
                     {catGroup.category}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -454,17 +455,17 @@ export default function VideosPage() {
           <div className="grid gap-8 md:grid-cols-3">
             {[
               {
-                icon: '🎬',
+                icon: Clapperboard,
                 title: 'Cinematic Quality',
                 description: 'Professional color grading, lighting, and composition on every project.',
               },
               {
-                icon: '❤️',
+                icon: Heart,
                 title: 'Authentic Storytelling',
                 description: 'We capture real emotions and genuine moments that matter.',
               },
               {
-                icon: '⚡',
+                icon: ZapIcon,
                 title: 'Fast Delivery',
                 description: 'Quick turnaround without sacrificing quality or creative vision.',
               },
@@ -477,7 +478,7 @@ export default function VideosPage() {
                 transition={{ delay: idx * 0.1 }}
                 className="p-8 rounded-xl border border-border/30 bg-background hover:border-primary/50 transition-all duration-300"
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
+                <feature.icon className="h-8 w-8 text-primary mb-4" />
                 <h3 className="text-xl font-bold mb-2 text-foreground">{feature.title}</h3>
                 <p className="text-foreground/70 dark:text-white/70">{feature.description}</p>
               </motion.div>

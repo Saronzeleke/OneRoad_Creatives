@@ -1,7 +1,7 @@
 'use client';
 
 import { PageLayout } from '@/components/layout/page-layout';
-import { Target, Eye, Award, Clock, Camera, ArrowRight } from 'lucide-react';
+import { Target, Eye, Award, Clock, Camera, ArrowRight, Zap, Compass, Focus, Crown } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -66,22 +66,22 @@ export default function AboutPage() {
                   {
                     title: 'Technical Excellence',
                     subtitle: 'Mastery of light, composition, and craft',
-                    icon: '◐',
+                    icon: Zap,
                   },
                   {
                     title: 'Intentional Storytelling',
                     subtitle: 'Every frame serves your narrative',
-                    icon: '◑',
+                    icon: Compass,
                   },
                   {
                     title: 'Relentless Attention',
                     subtitle: 'No detail too small for our consideration',
-                    icon: '◒',
+                    icon: Focus,
                   },
                   {
                     title: 'Timeless Aesthetics',
                     subtitle: 'Images that endure beyond trends',
-                    icon: '◓',
+                    icon: Crown,
                   },
                 ].map((principle, idx) => (
                   <motion.div
@@ -93,9 +93,7 @@ export default function AboutPage() {
                     whileHover={{ x: 8 }}
                   >
                     <div className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary font-bold text-lg flex-shrink-0 group-hover:bg-primary/25 transition-colors">
-                        {principle.icon}
-                      </div>
+                      <principle.icon className="h-6 w-6 text-primary flex-shrink-0 group-hover:text-primary/80 transition-colors mt-0.5" />
                       <div className="flex-1">
                         <h4 className="font-bold text-foreground mb-1 text-sm tracking-tight">{principle.title}</h4>
                         <p className="text-xs text-muted-foreground leading-relaxed">{principle.subtitle}</p>
