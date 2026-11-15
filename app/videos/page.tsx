@@ -343,38 +343,42 @@ export default function VideosPage() {
             </p>
           </motion.div>
 
-          {/* Category Buttons */}
-          <div className="flex flex-wrap gap-3 mb-12">
-            <motion.button
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              onClick={() => setSelectedCategory(null)}
-              className={`px-6 py-3 rounded-full font-semibold uppercase text-sm tracking-wide transition-all duration-300 ${
-                selectedCategory === null
-                  ? 'bg-primary text-primary-foreground shadow-lg'
-                  : 'bg-muted text-foreground/70 hover:bg-muted/70 border border-border/60'
-              }`}
-            >
-              All Videos
-            </motion.button>
-
-            {VIDEO_CATEGORIES.map((cat, idx) => (
+          {/* Category Buttons - Horizontal Filter Bar */}
+          <div className="mb-16 overflow-x-auto scrollbar-hide">
+            <div className="flex gap-3 pb-4 min-w-min">
+              {/* All Videos - Featured button */}
               <motion.button
-                key={cat.category}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: idx * 0.05 }}
-                onClick={() => setSelectedCategory(cat.category)}
-                className={`px-6 py-3 rounded-full font-semibold uppercase text-sm tracking-wide transition-all duration-300 flex items-center gap-2 ${
-                  selectedCategory === cat.category
+                onClick={() => setSelectedCategory(null)}
+                className={`px-6 py-3 rounded-full font-bold uppercase text-xs tracking-widest whitespace-nowrap transition-all duration-300 flex-shrink-0 ${
+                  selectedCategory === null
                     ? 'bg-primary text-primary-foreground shadow-lg'
-                    : 'bg-muted text-foreground/70 hover:bg-muted/70 border border-border/60'
+                    : 'bg-background border border-border/60 text-foreground/70 hover:border-primary/50 hover:text-foreground'
                 }`}
               >
-                <cat.icon className="h-4 w-4" />
-                {cat.category}
+                All
               </motion.button>
-            ))}
+
+              {/* Category buttons */}
+              {VIDEO_CATEGORIES.map((cat, idx) => (
+                <motion.button
+                  key={cat.category}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: (idx + 1) * 0.03 }}
+                  onClick={() => setSelectedCategory(cat.category)}
+                  className={`px-6 py-3 rounded-full font-bold uppercase text-xs tracking-widest whitespace-nowrap transition-all duration-300 flex-shrink-0 flex items-center gap-2 ${
+                    selectedCategory === cat.category
+                      ? 'bg-primary text-primary-foreground shadow-lg'
+                      : 'bg-background border border-border/60 text-foreground/70 hover:border-primary/50 hover:text-foreground'
+                  }`}
+                >
+                  <cat.icon className="h-3.5 w-3.5" />
+                  {cat.category}
+                </motion.button>
+              ))}
+            </div>
           </div>
 
           {/* Video Grid - All Videos or Filtered */}
