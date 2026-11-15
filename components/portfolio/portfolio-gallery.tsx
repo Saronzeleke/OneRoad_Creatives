@@ -331,7 +331,7 @@ function PortfolioCard({
             )}
           </>
         ) : (
-          /* --- IMAGE RENDERING LOGIC --- */
+          /*IMAGE RENDERING LOGIC*/
           <>
             {imageLoading && <ImageSkeleton />}
             <Image

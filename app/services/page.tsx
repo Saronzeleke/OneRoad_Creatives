@@ -38,21 +38,21 @@ const defaultServices = [
     description: 'Controlled studio environment with bespoke lighting. We build the frame to reveal who you actually are—not what you think a portrait should be.',
     price: 250,
     duration_minutes: 90,
-    image: '/images/serg.jpg',
+    image: '/images/Events/event6.jpg',
   },
   {
     name: 'Event Photography',
     description: 'Presence from first guest to final moments. We blend into your event and emerge with images that prove something remarkable happened here.',
     price: 800,
     duration_minutes: 240,
-    image: '/images/event.webp',
+    image: '/images/Events/DSC00892.jpg',
   },
   {
     name: 'Corporate Events',
     description: 'Professional coverage for conferences, galas, and team milestones. Branded color grading, edited for impact. Images that reinforce who you are as an organization.',
     price: 1000,
     duration_minutes: 360,
-    image: '/images/ashenda.jpg',
+    image: '/images/Events/event3.jpg',
   },
   {
     name: 'Graduation & Milestones',
@@ -79,39 +79,6 @@ export default async function ServicesPage() {
       {/* Hero Section - Redesigned with Visual Interest */}
       <HeroServices />
 
-      {/* Services List - Stylized */}
-      <section className="py-32 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-16 text-center">
-              <span className="label-pill mb-6 inline-flex">Our Services</span>
-              <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-6 text-balance">
-                What We <span className="text-gradient">Offer</span>
-              </h2>
-            </div>
-
-            <div className="space-y-6 text-center">
-              {[
-                'CONTENT AND PRODUCTION',
-                'COMMERCIAL AND CORPORATE FILM PRODUCTION',
-                'COMMERCIAL AND CORPORATE VIDEO PRODUCTION',
-                'PHOTOGRAPHY AND CREATIVE DIRECTION',
-                'DOCUMENTARIES AND VIDEO PRODUCTION',
-              ].map((service) => (
-                <div
-                  key={service}
-                  className="py-4 border-b border-border/40 last:border-0"
-                >
-                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground hover:text-primary transition-colors duration-300">
-                    {service}
-                  </h3>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Services Grid */}
       <section className="py-32 bg-muted" id="services-grid">
         <div className="container mx-auto px-6">
@@ -123,9 +90,9 @@ export default async function ServicesPage() {
 
           {/* CTA */}
           <div className="mt-24 text-center">
-            <h3 className="text-2xl font-bold text-foreground mb-3">Custom Projects Available</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-3">Ready-to-Launch Projects</h3>
             <p className="text-muted-foreground mb-8 text-lg max-w-2xl mx-auto">
-              Need something custom? We tailor packages to your vision.
+              Don't see the exact fit? We craft custom solutions around your vision.
             </p>
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest">
               <Link href="/contact">

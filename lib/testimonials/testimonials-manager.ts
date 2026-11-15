@@ -1,9 +1,10 @@
 /**
  * Testimonials Manager
  * Provides professional, realistic testimonials for OneRod Creatives
+ * Client-safe: Uses defaults only, no database queries
+ * 
+ * For database-backed testimonials, call /api/testimonials endpoint from client
  */
-
-import { createServiceRoleClient } from '@/lib/supabase/server';
 
 export interface Testimonial {
   id: string;
@@ -112,39 +113,39 @@ export const DEFAULT_TESTIMONIALS: Testimonial[] = [
 ];
 
 /**
- * Fetch testimonials from database with fallback to defaults
- * Queries active testimonials, filters by featured if specified
+ * Get testimonials from defaults
+ * Returns featured testimonials only
+ */
+export async function getFeaturedTestimonials(
+  limit: number = 3
+): Promise<{ success: boolean; data?: Testimonial[]; error?: string }> {
+  try {
+    const testimonials = DEFAULT_TESTIMONIALS.filter(
+      (t) => t.featured && t.is_active
+    ).slice(0, limit);
+
+    return {
+      success: true,
+      data: testimonials,
+    };
+  } catch (error) {
+    const errorMessage =
+      error instanceof Error ? error.message : 'Failed to fetch testimonials';
+    return {
+      success: false,
+      error: errorMessage,
+    };
+  }
+}
+
+/**
+ * Get all testimonials from defaults
  */
 export async function getTestimonials(
   limit?: number,
   featured?: boolean
 ): Promise<{ success: boolean; data?: Testimonial[]; error?: string }> {
   try {
-    // Try to fetch from database first
-    const supabase = await createServiceRoleClient();
-    let query = supabase
-      .from('testimonials')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true });
-
-    // Filter by featured if specified
-    if (featured !== undefined) {
-      query = query.eq('featured', featured);
-    }
-
-    const { data, error } = await query;
-
-    // If database query succeeds and returns data, use it
-    if (!error && data && data.length > 0) {
-      const testimonials = limit && limit > 0 ? data.slice(0, limit) : data;
-      return {
-        success: true,
-        data: testimonials,
-      };
-    }
-
-    // Fallback to DEFAULT_TESTIMONIALS if database fails or returns empty
     let testimonials = [...DEFAULT_TESTIMONIALS];
 
     // Filter by featured if specified
@@ -165,61 +166,25 @@ export async function getTestimonials(
       data: testimonials,
     };
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Failed to fetch testimonials';
-    
-    // Fallback to DEFAULT_TESTIMONIALS on error
-    let testimonials = [...DEFAULT_TESTIMONIALS];
-    if (featured !== undefined) {
-      testimonials = testimonials.filter((t) => t.featured === featured);
-    }
-    testimonials = testimonials.filter((t) => t.is_active);
-    if (limit && limit > 0) {
-      testimonials = testimonials.slice(0, limit);
-    }
-
+    const errorMessage =
+      error instanceof Error ? error.message : 'Failed to fetch testimonials';
     return {
-      success: true,
-      data: testimonials,
-      error: undefined, // Don't expose error since we have fallback
+      success: false,
+      error: errorMessage,
     };
   }
 }
 
 /**
- * Fetch featured testimonials only
- */
-export async function getFeaturedTestimonials(
-  limit: number = 3
-): Promise<{ success: boolean; data?: Testimonial[]; error?: string }> {
-  return getTestimonials(limit, true);
-}
-
-/**
- * Get a single testimonial by ID from database with fallback
+ * Get a single testimonial by ID from defaults
  */
 export async function getTestimonialById(
   id: string
 ): Promise<{ success: boolean; data?: Testimonial; error?: string }> {
   try {
-    // Try to fetch from database first
-    const supabase = await createServiceRoleClient();
-    const { data, error } = await supabase
-      .from('testimonials')
-      .select('*')
-      .eq('id', id)
-      .eq('is_active', true)
-      .single();
-
-    // If database query succeeds, use it
-    if (!error && data) {
-      return {
-        success: true,
-        data: data,
-      };
-    }
-
-    // Fallback to DEFAULT_TESTIMONIALS
-    const testimonial = DEFAULT_TESTIMONIALS.find((t) => t.id === id && t.is_active);
+    const testimonial = DEFAULT_TESTIMONIALS.find(
+      (t) => t.id === id && t.is_active
+    );
 
     if (!testimonial) {
       return {
@@ -233,20 +198,11 @@ export async function getTestimonialById(
       data: testimonial,
     };
   } catch (error) {
-    // Fallback to DEFAULT_TESTIMONIALS on error
-    const testimonial = DEFAULT_TESTIMONIALS.find((t) => t.id === id && t.is_active);
-
-    if (!testimonial) {
-      const errorMessage = error instanceof Error ? error.message : 'Failed to fetch testimonial';
-      return {
-        success: false,
-        error: errorMessage,
-      };
-    }
-
+    const errorMessage =
+      error instanceof Error ? error.message : 'Failed to fetch testimonial';
     return {
-      success: true,
-      data: testimonial,
+      success: false,
+      error: errorMessage,
     };
   }
 }

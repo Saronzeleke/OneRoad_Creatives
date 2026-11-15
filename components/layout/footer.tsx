@@ -52,9 +52,9 @@ export function Footer() {
             <p className="text-base text-foreground/90 dark:text-foreground/85 leading-relaxed mb-2">
               We capture stories with precision, craft visuals with intention.
             </p>
-            {/* <p className="text-sm text-muted-foreground/70 mb-8">
+            <p className="text-sm text-muted-foreground/70 mb-8">
               Photography and film production for those who demand excellence.
-            </p> */}
+            </p>
 
             {/* Social Links */}
             <div className="flex items-center gap-3">

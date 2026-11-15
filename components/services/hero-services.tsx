@@ -7,7 +7,7 @@ export function HeroServices() {
   const services = [
     { icon: Camera, label: 'Photography', desc: 'Timeless moments' },
     { icon: Video, label: 'Cinematography', desc: 'Cinematic stories' },
-    { icon: Sparkles, label: 'Production', desc: 'Premium quality' },
+    { icon: Sparkles, label: 'Visual Storytelling', desc: 'Elevated craft' },
   ];
 
   const containerVariants = {
@@ -83,8 +83,7 @@ export function HeroServices() {
             variants={itemVariants}
             className="text-center text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-12 font-light"
           >
-            Professional photography and cinematography tailored to your vision. We deliver excellence across every medium.
-          </motion.p>
+         Cinematic storytelling tailored to your vision. From stunning photography to dynamic film, we bring your ideas to life across every screen.          </motion.p>
 
           {/* Service Pills */}
           <motion.div

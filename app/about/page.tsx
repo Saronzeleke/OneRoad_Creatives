@@ -21,7 +21,7 @@ export default function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="label-pill mb-6 inline-flex">The ONEROAD Story</span>
+              <span className="label-pill mb-6 inline-flex">The ONEROAD Creatives Story</span>
               <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground lg:text-7xl text-balance leading-[1.1]">
                 We don't just take photos. <br className="hidden lg:block" />
                 <span className="text-gradient">We direct memories.</span>
@@ -33,7 +33,7 @@ export default function AboutPage() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.2, duration: 0.6 }}
               >
-                We believe a single frame can hold a universe of emotion. We don't chase trends—we craft timeless visual narratives.
+                {/* We believe a single frame can hold a universe of emotion. We don't chase trends—we craft timeless visual narratives. */}
               </motion.p>
               <motion.p 
                 className="text-muted-foreground leading-relaxed font-light"
@@ -42,7 +42,7 @@ export default function AboutPage() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3, duration: 0.6 }}
               >
-                From cinematic weddings to intimate portraits, we blend technical mastery with obsessive storytelling.
+                {/* From cinematic weddings to intimate portraits, we blend technical mastery with obsessive storytelling. */}
               </motion.p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow-primary-sm transition-all duration-300 h-14 px-10 text-sm font-bold uppercase tracking-widest">
@@ -105,18 +105,13 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              {/* Accent shape */}
-              <motion.div
-                className="absolute -top-20 -right-20 w-40 h-40 rounded-full border border-primary/10 opacity-60"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-              />
+
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── Mission & Vision ──────────────────────────────── */}
+      {/*Mission & Vision */}
       <section className="py-32 bg-muted">
         <div className="container mx-auto px-6">
           <div className="grid gap-6 md:grid-cols-3">
@@ -160,16 +155,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Stats ─────────────────────────────────────────── */}
+      {/* Stats*/}
       <section className="py-32 bg-background relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
             {[
-              { icon: Camera, label: 'Moments Captured', value: '500+' },
-              { icon: Award, label: 'Happy Clients', value: '400+' },
-              { icon: Award, label: 'Awards Won', value: '15+' },
-              { icon: Clock, label: 'Years of Craft', value: '10+' },
+              { icon: Camera, label: 'Moments Captured', value: '50+' },
+              { icon: Award, label: 'Happy Clients', value: '40+' },
+              { icon: Award, label: 'Awards Won', value: '3+' },
+              { icon: Clock, label: 'Years of Craft', value: '6+' },
             ].map((stat, idx) => (
               <motion.div
                 key={stat.label}
@@ -195,7 +190,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Our Approach ─────────────────────────────────── */}
+      {/*  Our Approach */}
       <section className="py-32 bg-muted">
         <div className="container mx-auto px-6">
           <div className="mb-16 text-center">
@@ -214,7 +209,7 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              The ONEROAD Process
+              The ONEROAD Creatives Process
             </motion.h2>
           </div>
           <div className="max-w-3xl mx-auto">
@@ -223,7 +218,7 @@ export default function AboutPage() {
                 { step: '01', title: 'Listen & Understand', description: 'We start by understanding your vision, budget, timeline, and the story you want to tell. No assumptions. No shortcuts.' },
                 { step: '02', title: 'Plan & Prepare', description: 'Strategic planning ensures every detail is covered — location, lighting, timing, and contingencies. We arrive ready to execute.' },
                 { step: '03', title: 'Capture with Intention', description: 'On set, we work with precision and flexibility. We get the shots you need, then we push for moments that transcend expectations.' },
-                { step: '04', title: 'Craft & Deliver', description: 'Professional post-production with meticulous editing, color grading, and final touches. Delivered on time, every time.' },
+                { step: '04', title: 'Craft & Deliver', description: 'Precision editing, rich color grading, and effortless polish. We transform your raw visuals into a finished masterpiece, delivered on time, every time.' },
               ].map((item, idx) => (
                 <motion.div
                   key={item.step}
@@ -253,7 +248,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── The Team ──────────────────────────────────────── */}
+      {/* The Team */}
       <section className="py-32 bg-background">
         <div className="container mx-auto px-6">
           {/* Founders Section */}
@@ -327,7 +322,7 @@ export default function AboutPage() {
           >
             <span className="label-pill mb-6 inline-flex">Our Creative Team</span>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 text-balance">
-              The Collective Behind <span className="text-gradient">ONEROAD</span>
+              The Collective Behind <span className="text-gradient">ONEROAD Creatives</span>
             </h2>
             <motion.p 
               className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto"
@@ -336,8 +331,7 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              A unified group of award-winning photographers, cinematographers, and production specialists working as one team to bring your stories to life with technical mastery and creative excellence.
-            </motion.p>
+             Behind every great frame is a team moving as one. Our award-winning photographers, cinematographers, and production artists pair technical precision with heart to bring your story to life.            </motion.p>
           </motion.div>
 
           <motion.div
@@ -361,7 +355,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Studio Location Banner ─────────────────────────────────── */}
+      {/*Studio Location Banner*/}
       <motion.section 
         className="relative aspect-[21/9] md:aspect-[21/7] overflow-hidden"
         initial={{ opacity: 0 }}
@@ -387,7 +381,7 @@ export default function AboutPage() {
           <div className="max-w-3xl">
             <p className="text-primary text-sm tracking-[0.2em] uppercase mb-4 font-bold">Based in</p>
             <h3 className="text-foreground dark:text-white text-4xl md:text-6xl font-bold tracking-tight mb-6">Addis Ababa, Ethiopia</h3>
-            <p className="text-foreground/60 dark:text-white/60 text-lg font-light">Let's create something extraordinary together.</p>
+            <p className="text-foreground/60 dark:text-white/60 text-lg font-light">Let’s frame your story.</p>
           </div>
         </motion.div>
       </motion.section>

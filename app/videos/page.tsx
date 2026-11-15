@@ -14,9 +14,9 @@ import type { Variants } from 'framer-motion';
 const SHOWREEL = {
   id: 'showreel',
   title: 'Professional Showreel',
-  description: 'Our best creative work. 3 minutes of cinematic excellence.',
-  videoPath: '/videos/videoshoot.mp4',
-  posterPath: '',
+  description: 'Our best creative wor.',
+  videoPath: '/videos/showreel.mp4',
+  posterPath: '/images/vaccation.jpg',
   duration: '3:00',
   featured: true,
 };
@@ -30,7 +30,7 @@ const VIDEO_CATEGORIES = [
       {
         id: 'hema-1',
         title: 'Hema Burger Commercial',
-        description: 'Product showcase - professional commercial videography',
+        description: 'Hema Burger showcase - Cenimatic videography',
         videoPath: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/Hema burger-.mp4',
         posterPath: '/images/chef.jpg',
         duration: '0:30',
@@ -40,7 +40,7 @@ const VIDEO_CATEGORIES = [
         title: 'Hema Sandwich Commercial',
         description: 'Product showcase - commercial food videography',
         videoPath: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/Hema sandwich .mp4',
-        posterPath: '/images/chef.jpg',
+        posterPath: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/product7.jpg',
         duration: '0:30',
       },
     ],
@@ -54,8 +54,8 @@ const VIDEO_CATEGORIES = [
         id: 'social-1',
         title: 'Real Estate Showcase',
         description: 'Professional property photography bringing spaces to life',
-        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/REALSTATE_VIDEO.mp4',
-        posterPath: '/images/socialmediacover.webp',
+        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/REALSTATE VIDEO.mp4',
+        posterPath: '/videos/SOCIAL MEDIAL VIDEOS/realstate_cover.png',
         duration: '1:15',
       },
       {
@@ -63,15 +63,15 @@ const VIDEO_CATEGORIES = [
         title: 'Social Media Reel',
         description: 'Engaging short-form content for digital platforms',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/socialmedia.mp4',
-        posterPath: '/images/socialmediacover.webp',
+        posterPath: '/videos/SOCIAL MEDIAL VIDEOS/sociamedia_lcover.png',
         duration: '0:45',
       },
       {
         id: 'social-3',
         title: 'Professional Showcase',
         description: 'Cinematic highlights of our best work',
-        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_t.mp4',
-        posterPath: '/images/socialmediacover.webp',
+        videoPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh t.mp4',
+        posterPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_cover.png',
         duration: '2:30',
       },
       {
@@ -79,7 +79,7 @@ const VIDEO_CATEGORIES = [
         title: 'Creative Content',
         description: 'Dynamic visual storytelling for brands',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/6(hadas.mp4',
-        posterPath: '/images/socialmediacover.webp',
+        posterPath: '/videos/SOCIAL MEDIAL VIDEOS/hadas_cover.png',
         duration: '1:50',
       },
       {
@@ -87,7 +87,7 @@ const VIDEO_CATEGORIES = [
         title: 'Digital Engagement',
         description: 'High-impact content designed for social media',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/1.mp4',
-        posterPath: '/images/socialmediacover.webp',
+        posterPath: '/videos/SOCIAL MEDIAL VIDEOS/1_cover.png',
         duration: '1:05',
       },
     ],
@@ -118,7 +118,7 @@ const VIDEO_CATEGORIES = [
         title: 'Muslim Wedding Part 2',
         description: 'Extended wedding coverage and details',
         videoPath: '/videos/muslim_weddin2.mp4',
-        posterPath: '/images/musilm_wedding_cover.jpg',
+        posterPath: '/images/serg.jpg',
         duration: '4:45',
       },
     ],
@@ -157,7 +157,7 @@ const VIDEO_CATEGORIES = [
         title: 'Event Highlights',
         description: 'Professional corporate event montage',
         videoPath: '/videos/back.mp4',
-        posterPath: '',
+        posterPath: '/images/wedding.jpg',
         duration: '3:20',
       },
     ],
@@ -203,7 +203,7 @@ const VIDEO_CATEGORIES = [
         title: 'Professional Showreel',
         description: 'Best work highlights and cinematic excellence',
         videoPath: '/videos/showreel.mp4',
-        posterPath: '/images/socialmediacover.webp',
+        posterPath: '/images/vaccation.jpg',
         duration: '3:45',
       },
     ],
@@ -229,7 +229,7 @@ export default function VideosPage() {
 
   return (
     <PageLayout>
-      {/* ── Hero ──────────────────────────────────────────── */}
+      {/*  Hero */}
       <section className="relative py-24 overflow-hidden bg-gradient-to-b from-muted/50 to-background">
         <div className="container mx-auto px-6 text-center max-w-3xl">
           <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible">
@@ -249,7 +249,7 @@ export default function VideosPage() {
         </div>
       </section>
 
-      {/* ── Featured Showreel (Hero Video) ──────────────── */}
+      {/* Featured Showreel (Hero Video) */}
       <section className="py-16 md:py-24 relative">
         <div className="container mx-auto px-6">
           <motion.div
@@ -323,7 +323,7 @@ export default function VideosPage() {
         </div>
       </section>
 
-      {/* ── Video Categories Grid ──────────────────────── */}
+      {/* Video Categories Grid */}
       <section className="py-20 md:py-32 relative">
         <div className="container mx-auto px-6">
           <motion.div
@@ -433,7 +433,7 @@ export default function VideosPage() {
         </div>
       </section>
 
-      {/* ── Why Our Videos ────────────────────────────── */}
+      {/*  Why Our Videos */}
       <section className="py-20 md:py-32 bg-muted/50 relative">
         <div className="container mx-auto px-6">
           <motion.div
@@ -484,7 +484,7 @@ export default function VideosPage() {
         </div>
       </section>
 
-      {/* ── CTA ───────────────────────────────────────── */}
+      {/* CTA */}
       <section className="py-20 md:py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5" />
         <div className="container mx-auto px-6 relative z-10">
@@ -521,7 +521,7 @@ export default function VideosPage() {
         </div>
       </section>
 
-      {/* ── Video Modal ────────────────────────────── */}
+      {/* Video Modal  */}
       {selectedVideo && (
         <VideoModal video={selectedVideo} onClose={() => setSelectedVideo(null)} />
       )}
@@ -529,7 +529,7 @@ export default function VideosPage() {
   );
 }
 
-/* ──────────────────────────────────── Video Card Component ──────────────────────────────── */
+/* Video Card Component */
 function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay: () => void }) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isHovered, setIsHovered] = React.useState(false);
@@ -606,7 +606,7 @@ function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay
   );
 }
 
-/* ──────────────────────────────────── Video Modal ──────────────────────────────── */
+/* Video Modal */
 function VideoModal({ video, onClose }: { video: any; onClose: () => void }) {
   return (
     <motion.div

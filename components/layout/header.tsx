@@ -39,7 +39,7 @@ export function Header() {
           : 'border-b border-transparent bg-background/40 backdrop-blur-xl'
       }`}
     >
-      {/* ── Skip to Main Content ─────────────────────────── */}
+      {/* Skip to Main Content  */}
       <a
         href="#main-content"
         className="absolute -top-12 left-0 z-50 bg-primary text-primary-foreground px-4 py-2 rounded font-bold text-sm focus:top-0 transition-all"
@@ -48,7 +48,7 @@ export function Header() {
       </a>
       <nav className="container mx-auto flex items-center justify-between px-6 py-4">
         
-        {/* ── Logo ─────────────────────────────────────────── */}
+        {/*  Logo  */}
         <Link href="/" className="group flex items-center focus:outline-none">
           {/* 
             If you use the black-background version, the transparent background of your PNG will blend seamlessly.
@@ -64,7 +64,7 @@ export function Header() {
           />
         </Link>
 
-        {/* ── Desktop Navigation ───────────────────────────── */}
+        {/* Desktop Navigation */}
         <div className="hidden lg:flex lg:items-center lg:gap-8">
           {navigation.map((item) => (
             <Link
@@ -88,7 +88,7 @@ export function Header() {
           ))}
         </div>
 
-        {/* ── Desktop Actions ──────────────────────────────── */}
+        {/* Desktop Actions  */}
         <div className="hidden lg:flex lg:items-center lg:gap-4">
           {mounted && (
             <>
@@ -123,7 +123,7 @@ export function Header() {
           </Button>
         </div>
 
-        {/* ── Mobile Controls ──────────────────────────────── */}
+        {/* Mobile Controls  */}
         <div className="flex items-center gap-2 lg:hidden">
           {mounted && (
             <button
@@ -164,7 +164,7 @@ export function Header() {
         </div>
       </nav>
 
-      {/* ── Mobile Navigation ──────────────────────────────── */}
+      {/* Mobile Navigation */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div

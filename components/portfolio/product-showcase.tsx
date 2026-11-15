@@ -101,7 +101,6 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.6 }}
         >
-          High-impact commercial imagery designed to showcase your products and brand with precision and artistry. Our product photography elevates brands through technical excellence and visual storytelling.
         </motion.p>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

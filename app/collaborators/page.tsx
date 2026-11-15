@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
-import { getActiveCollaborators } from '@/lib/auth/collaborator-helpers';
 
 interface Collaborator {
   id: string;
@@ -225,16 +224,19 @@ export default function CollaboratorsPage() {
     const fetchCollaborators = async () => {
       try {
         setIsLoading(true);
-        const collaborators = await getActiveCollaborators();
-        if (collaborators && collaborators.length > 0) {
-          setDisplayCollaborators(collaborators);
+        const response = await fetch('/api/collaborators');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.success && data.data && data.data.length > 0) {
+            setDisplayCollaborators(data.data);
+          } else {
+            setDisplayCollaborators(placeholderCollaborators);
+          }
         } else {
-          // Fallback to placeholders if fetch fails or returns empty
           setDisplayCollaborators(placeholderCollaborators);
         }
       } catch (error) {
         console.error('Failed to fetch collaborators:', error);
-        // Fallback to placeholders if fetch fails
         setDisplayCollaborators(placeholderCollaborators);
       } finally {
         setIsLoading(false);

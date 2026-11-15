@@ -44,7 +44,7 @@ export async function seedTestimonials() {
     // Insert all testimonials
     const { error } = await supabase
       .from('testimonials')
-      .insert(testimonials);
+      .insert(testimonials as any);
 
     if (error) {
       console.error('Error seeding testimonials:', error);
