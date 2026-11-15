@@ -7,13 +7,14 @@ import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
+import { getActiveCollaborators } from '@/lib/auth/collaborator-helpers';
 
 interface Collaborator {
   id: string;
   company_name: string;
   logo_path: string;
   website_url: string | null;
-  description: string;
+  description: string | null;
   collaboration_type: string;
   is_active: boolean;
   sort_order: number;
@@ -217,7 +218,31 @@ const placeholderCollaborators: Collaborator[] = [
 ];
 
 export default function CollaboratorsPage() {
-  const [displayCollaborators] = useState<Collaborator[]>(placeholderCollaborators);
+  const [displayCollaborators, setDisplayCollaborators] = useState<Collaborator[]>(placeholderCollaborators);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCollaborators = async () => {
+      try {
+        setIsLoading(true);
+        const collaborators = await getActiveCollaborators();
+        if (collaborators && collaborators.length > 0) {
+          setDisplayCollaborators(collaborators);
+        } else {
+          // Fallback to placeholders if fetch fails or returns empty
+          setDisplayCollaborators(placeholderCollaborators);
+        }
+      } catch (error) {
+        console.error('Failed to fetch collaborators:', error);
+        // Fallback to placeholders if fetch fails
+        setDisplayCollaborators(placeholderCollaborators);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchCollaborators();
+  }, []);
 
   return (
     <PageLayout>

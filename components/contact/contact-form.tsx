@@ -18,6 +18,10 @@ export function ContactForm() {
     email: '',
     phone: '',
     message: '',
+    service: '',
+    eventDate: '',
+    duration: '',
+    budget: '',
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -66,7 +70,7 @@ export function ContactForm() {
       }
 
       setSubmitStatus('success');
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', message: '', service: '', eventDate: '', duration: '', budget: '' });
     } catch (error) {
       setSubmitStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'An unexpected error occurred. Please try again.');
@@ -94,7 +98,7 @@ export function ContactForm() {
             <Button
               onClick={() => {
                 setSubmitStatus('idle');
-                setFormData({ name: '', email: '', phone: '', message: '' });
+                setFormData({ name: '', email: '', phone: '', message: '', service: '', eventDate: '', duration: '', budget: '' });
               }}
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
@@ -156,6 +160,68 @@ export function ContactForm() {
               value={formData.phone}
               onChange={handleChange}
               placeholder="+251 93 115 3813"
+              disabled={isSubmitting}
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="service" className="text-foreground font-semibold">
+              Service <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
+            </Label>
+            <Input
+              id="service"
+              name="service"
+              value={formData.service}
+              onChange={handleChange}
+              placeholder="e.g., Wedding Photography, Corporate Event"
+              disabled={isSubmitting}
+              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="eventDate" className="text-foreground font-semibold">
+                Event Date <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
+              </Label>
+              <Input
+                id="eventDate"
+                name="eventDate"
+                type="date"
+                value={formData.eventDate}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className="bg-input border-border text-foreground placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="duration" className="text-foreground font-semibold">
+                Duration <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
+              </Label>
+              <Input
+                id="duration"
+                name="duration"
+                placeholder="e.g., 4 hours, 8 hours"
+                value={formData.duration}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className="bg-input border-border text-foreground placeholder:text-muted-foreground"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="budget" className="text-foreground font-semibold">
+              Budget <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
+            </Label>
+            <Input
+              id="budget"
+              name="budget"
+              placeholder="e.g., $1,000 - $5,000"
+              value={formData.budget}
+              onChange={handleChange}
               disabled={isSubmitting}
               className="bg-input border-border text-foreground placeholder:text-muted-foreground"
             />
