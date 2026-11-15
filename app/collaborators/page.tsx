@@ -324,7 +324,7 @@ export default function CollaboratorsPage() {
                   >
                     <Image
                       src={collaborator.logo_path}
-                      alt={collaborator.company_name}
+                      alt={`${collaborator.company_name} company logo`}
                       fill
                       className="object-contain p-4 opacity-75 group-hover/logo:opacity-100 transition-opacity duration-300"
                     />

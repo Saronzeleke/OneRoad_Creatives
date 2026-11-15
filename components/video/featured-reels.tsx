@@ -182,6 +182,7 @@ function ReelCard({
             src={reel.videoUrl}
             muted
             playsInline
+            preload="none"
             className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           />
 
@@ -197,6 +198,9 @@ function ReelCard({
             <motion.div 
               className="flex h-14 w-14 items-center justify-center rounded-full bg-black/40 border border-white/20 backdrop-blur-sm transition-all duration-300 group-hover:scale-125 shadow-lg"
               whileHover={{ scale: 1.2 }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Play video: ${reel.title}`}
             >
               <Play className="h-5 w-5 text-white fill-white ml-0.5" />
             </motion.div>
@@ -234,6 +238,48 @@ interface ReelModalProps {
 }
 
 function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
+  const modalRef = React.useRef<HTMLDivElement>(null);
+
+  // Handle Escape key to close modal
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  // Focus trap: keep focus within modal
+  React.useEffect(() => {
+    const handleTabKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !modalRef.current) return;
+
+      const focusableElements = modalRef.current.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      const firstElement = focusableElements[0] as HTMLElement;
+      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+      if (e.shiftKey) {
+        if (document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement?.focus();
+        }
+      } else {
+        if (document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement?.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleTabKey);
+    return () => document.removeEventListener('keydown', handleTabKey);
+  }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -242,6 +288,7 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
       transition={{ duration: 0.25 }}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
+      role="presentation"
     >
       <motion.div 
         className="absolute inset-0 bg-black/95 backdrop-blur-lg"
@@ -250,16 +297,21 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
       />
 
       <motion.div
+        ref={modalRef}
         initial={{ scale: 0.92, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 10 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full max-w-5xl rounded-lg overflow-hidden bg-card border border-border/40 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reel-modal-title"
       >
         {/* Close Button */}
         <motion.button
           onClick={onClose}
+          aria-label="Close video modal"
           className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 border border-white/15 text-white hover:bg-black/90 transition-all duration-200 backdrop-blur-md"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
@@ -276,6 +328,7 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
             autoPlay
             muted={isMuted}
             playsInline
+            aria-label={`Video player: ${reel.title}`}
             className="h-full w-full object-contain"
           />
         </div>
@@ -284,6 +337,7 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
         <div className="absolute bottom-4 right-4 z-20">
           <motion.button
             onClick={onMuteToggle}
+            aria-label={isMuted ? "Unmute video" : "Mute video"}
             className="flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 border border-white/15 text-white hover:bg-black/90 transition-all backdrop-blur-md"
             whileHover={{ scale: 1.1 }}
           >
@@ -302,7 +356,7 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
         >
-          <h3 className="font-semibold text-foreground text-lg">{reel.title}</h3>
+          <h2 id="reel-modal-title" className="font-semibold text-foreground text-lg">{reel.title}</h2>
           {reel.description && (
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
               {reel.description}

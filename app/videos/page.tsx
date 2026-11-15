@@ -302,6 +302,7 @@ export default function VideosPage() {
             >
               <button
                 onClick={() => setSelectedVideo(SHOWREEL)}
+                aria-label={`Play video: ${SHOWREEL.title}`}
                 className="flex h-20 w-20 items-center justify-center rounded-full bg-primary shadow-lg hover:bg-primary/90 transition-all duration-300 hover:shadow-2xl hover:scale-110 group/btn"
               >
                 <Play className="h-8 w-8 text-primary-foreground fill-primary-foreground ml-1" />
@@ -579,6 +580,7 @@ function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay
         src={video.videoPath}
         muted
         playsInline
+        preload="none"
         className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       />
 
@@ -627,6 +629,7 @@ function VideoModal({ video, onClose }: { video: any; onClose: () => void }) {
         {/* Close Button */}
         <button
           onClick={onClose}
+          aria-label="Close video"
           className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 text-white hover:bg-black/90 transition-all"
         >
           ✕

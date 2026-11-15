@@ -312,6 +312,7 @@ function PortfolioCard({
               src={mediaPath}
               muted
               playsInline
+              preload="none"
               className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
             
@@ -415,9 +416,50 @@ function LightboxModal({
   const mediaPath = getMediaPath(item);
   const isVideoItem = isVideo(item);
   const posterPath = getPosterPath(item);
+  const modalRef = React.useRef<HTMLDivElement>(null);
 
   // Append #t=0.1 to the video URL to force the first frame to load instantly
   const videoSrc = isVideoItem ? `${mediaPath}#t=0.1` : mediaPath;
+
+  // Handle Escape key to close modal
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  // Focus trap: keep focus within modal
+  React.useEffect(() => {
+    const handleTabKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !modalRef.current) return;
+
+      const focusableElements = modalRef.current.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      const firstElement = focusableElements[0] as HTMLElement;
+      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+      if (e.shiftKey) {
+        if (document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement?.focus();
+        }
+      } else {
+        if (document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement?.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleTabKey);
+    return () => document.removeEventListener('keydown', handleTabKey);
+  }, []);
 
   return (
     <motion.div
@@ -427,6 +469,7 @@ function LightboxModal({
       transition={{ duration: 0.25 }}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
+      role="presentation"
     >
       <motion.div 
         className="absolute inset-0 bg-black/95 backdrop-blur-lg"
@@ -435,16 +478,21 @@ function LightboxModal({
       />
 
       <motion.div
+        ref={modalRef}
         initial={{ scale: 0.92, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 10 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full max-w-5xl rounded-lg overflow-hidden bg-card border border-border/40 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightbox-title"
       >
         {/* Close Button */}
         <motion.button
           onClick={onClose}
+          aria-label="Close media viewer"
           className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 border border-white/15 text-white hover:bg-black/90 transition-all duration-200 backdrop-blur-md"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
@@ -467,6 +515,7 @@ function LightboxModal({
               autoPlay
               playsInline
               onError={() => setMediaError(true)}
+              aria-label={`Video player: ${item.title}`}
               className="h-full w-full object-contain"
             />
           ) : (
@@ -491,7 +540,7 @@ function LightboxModal({
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1">
-              <h3 className="font-semibold text-foreground text-lg">{item.title}</h3>
+              <h2 id="lightbox-title" className="font-semibold text-foreground text-lg">{item.title}</h2>
               {item.description && (
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                   {item.description}
