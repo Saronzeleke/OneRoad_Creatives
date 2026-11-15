@@ -13,11 +13,11 @@ import type { Variants } from 'framer-motion';
 // Video portfolio organized by type
 const SHOWREEL = {
   id: 'showreel',
-  title: 'Professional Showreel',
-  description: 'Our best creative work.',
-  videoPath: '/videos/showreel.mp4',
-  posterPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_cover.png',
-  duration: '3:00',
+  title: 'Wedding Celebration',
+  description: 'Complete documentary-style coverage with emotional depth',
+  videoPath: '/videos/wedd.mp4',
+  posterPath: '/images/Ortodox_wedding.webp',
+  duration: '4:32',
   featured: true,
 };
 
@@ -27,16 +27,24 @@ const VIDEO_CATEGORIES = [
     description: 'Our most cinematic and celebrated work',
     icon: Film,
     videos: [
+      // {
+      //   id: 'showreel-featured',
+      //   title: 'Professional Showreel',
+      //   description: 'Best work highlights and cinematic excellence',
+      //   videoPath: '/videos/showreel.mp4',
+      //   posterPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_cover.png',
+      //   duration: '3:00',
+      // },
       {
         id: 'showreel-featured',
-        title: 'Professional Showreel',
-        description: 'Best work highlights and cinematic excellence',
-        videoPath: '/videos/showreel.mp4',
-        posterPath: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_cover.png',
-        duration: '3:00',
+        title: 'Event Highlights',
+        description: 'Professional corporate event montage',
+        videoPath: '/videos/back.mp4',
+        posterPath: '/images/wedding.jpg',
+        duration: '3:20',
       },
       {
-        id: '2',
+        id: '3',
         title: 'Muslim Wedding Celebration',
         description: 'Cultural ceremony + reception highlights - our signature cinematic style',
         videoPath: '/videos/musilm_wedding.mp4',
@@ -44,11 +52,11 @@ const VIDEO_CATEGORIES = [
         duration: '5:15',
       },
       {
-        id: '9',
+        id: '8',
         title: 'ACSIS Haile Grand Recap',
         description: 'Major event highlights showcasing production excellence',
         videoPath: '/videos/ACSIS HAILE GRAND RECAP.mp4',
-        posterPath: '/images/event2.webp',
+        posterPath: '/images/event3.webp',
         duration: '7:15',
       },
     ],
@@ -67,12 +75,28 @@ const VIDEO_CATEGORIES = [
         duration: '4:32',
       },
       {
+        id: '2',
+        title: 'Event Highlights',
+        description: 'Professional corporate event montage',
+        videoPath: '/videos/back.mp4',
+        posterPath: '/images/wedding.jpg',
+        duration: '3:20',
+      },
+      {
         id: '2a',
         title: 'Muslim Wedding Part 2',
         description: 'Extended wedding coverage capturing every precious moment',
         videoPath: '/videos/muslim_weddin2.mp4',
         posterPath: '/images/serg.jpg',
         duration: '4:45',
+      },
+      {
+        id: '3',
+        title: 'Graduation Ceremony',
+        description: 'Professional academic milestone - capturing achievement and celebration',
+        videoPath: '/videos/graduation.mp4',
+        posterPath: '/images/graduate.webp',
+        duration: '3:45',
       },
       {
         id: '5',
@@ -98,7 +122,7 @@ const VIDEO_CATEGORIES = [
         duration: '5:12',
       },
       {
-        id: '7',
+        id: '6',
         title: 'Melse Ceremony',
         description: 'Traditional Ethiopian ceremony - intimate and ceremonial',
         videoPath: '/videos/Melse.mp4',
@@ -106,7 +130,7 @@ const VIDEO_CATEGORIES = [
         duration: '6:20',
       },
       {
-        id: '8',
+        id: '7',
         title: 'Shmglna Event',
         description: 'Cultural celebration documentation - energy and tradition',
         videoPath: '/videos/shmglna.mp4',
@@ -168,22 +192,7 @@ const VIDEO_CATEGORIES = [
         posterPath: '/videos/SOCIAL MEDIAL VIDEOS/1_cover.png',
         duration: '1:05',
       },
-      {
-        id: '3',
-        title: 'Graduation Ceremony',
-        description: 'Professional academic celebration - milestone moments',
-        videoPath: '/videos/graduation.mp4',
-        posterPath: '/images/graduate.webp',
-        duration: '3:45',
-      },
-      {
-        id: '6',
-        title: 'Event Highlights',
-        description: 'Professional corporate event montage',
-        videoPath: '/videos/back.mp4',
-        posterPath: '/images/wedding.jpg',
-        duration: '3:20',
-      },
+    
     ],
   },
 ];
@@ -207,21 +216,26 @@ export default function VideosPage() {
 
   return (
     <PageLayout>
-      {/*  Hero */}
-      <section className="relative py-24 overflow-hidden bg-gradient-to-b from-muted/50 to-background">
-        <div className="container mx-auto px-6 text-center max-w-3xl">
-          <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible">
-            <span className="label-pill mb-6 inline-flex">
+      {/*  Hero - Minimal & Strong */}
+      <section className="relative py-16 md:py-20 overflow-hidden">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-2xl"
+          >
+            <span className="label-pill mb-4 inline-flex">
               <Film className="h-3.5 w-3.5 mr-2" />
               Video Portfolio
             </span>
 
-            <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground md:text-7xl text-balance leading-[1.1]">
-              <span className="text-gradient">Emotion in Motion</span>
+            <h1 className="mb-4 text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
+              Every frame tells <span className="text-gradient">something true.</span>
             </h1>
 
-            <p className="text-lg text-foreground/70 dark:text-white/70 leading-relaxed max-w-2xl mx-auto">
-              Professional videography that captures authentic moments, celebration, and the stories that matter. Every frame tells something true.
+            <p className="text-lg text-muted-foreground leading-relaxed font-light max-w-xl">
+              Professional videography that captures authentic moments and celebrates the stories that matter.
             </p>
           </motion.div>
         </div>
