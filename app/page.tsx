@@ -34,10 +34,10 @@ const featuredReels: VideoReel[] = [
   },
   {
     id: 'reel-2',
-    title: 'Professional Showreel',
-    description: 'Professional event coverage and cinematic moments',
-    videoUrl: '/videos/showreel.mp4',
-    posterUrl: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_cover.png',
+    title: 'Event Showreel',
+    description: 'Professional event coverage and moments',
+    videoUrl: '/videos/ACSIS HAILE GRAND RECAP.mp4',
+    posterUrl: '/images/SOCIAL MEDIAL VIDEOS/vaccation.jpg',
     category: 'Event',
   },
   {
@@ -47,6 +47,14 @@ const featuredReels: VideoReel[] = [
     videoUrl: '/videos/graduation.mp4',
     posterUrl: '/images/graduate.webp',
     category: 'Graduation',
+  },
+   {
+    id: 'reel-4',
+    title: 'Showreel',
+    description: 'Professional event coverage and moments',
+    videoUrl: '/videos/showreel.mp4',
+    posterUrl: '/images/vaccation.jpg',
+    category: 'Event',
   },
 ];
 

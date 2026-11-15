@@ -149,7 +149,7 @@ const VIDEO_CATEGORIES = [
         title: 'Hema Burger Commercial',
         description: 'Cinematic product showcase - professional food videography',
         videoPath: '/images/PRODUCT PHOTOGRAPHY AND VIDEOGRAPHY REALSHOW/Hema burger-.mp4',
-        posterPath: '/images/chef.jpg',
+        posterPath: '/images/hema_burger.png',
         duration: '0:30',
       },
       {

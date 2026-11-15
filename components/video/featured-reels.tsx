@@ -126,7 +126,6 @@ function ReelCard({
     if (videoRef.current) {
       if (isHovered) {
         videoRef.current.play().catch(() => {
-          // Autoplay might fail due to browser policies - that's ok
         });
       } else {
         videoRef.current.pause();
