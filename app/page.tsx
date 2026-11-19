@@ -37,7 +37,7 @@ const featuredReels: VideoReel[] = [
     title: 'Event Showreel',
     description: 'Professional event coverage and moments',
     videoUrl: '/videos/ACSIS HAILE GRAND RECAP.mp4',
-    posterUrl: '/images/SOCIAL MEDIAL VIDEOS/vaccation.jpg',
+    posterUrl: '/images/event4.jpg',
     category: 'Event',
   },
   {
