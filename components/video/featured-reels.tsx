@@ -185,12 +185,8 @@ function ReelCard({
             className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           />
 
-          {/* Overlay */}
-          <motion.div 
-            className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-            initial={{ opacity: 0 }}
-            whileHover={{ opacity: 1 }}
-          />
+          {/* Overlay - Always Visible */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
 
           {/* Play Button */}
           <div className="absolute inset-0 flex items-center justify-center">
@@ -212,15 +208,11 @@ function ReelCard({
             </span>
           </div>
 
-          {/* Title + Description on Hover */}
-          <motion.div 
-            className="absolute bottom-0 left-0 right-0 p-4 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-350 z-10"
-            initial={{ opacity: 0, y: 12 }}
-            whileHover={{ opacity: 1, y: 0 }}
-          >
+          {/* Title + Description - Always Visible */}
+          <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
             <h3 className="font-semibold text-white text-sm leading-tight">{reel.title}</h3>
-            <p className="text-xs text-white/70 mt-1 line-clamp-2">{reel.description}</p>
-          </motion.div>
+            <p className="text-xs text-white/75 mt-1 line-clamp-2">{reel.description}</p>
+          </div>
         </div>
       )}
     </motion.div>
