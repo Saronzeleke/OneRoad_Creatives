@@ -351,11 +351,9 @@ function PortfolioCard({
           </>
         )}
 
-        {/* Gradient overlay */}
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-          initial={{ opacity: 0 }}
-          whileHover={{ opacity: 1 }}
+        {/* Gradient overlay - Always visible for text readability */}
+        <div 
+          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none"
         />
 
         {/* Video indicator badge */}
@@ -384,20 +382,18 @@ function PortfolioCard({
           </motion.div>
         )}
 
-        {/* Title + category */}
-        <motion.div 
-          className="absolute bottom-0 left-0 right-0 p-5 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-350 z-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileHover={{ opacity: 1, y: 0 }}
+        {/* Title + category - Always visible */}
+        <div 
+          className="absolute bottom-0 left-0 right-0 p-5 z-20"
         >
           <h3 className="font-semibold text-white text-sm leading-tight">{item.title}</h3>
           {item.description && (
-            <p className="text-xs text-white/70 mt-1.5 line-clamp-2">{item.description}</p>
+            <p className="text-xs text-white/80 mt-1.5 line-clamp-2">{item.description}</p>
           )}
           {item.category && (
-            <span className="text-xs text-white/50 mt-2.5 block uppercase tracking-wide font-medium">{item.category}</span>
+            <span className="text-xs text-white/70 mt-2.5 block uppercase tracking-wide font-medium">{item.category}</span>
           )}
-        </motion.div>
+        </div>
       </div>
     </motion.div>
   );

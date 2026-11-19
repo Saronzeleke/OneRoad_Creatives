@@ -46,7 +46,7 @@ export function TestimonialCard({ testimonial, index = 0 }: TestimonialCardProps
       viewport={{ once: true, margin: '-100px' }}
       className="group relative h-full"
     >
-      {/* Card container with luxury styling */}
+      {/* Card container with styling */}
       <motion.div 
         className="card-luxury relative h-full overflow-hidden border border-border/40 p-8 bg-background/50"
         whileHover={{ 

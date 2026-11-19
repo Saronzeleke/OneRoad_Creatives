@@ -6,7 +6,7 @@ import { FeaturedReels, type VideoReel } from '@/components/video/featured-reels
 import { ProductShowcase } from '@/components/portfolio/product-showcase';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Camera, Sparkles, Users, ArrowRight, Play, Aperture, Video, Images, Star } from 'lucide-react';
+import { Camera, Sparkles, Users, ArrowRight, Play, Aperture, Video, Images } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { getFeaturedVideos } from '@/lib/video/video-manager';
@@ -36,8 +36,8 @@ const featuredReels: VideoReel[] = [
     id: 'reel-2',
     title: 'Event Showreel',
     description: 'Professional event coverage and moments',
-    videoUrl: '/videos/ACSIS HAILE GRAND RECAP.mp4',
-    posterUrl: '/images/event4.jpg',
+    videoUrl: '/videos/ACSIS _HAILE_GRAND_RECAP.mp4',
+    posterUrl: '/images/event2.webp',
     category: 'Event',
   },
   {
@@ -51,10 +51,10 @@ const featuredReels: VideoReel[] = [
    {
     id: 'reel-4',
     title: 'Showreel',
-    description: 'Professional event coverage and moments',
+    description: 'Cinimatic videoshoot coverage and moments',
     videoUrl: '/videos/showreel.mp4',
     posterUrl: '/images/vaccation.jpg',
-    category: 'Event',
+    category: 'videoshoot',
   },
 ];
 
@@ -181,6 +181,34 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/*Trust Strip - Social Proof Immediately After Hero */}
+      <section className="relative py-8 bg-background border-b border-border/30">
+        <div className="container mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 text-center"
+          >
+            <div>
+              <div className="text-3xl font-bold text-primary mb-1">40+</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Happy Clients</div>
+            </div>
+            <div className="hidden sm:block w-px h-12 bg-border/50"></div>
+            <div>
+              <div className="text-3xl font-bold text-primary mb-1">50+</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Films & Photos</div>
+            </div>
+            <div className="hidden sm:block w-px h-12 bg-border/50"></div>
+            <div>
+              <div className="text-3xl font-bold text-primary mb-1">6+</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Years Crafting</div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/*The Standard (Why Choose Us) */}
       <section className="py-32 bg-muted relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
@@ -222,14 +250,23 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="p-8 border border-border rounded-xl hover:border-primary/60 transition-all duration-300 bg-card hover:bg-card/90"
+                transition={{ delay: index * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                className="p-8 border border-border rounded-xl bg-card hover:bg-card/90 hover:border-primary/60 hover:shadow-lg transition-all duration-300 group cursor-pointer relative overflow-hidden"
               >
-                <div className="mb-6">
-                  <feature.icon className="h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                {/* Subtle glow on hover */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/0 group-hover:from-primary/5 group-hover:to-primary/0 transition-all duration-300 pointer-events-none" />
+                
+                <div className="mb-6 relative z-10">
+                  <motion.div
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <feature.icon className="h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                  </motion.div>
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-foreground tracking-tight">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed font-light">{feature.description}</p>
+                <h3 className="mb-3 text-xl font-bold text-foreground tracking-tight relative z-10">{feature.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed font-light relative z-10">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -297,11 +334,11 @@ export default function Home() {
                 tag: 'Wedding',
               },
               {
-                id: 'service-5',
-                title: 'Portraiture',
-                description: 'Professional portraits that reveal personality with precision lighting and composition.',
-                image: '/images/serg.jpg',
-                tag: 'Portrait',
+              id: 'service-5',
+              title: 'Islamic Wedding',
+              description: 'Capturing the beauty of love, faith, and tradition through timeless moments that make every wedding unforgettable.',
+              image: '/images/musilm_wedding.jpg',
+              tag: 'Islamic Wedding',
               },
               {
                 id: 'service-6',
@@ -341,7 +378,7 @@ export default function Home() {
                   </motion.span>
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 p-8 z-10 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <div className="absolute bottom-0 left-0 right-0 p-8 z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
                   <motion.h3 
                     className="mb-3 text-2xl font-bold text-white tracking-tight leading-tight"
                     initial={{ opacity: 0, y: 10 }}
@@ -351,12 +388,12 @@ export default function Home() {
                     {service.title}
                   </motion.h3>
                   <motion.p 
-                    className="text-sm text-white/85 leading-relaxed font-light mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100"
+                    className="text-sm text-white/85 leading-relaxed font-light mb-4"
                   >
                     {service.description}
                   </motion.p>
                   <motion.div 
-                    className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150"
+                    className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest"
                     whileHover={{ x: 4 }}
                   >
                     Learn More <ArrowRight className="h-3.5 w-3.5" />
@@ -420,9 +457,9 @@ export default function Home() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
                 <div className="absolute inset-0 flex items-end p-6 z-10">
-                  <p className="text-white font-semibold text-sm translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                  <p className="text-white font-semibold text-sm">
                     {item.title}
                   </p>
                 </div>
@@ -446,12 +483,12 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="mb-16 text-center"
             >
-              <span className="label-pill mb-5 inline-flex">Client Stories</span>
+              <span className="label-pill mb-5 inline-flex">Client Work</span>
               <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                Words From Our Clients
+                Trusted by Professionals
               </h2>
               <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
-                Hear what our satisfied clients have to say about their experience.
+                Real results from real clients. Weddings, events, brands, and moments that matter.
               </p>
             </motion.div>
 
@@ -482,53 +519,33 @@ export default function Home() {
                   
                   {/* Enhanced Dark Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-90 group-hover:opacity-85 transition-opacity duration-500" />
-                  
-                  {/* Star Rating Badge */}
-                  {testimonial.rating && testimonial.rating > 0 && (
-                    <div className="absolute top-6 left-6 z-20 flex gap-1.5 px-3 py-1.5 bg-primary/80 backdrop-blur-md border border-primary/40 rounded-full">
-                      {Array.from({ length: testimonial.rating }).map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-white text-white" />
-                      ))}
-                    </div>
-                  )}
 
-                  {/* Content - Bottom Overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-8 z-10 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    {/* Client Name */}
-                    <motion.h3 
-                      className="mb-3 text-2xl font-bold text-white tracking-tight leading-tight"
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
+                  {/* Content - Bottom Overlay - Always Visible */}
+                  <div className="absolute bottom-0 left-0 right-0 p-8 z-10 bg-gradient-to-t from-black/98 via-black/85 to-transparent flex flex-col justify-end h-full">
+                    {/* Testimonial Quote - THE HERO */}
+                    <p 
+                      className="text-base text-white/95 leading-relaxed font-light mb-6 italic"
+                    >
+                      "{testimonial.testimonial_text}"
+                    </p>
+
+                    {/* Client Info - Name + Professional Context */}
+                    <h3 
+                      className="mb-1 text-lg font-bold text-white tracking-tight"
                     >
                       {testimonial.client_name}
-                    </motion.h3>
+                    </h3>
 
-                    {/* Title & Company */}
+                    {/* Title & Company - Professional Credibility */}
                     {(testimonial.client_title || testimonial.client_company) && (
-                      <motion.p 
-                        className="text-xs text-primary/90 uppercase tracking-widest font-bold mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-75"
+                      <p 
+                        className="text-xs text-white/70 font-semibold mb-4"
                       >
                         {testimonial.client_title}
                         {testimonial.client_title && testimonial.client_company && ' • '}
                         {testimonial.client_company}
-                      </motion.p>
+                      </p>
                     )}
-
-                    {/* Testimonial Quote */}
-                    <motion.p 
-                      className="text-sm text-white/90 leading-relaxed font-light mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100"
-                    >
-                      "{testimonial.testimonial_text}"
-                    </motion.p>
-
-                    {/* CTA */}
-                    <motion.div 
-                      className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150"
-                      whileHover={{ x: 4 }}
-                    >
-                      View Work <ArrowRight className="h-3.5 w-3.5" />
-                    </motion.div>
                   </div>
                 </motion.div>
               ))}
