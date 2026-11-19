@@ -62,13 +62,13 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
 
   return (
     <>
-      {/* Category Filter */}
+      {/* Category Filter - Clean professional navigation */}
       {categories.length > 0 && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-16 flex flex-wrap gap-3 justify-center"
+          className="mb-20 flex flex-wrap gap-3 justify-center"
         >
           <CategoryButton
             category="all"
@@ -87,15 +87,17 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
         </motion.div>
       )}
 
-      {/* Gallery Grid - Responsive layout with video support */}
+      {/* Gallery Grid - Professional unified layout */}
+      {/* All items (videos and images) same 1x width for consistent professional rhythm */}
+      {/* Each maintains proper aspect ratio: videos 16:9, images 1:1 */}
       <motion.div 
         layout
         variants={containerVariants}
         initial={isInitialLoad ? 'hidden' : 'visible'}
         animate="visible"
-        className="grid gap-6 auto-rows-max"
+        className="grid gap-6 w-full auto-rows-max"
         style={{
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
         }}
       >
         <AnimatePresence mode="popLayout">
@@ -107,10 +109,10 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
               initial="hidden"
               animate="visible"
               exit="exit"
+              className="w-full"
               style={{
-                gridColumn: isVideo(item) ? 'span 2' : 'span 1',
+                gridColumn: 'span 1',
               }}
-              className="max-[640px]:!col-span-1"
             >
               <PortfolioCard
                 item={item}
@@ -202,6 +204,8 @@ function CategoryButton({
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3, delay: delayIndex * 0.05 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.98 }}
       onClick={onClick}
       className={`relative px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wide transition-all duration-300 ${
         selected
@@ -276,13 +280,13 @@ function PortfolioCard({
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.93 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="card-luxury group relative overflow-hidden cursor-pointer h-full"
+      className="card-luxury group relative overflow-hidden cursor-pointer h-full w-full"
       onClick={onOpen}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Video aspect ratio 16:9, Image aspect ratio 1:1 */}
-      <div className={`relative overflow-hidden bg-secondary ${isVideoItem ? 'aspect-video' : 'aspect-square'}`}>
+      <div className={`relative w-full overflow-hidden bg-secondary ${isVideoItem ? 'aspect-video' : 'aspect-square'}`}>
         
         {/* --- VIDEO RENDERING LOGIC --- */}
         {isVideoItem ? (
@@ -356,15 +360,16 @@ function PortfolioCard({
           className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none"
         />
 
-        {/* Video indicator badge */}
+        {/* Video indicator badge - Always visible for videos */}
         {isVideoItem && (
           <motion.div 
-            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ opacity: 1, scale: 1 }}
+            className="absolute top-4 left-4 z-20"
+            animate={{ opacity: [0.8, 1, 0.8] }}
+            transition={{ duration: 2, repeat: Infinity }}
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/60 backdrop-blur-md border border-white/20 shadow-lg">
-              <Play className="h-3.5 w-3.5 text-white fill-white ml-0.5" />
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/95 backdrop-blur-md border border-primary/40 rounded-lg shadow-lg">
+              <Play className="h-3.5 w-3.5 text-white fill-white" />
+              <span className="text-xs font-bold text-white">VIDEO</span>
             </div>
           </motion.div>
         )}
@@ -372,26 +377,37 @@ function PortfolioCard({
         {/* Zoom icon for photos */}
         {!isVideoItem && (
           <motion.div 
-            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+            className="absolute top-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             initial={{ opacity: 0, scale: 0.8 }}
             whileHover={{ opacity: 1, scale: 1 }}
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/60 backdrop-blur-md border border-white/20 shadow-lg">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 backdrop-blur-md border border-white/20 shadow-lg">
               <ZoomIn className="h-3.5 w-3.5 text-white" />
             </div>
           </motion.div>
         )}
 
-        {/* Title + category - Always visible */}
+        {/* Title + category + description - Always visible, prominent */}
         <div 
           className="absolute bottom-0 left-0 right-0 p-5 z-20"
         >
-          <h3 className="font-semibold text-white text-sm leading-tight">{item.title}</h3>
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <div className="flex-1">
+              <h3 className="font-bold text-white text-base leading-tight mb-2">{item.title}</h3>
+              {item.category && (
+                <span className="text-xs text-primary/90 font-semibold uppercase tracking-widest">{item.category}</span>
+              )}
+            </div>
+            {isVideoItem && (
+              <div className="flex-shrink-0">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/90 backdrop-blur-sm">
+                  <Play className="h-3.5 w-3.5 text-white fill-white ml-0.5" />
+                </div>
+              </div>
+            )}
+          </div>
           {item.description && (
-            <p className="text-xs text-white/80 mt-1.5 line-clamp-2">{item.description}</p>
-          )}
-          {item.category && (
-            <span className="text-xs text-white/70 mt-2.5 block uppercase tracking-wide font-medium">{item.category}</span>
+            <p className="text-xs text-white/80 line-clamp-2">{item.description}</p>
           )}
         </div>
       </div>
