@@ -6,9 +6,11 @@ import type { Database } from '@/types/database';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import Image from 'next/image';
 import { ServiceCard } from '@/components/services/service-card';
-import { HeroServices } from '@/components/services/hero-services';
+import { ServicesHero } from '@/components/services/services-hero';
+import { ServiceProcess } from '@/components/services/service-process';
+import { ServicesWhy } from '@/components/services/services-why';
+import { ServicesCTA } from '@/components/services/services-cta';
 
 export const metadata: Metadata = generateMetadata(seoConfig.services);
 
@@ -32,41 +34,47 @@ const defaultServices = [
     price: 2500,
     duration_minutes: 480,
     image: '/images/wedding.jpg',
-  },
-  {
-    name: 'Professional Portraits',
-    description: 'Controlled studio environment with bespoke lighting. We build the frame to reveal who you actually are—not what you think a portrait should be.',
-    price: 250,
-    duration_minutes: 90,
-    image: '/images/Events/event6.jpg',
-  },
-  {
-    name: 'Event Photography',
-    description: 'Presence from first guest to final moments. We blend into your event and emerge with images that prove something remarkable happened here.',
-    price: 800,
-    duration_minutes: 240,
-    image: '/images/Events/DSC00892.jpg',
+    featured: true,
   },
   {
     name: 'Corporate Events',
     description: 'Professional coverage for conferences, galas, and team milestones. Branded color grading, edited for impact. Images that reinforce who you are as an organization.',
-    price: 1000,
+    price: 1500,
     duration_minutes: 360,
     image: '/images/Events/event3.jpg',
+    featured: false,
+  },
+  {
+    name: 'Event Photography',
+    description: 'Presence from first guest to final moments. We blend into your event and emerge with images that prove something remarkable happened here.',
+    price: 1200,
+    duration_minutes: 240,
+    image: '/images/Events/DSC00892.jpg',
+    featured: false,
   },
   {
     name: 'Graduation & Milestones',
     description: 'Academic achievement deserves cinematic treatment. We capture the significance—the work, the growth, the moment everything changes.',
-    price: 600,
+    price: 800,
     duration_minutes: 180,
     image: '/images/graduate.webp',
+    featured: false,
+  },
+  {
+    name: 'Professional Portraits',
+    description: 'Controlled studio environment with bespoke lighting. We build the frame to reveal who you actually are—not what you think a portrait should be.',
+    price: 350,
+    duration_minutes: 90,
+    image: '/images/Events/event6.jpg',
+    featured: false,
   },
   {
     name: 'Commercial & Brand Photography',
     description: 'Product work that sells. Strategic styling, meticulous lighting, and edited to your brand standards. Visuals designed to make your business unforgettable.',
-    price: 500,
+    price: 1000,
     duration_minutes: 120,
     image: '/images/chef.jpg',
+    featured: false,
   },
 ];
 
@@ -76,33 +84,34 @@ export default async function ServicesPage() {
 
   return (
     <PageLayout>
-      {/* Hero Section - Redesigned with Visual Interest */}
-      <HeroServices />
+      <ServicesHero />
+      <ServiceProcess />
+      <ServicesWhy />
 
-      {/* Services Grid */}
-      <section className="py-32 bg-muted" id="services-grid">
+      {/* Services Grid - Premium */}
+      <section className="py-16 md:py-24 bg-background relative" id="services-grid">
         <div className="container mx-auto px-6">
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Transparent Pricing. Premium Execution.</h2>
+            <p className="text-base text-muted-foreground max-w-2xl mb-8">
+              From intimate portraits to full-day productions. Each package is crafted for premium results.
+            </p>
+            <div className="inline-block px-4 py-3 rounded-lg border border-primary/30 bg-primary/5">
+              <p className="text-sm font-semibold text-primary">
+                Premium availability: 4–6 month lead time for bookings
+              </p>
+            </div>
+          </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {displayServices.map((service, index) => (
               <ServiceCard key={index} service={service} index={index} />
             ))}
           </div>
-
-          {/* CTA */}
-          <div className="mt-24 text-center">
-            <h3 className="text-2xl font-bold text-foreground mb-3">Ready-to-Launch Projects</h3>
-            <p className="text-muted-foreground mb-8 text-lg max-w-2xl mx-auto">
-              Don't see the exact fit? We craft custom solutions around your vision.
-            </p>
-            <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest">
-              <Link href="/contact">
-                Discuss Your Project
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
         </div>
       </section>
+
+      {/* Final CTA */}
+      <ServicesCTA />
     </PageLayout>
   );
 }
