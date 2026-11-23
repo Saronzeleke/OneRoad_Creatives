@@ -1,7 +1,7 @@
 'use client';
 
 import { PageLayout } from '@/components/layout/page-layout';
-import { Target, Eye, Award, Clock, Camera, ArrowRight, Zap, Compass, Focus, Crown } from 'lucide-react';
+import { Target, Eye, Award, Clock, Camera, ArrowRight, Zap, Compass, Focus, Crown, Briefcase, Film, Wand2, Package } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -153,42 +153,127 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Stats*/}
+      {/* Stats - Cinematic Section */}
       <section className="py-32 bg-background relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
         <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-            {[
-              { icon: Camera, label: 'Moments Captured', value: '50+' },
-              { icon: Award, label: 'Happy Clients', value: '40+' },
-              { icon: Award, label: 'Awards Won', value: '3+' },
-              { icon: Clock, label: 'Years of Craft', value: '6+' },
-            ].map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -8 }}
-                className="card-luxury p-8 text-center border border-border/40 bg-card/50 backdrop-blur-sm hover:border-primary/40 transition-all duration-300"
-              >
-                <motion.div 
-                  className="icon-container mx-auto mb-5"
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
+          <div className="mb-20 text-center">
+            <motion.h2 
+              className="text-4xl md:text-5xl font-bold tracking-tight text-foreground text-balance"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              By The Numbers
+            </motion.h2>
+          </div>
+
+          {/* Asymmetric Cinematic Stats Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            {/* Large stat - Moments */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0 }}
+              className="lg:col-span-2 lg:row-span-2"
+            >
+              <div className="h-full flex flex-col items-center justify-center p-12 md:p-16 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/8 to-primary/0 backdrop-blur-sm hover:border-primary/50 transition-all duration-300">
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2, type: 'spring', stiffness: 100 }}
                 >
-                  <stat.icon className="h-5 w-5" />
+                  <Camera className="h-12 w-12 text-primary mb-6" />
                 </motion.div>
-                <div className="stat-number mb-2 text-4xl text-gradient font-bold">{stat.value}</div>
-                <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">{stat.label}</div>
-              </motion.div>
-            ))}
+                <motion.div 
+                  className="text-7xl md:text-8xl font-black text-gradient mb-4 leading-none"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                >
+                  50+
+                </motion.div>
+                <div className="text-center">
+                  <p className="text-lg md:text-xl font-bold text-foreground mb-3">Moments Captured</p>
+                  <p className="text-sm text-muted-foreground">10+ Weddings • 15+ Events • 25+ Commercial</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Happy Clients */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <div className="h-full flex flex-col items-center justify-center p-10 rounded-xl border border-border/40 bg-card/50 backdrop-blur-sm hover:border-primary/40 transition-all duration-300">
+                <Award className="h-8 w-8 text-primary mb-4" />
+                <motion.div 
+                  className="text-5xl font-black text-gradient mb-2"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                >
+                  40+
+                </motion.div>
+                <p className="text-sm font-bold text-foreground text-center">Happy Clients</p>
+              </div>
+            </motion.div>
+
+            {/* Awards Won */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="h-full flex flex-col items-center justify-center p-10 rounded-xl border border-border/40 bg-card/50 backdrop-blur-sm hover:border-primary/40 transition-all duration-300">
+                <Award className="h-8 w-8 text-primary mb-4" />
+                <motion.div 
+                  className="text-5xl font-black text-gradient mb-2"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                >
+                  3+
+                </motion.div>
+                <p className="text-sm font-bold text-foreground text-center">Awards Won</p>
+              </div>
+            </motion.div>
+
+            {/* Years of Craft */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <div className="h-full flex flex-col items-center justify-center p-10 rounded-xl border border-border/40 bg-card/50 backdrop-blur-sm hover:border-primary/40 transition-all duration-300">
+                <Clock className="h-8 w-8 text-primary mb-4" />
+                <motion.div 
+                  className="text-5xl font-black text-gradient mb-2"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                >
+                  6+
+                </motion.div>
+                <p className="text-sm font-bold text-foreground text-center">Years of Craft</p>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/*  Our Approach */}
+      {/* Our Approach - Film Production Pipeline */}
       <section className="py-32 bg-muted">
         <div className="container mx-auto px-6">
           <div className="mb-16 text-center">
@@ -207,37 +292,84 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              The ONEROAD Creatives Process
+              The Film Production <span className="text-gradient">Pipeline</span>
             </motion.h2>
           </div>
-          <div className="max-w-3xl mx-auto">
-            <div className="space-y-8">
+
+          {/* Pipeline Grid */}
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-4">
               {[
-                { step: '01', title: 'Listen & Understand', description: 'We start by understanding your vision, budget, timeline, and the story you want to tell. No assumptions. No shortcuts.' },
-                { step: '02', title: 'Plan & Prepare', description: 'Strategic planning ensures every detail is covered — location, lighting, timing, and contingencies. We arrive ready to execute.' },
-                { step: '03', title: 'Capture with Intention', description: 'On set, we work with precision and flexibility. We get the shots you need, then we push for moments that transcend expectations.' },
-                { step: '04', title: 'Craft & Deliver', description: 'Precision editing, rich color grading, and effortless polish. We transform your raw visuals into a finished masterpiece, delivered on time, every time.' },
+                { 
+                  step: 'Pre-Production', 
+                  icon: Briefcase,
+                  description: 'Listen, understand your vision, plan every detail — location scouting, lighting design, shot list preparation.',
+                  color: 'from-blue-500/20 to-blue-600/10'
+                },
+                { 
+                  step: 'On Set', 
+                  icon: Film,
+                  description: 'Execute with precision and flexibility. Capture planned shots, then push for moments that transcend expectations.',
+                  color: 'from-purple-500/20 to-purple-600/10'
+                },
+                { 
+                  step: 'Post-Production', 
+                  icon: Wand2,
+                  description: 'Color grading, sound design, pacing, effects. Transform raw footage into a polished masterpiece.',
+                  color: 'from-amber-500/20 to-amber-600/10'
+                },
+                { 
+                  step: 'Delivery', 
+                  icon: Package,
+                  description: 'Final exports, multiple formats, archival quality. Delivered on time, every time, ready for impact.',
+                  color: 'from-emerald-500/20 to-emerald-600/10'
+                },
               ].map((item, idx) => (
                 <motion.div
                   key={item.step}
-                  className="flex gap-6 md:gap-8"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  className="group relative"
                 >
-                  <div className="flex-shrink-0">
+                  <div className={`h-full rounded-xl border border-border/50 bg-gradient-to-br ${item.color} backdrop-blur-sm p-8 hover:border-primary/50 transition-all duration-300`}>
+                    {/* Step Number as Film Frame Counter */}
                     <motion.div 
-                      className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/40"
-                      whileHover={{ scale: 1.15, backgroundColor: 'rgba(var(--primary-rgb), 0.2)' }}
+                      className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded border border-primary/40 bg-primary/10 font-mono text-sm font-bold text-primary"
+                      whileHover={{ scale: 1.1, backgroundColor: 'rgba(var(--primary-rgb), 0.2)' }}
                       transition={{ duration: 0.3 }}
                     >
-                      <span className="text-sm font-bold text-primary">{item.step}</span>
+                      {String(idx + 1).padStart(2, '0')}
                     </motion.div>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="mb-2 text-lg font-bold text-foreground">{item.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+
+                    {/* Icon */}
+                    <motion.div 
+                      className="mb-4"
+                      whileHover={{ scale: 1.2, rotate: 10 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <item.icon className="h-8 w-8 text-primary" />
+                    </motion.div>
+
+                    {/* Title */}
+                    <h3 className="mb-3 text-lg font-bold text-foreground tracking-tight">{item.step}</h3>
+
+                    {/* Description */}
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+
+                    {/* Connector Arrow (hidden on last item) */}
+                    {idx < 3 && (
+                      <motion.div 
+                        className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: idx * 0.1 + 0.3 }}
+                      >
+                        <ArrowRight className="h-5 w-5 text-primary/40" />
+                      </motion.div>
+                    )}
                   </div>
                 </motion.div>
               ))}
@@ -246,7 +378,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* The Team */}
+      {/* The Team - Founders with Personality */}
       <section className="py-32 bg-background">
         <div className="container mx-auto px-6">
           {/* Founders Section */}
@@ -261,10 +393,13 @@ export default function AboutPage() {
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4 text-balance">
               Our <span className="text-gradient">Founders</span>
             </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Two visionaries dedicated to transforming creative production into an art form.
+            </p>
           </motion.div>
 
           <motion.div
-            className="grid gap-12 md:grid-cols-2 max-w-4xl mx-auto mb-32"
+            className="grid gap-12 md:grid-cols-2 max-w-5xl mx-auto mb-32"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -273,13 +408,17 @@ export default function AboutPage() {
             {[
               {
                 name: 'Amanuel Endashaw',
-                role: 'Founder & General Manager',
-                bio: 'Visionary leader and creative entrepreneur with a passion for cinematic storytelling and technical excellence. Amanuel drives the strategic direction and creative vision of OneRoad Creatives.',
+                role: 'Founder & Creative Director',
+                philosophy: 'Every frame tells a story. We don\'t capture moments—we craft narratives.',
+                bio: 'Visionary director and creative entrepreneur with a passion for cinematic storytelling and technical excellence.',
+                photo_path: '/images/aman.jpg',
               },
               {
                 name: 'Bitsiet Abel',
-                role: 'Co-founder & Client Manager',
-                bio: 'Dedicated professional specializing in client relations and project coordination. Bitsiet ensures seamless collaboration with clients and manages operational excellence across all projects.',
+                role: 'Co-founder & Operations Lead',
+                philosophy: 'Excellence in execution. Flawless collaboration from concept to delivery.',
+                bio: 'Dedicated professional specializing in client relations and operational precision across all projects.',
+                photo_path: '/images/b-1.jpg',
               },
             ].map((founder, index) => (
               <motion.div
@@ -290,27 +429,43 @@ export default function AboutPage() {
                 transition={{ delay: index * 0.15, duration: 0.5 }}
                 className="group"
               >
-                <div className="relative aspect-square mb-6 rounded-xl overflow-hidden bg-muted border border-border/50 group-hover:border-primary/50 transition-all duration-300 shadow-md group-hover:shadow-lg">
+                {/* Photo */}
+                <div className="relative aspect-square mb-8 rounded-2xl overflow-hidden bg-muted border border-border/50 group-hover:border-primary/50 transition-all duration-300 shadow-lg group-hover:shadow-xl">
                   <Image
-                    src="/images/teamphoto.jpg"
+                    src={founder.photo_path}
                     alt={founder.name}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 50vw"
                     priority
                   />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
-                <h3 className="text-2xl font-bold text-foreground mb-1 tracking-tight">{founder.name}</h3>
+
+                {/* Content */}
+                <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2 tracking-tight">{founder.name}</h3>
                 <p className="text-sm font-semibold text-primary mb-4 tracking-wide uppercase">{founder.role}</p>
-                <p className="text-muted-foreground leading-relaxed">
+                
+                {/* One-line Philosophy */}
+                <motion.p 
+                  className="text-lg font-light text-foreground italic mb-4 leading-relaxed border-l-2 border-primary/50 pl-4"
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.15 + 0.2 }}
+                >
+                  "{founder.philosophy}"
+                </motion.p>
+
+                {/* Bio - Shorter */}
+                <p className="text-muted-foreground leading-relaxed text-sm">
                   {founder.bio}
                 </p>
               </motion.div>
             ))}
           </motion.div>
 
-          {/* Unified Team Section */}
+          {/* Creative Team Section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -329,7 +484,8 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-             Behind every great frame is a team moving as one. Our award-winning photographers, cinematographers, and production artists pair technical precision with heart to bring your story to life.            </motion.p>
+              Behind every great frame is a team moving as one. Our award-winning photographers, cinematographers, and production artists pair technical precision with heart to bring your story to life.
+            </motion.p>
           </motion.div>
 
           <motion.div
@@ -339,7 +495,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-4xl mx-auto"
           >
-            <div className="relative aspect-video rounded-xl overflow-hidden bg-muted border border-border/50 shadow-lg group hover:border-primary/50 transition-all duration-300">
+            <div className="relative aspect-video rounded-2xl overflow-hidden bg-muted border border-border/50 shadow-lg group hover:border-primary/50 transition-all duration-300">
               <Image
                 src="/images/teamphoto.jpg"
                 alt="ONEROAD Creative Team"
