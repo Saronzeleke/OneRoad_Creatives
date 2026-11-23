@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Clock, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
 
 interface ServiceCardProps {
   service: any;
@@ -13,8 +14,37 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service, index }: ServiceCardProps) {
   const image = service.image || '/images/wedding.jpg';
-  const price = service.price;
   const duration = service.duration_minutes;
+  const [price, setPrice] = useState<number | null>(service.price || null);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch price from database if not provided
+  useEffect(() => {
+    if (service.price) {
+      setLoading(false);
+      return;
+    }
+
+    const fetchPrice = async () => {
+      try {
+        const response = await fetch('/api/pricing');
+        if (response.ok) {
+          const { data } = await response.json();
+          const pricingMap = data.reduce((map: any, item: any) => {
+            map[item.service_name] = item.base_price;
+            return map;
+          }, {});
+          setPrice(pricingMap[service.name] || null);
+        }
+      } catch (error) {
+        console.error('Failed to fetch pricing:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPrice();
+  }, [service.name, service.price]);
   const name = service.name;
   const description = service.description;
 

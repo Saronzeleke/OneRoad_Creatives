@@ -54,7 +54,7 @@ export default function BookPage() {
     {
       id: 'starter',
       name: 'Starter',
-      price: '$500',
+      price: null,
       duration: '2-4 hours',
       description: 'Perfect for portraits, headshots, and small projects',
       color: 'from-blue-500 to-blue-600',
@@ -70,7 +70,7 @@ export default function BookPage() {
     {
       id: 'professional',
       name: 'Professional',
-      price: '$1,500',
+      price: null,
       duration: '6-8 hours',
       description: 'Ideal for weddings, events, and important moments',
       color: 'from-purple-500 to-purple-600',
@@ -89,7 +89,7 @@ export default function BookPage() {
     {
       id: 'premium',
       name: 'Premium',
-      price: '$2,500',
+      price: null,
       duration: 'Full day',
       description: 'Complete coverage with video and premium deliverables',
       color: 'from-amber-500 to-amber-600',

@@ -31,7 +31,7 @@ const defaultServices = [
   {
     name: 'Wedding Photography & Videography',
     description: 'Day-long cinematic documentation. We capture the ceremony, the tears, the unguarded moments between formality—then deliver a film that plays like your love story.',
-    price: 2500,
+    price: null,
     duration_minutes: 480,
     image: '/images/wedding.jpg',
     featured: true,
@@ -39,7 +39,7 @@ const defaultServices = [
   {
     name: 'Corporate Events',
     description: 'Professional coverage for conferences, galas, and team milestones. Branded color grading, edited for impact. Images that reinforce who you are as an organization.',
-    price: 1500,
+    price: null,
     duration_minutes: 360,
     image: '/images/Events/event3.jpg',
     featured: false,
@@ -47,7 +47,7 @@ const defaultServices = [
   {
     name: 'Event Photography',
     description: 'Presence from first guest to final moments. We blend into your event and emerge with images that prove something remarkable happened here.',
-    price: 1200,
+    price: null,
     duration_minutes: 240,
     image: '/images/Events/DSC00892.jpg',
     featured: false,
@@ -55,7 +55,7 @@ const defaultServices = [
   {
     name: 'Graduation & Milestones',
     description: 'Academic achievement deserves cinematic treatment. We capture the significance—the work, the growth, the moment everything changes.',
-    price: 800,
+    price: null,
     duration_minutes: 180,
     image: '/images/graduate.webp',
     featured: false,
@@ -63,7 +63,7 @@ const defaultServices = [
   {
     name: 'Professional Portraits',
     description: 'Controlled studio environment with bespoke lighting. We build the frame to reveal who you actually are—not what you think a portrait should be.',
-    price: 350,
+    price: null,
     duration_minutes: 90,
     image: '/images/Events/event6.jpg',
     featured: false,
@@ -71,7 +71,7 @@ const defaultServices = [
   {
     name: 'Commercial & Brand Photography',
     description: 'Product work that sells. Strategic styling, meticulous lighting, and edited to your brand standards. Visuals designed to make your business unforgettable.',
-    price: 1000,
+    price: null,
     duration_minutes: 120,
     image: '/images/chef.jpg',
     featured: false,
