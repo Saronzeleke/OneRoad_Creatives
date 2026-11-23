@@ -15,7 +15,7 @@ export default function AboutPage() {
         {/* Subtle cinematic background glow */}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-background to-background pointer-events-none" />
         <div className="container mx-auto px-6 relative z-10">
-          <div className="grid gap-16 lg:grid-cols-2 items-center">
+          <div className="grid gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -23,26 +23,17 @@ export default function AboutPage() {
             >
               <span className="label-pill mb-6 inline-flex">The ONEROAD Creatives Story</span>
               <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground lg:text-7xl text-balance leading-[1.1]">
-                We don't just take photos. <br className="hidden lg:block" />
-                <span className="text-gradient">We direct memories.</span>
+                Premium <span className="text-gradient">visual storytelling</span> <br className="hidden lg:block" />
+                for brands that matter.
               </h1>
               <motion.p 
-                className="mb-5 text-muted-foreground leading-relaxed text-lg font-light"
+                className="mb-8 text-muted-foreground leading-relaxed text-lg font-light"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2, duration: 0.6 }}
               >
-                {/* We believe a single frame can hold a universe of emotion. We don't chase trends—we craft timeless visual narratives. */}
-              </motion.p>
-              <motion.p 
-                className="text-muted-foreground leading-relaxed font-light"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-              >
-                {/* From cinematic weddings to intimate portraits, we blend technical mastery with obsessive storytelling. */}
+                6+ years of cinematic production. 40+ clients. 3 awards. We craft images and films that endure.
               </motion.p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow-primary-sm transition-all duration-300 h-14 px-10 text-sm font-bold uppercase tracking-widest">
@@ -54,57 +45,7 @@ export default function AboutPage() {
               </div>
             </motion.div>
 
-            {/* Right side: Brand Values & Principles */}
-            <motion.div
-              className="relative"
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <div className="space-y-5">
-                {[
-                  {
-                    title: 'Technical Excellence',
-                    subtitle: 'Mastery of light, composition, and craft',
-                    icon: Zap,
-                  },
-                  {
-                    title: 'Intentional Storytelling',
-                    subtitle: 'Every frame serves your narrative',
-                    icon: Compass,
-                  },
-                  {
-                    title: 'Relentless Attention',
-                    subtitle: 'No detail too small for our consideration',
-                    icon: Focus,
-                  },
-                  {
-                    title: 'Timeless Aesthetics',
-                    subtitle: 'Images that endure beyond trends',
-                    icon: Crown,
-                  },
-                ].map((principle, idx) => (
-                  <motion.div
-                    key={principle.title}
-                    className="card-luxury p-6 border border-border/50 bg-background/50 hover:border-primary/50 hover:bg-background/80 transition-all duration-300 group"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 + idx * 0.1 }}
-                    whileHover={{ x: 8 }}
-                  >
-                    <div className="flex items-start gap-4">
-                      <principle.icon className="h-6 w-6 text-primary flex-shrink-0 group-hover:text-primary/80 transition-colors mt-0.5" />
-                      <div className="flex-1">
-                        <h4 className="font-bold text-foreground mb-1 text-sm tracking-tight">{principle.title}</h4>
-                        <p className="text-xs text-muted-foreground leading-relaxed">{principle.subtitle}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-
-            </motion.div>
+            {/* Right side: Empty - let content breathe */}
           </div>
         </div>
       </section>
@@ -198,8 +139,7 @@ export default function AboutPage() {
                   50+
                 </motion.div>
                 <div className="text-center">
-                  <p className="text-lg md:text-xl font-bold text-foreground mb-3">Moments Captured</p>
-                  <p className="text-sm text-muted-foreground">10+ Weddings • 15+ Events • 25+ Commercial</p>
+                  <p className="text-lg md:text-xl font-bold text-foreground mb-3">Projects Delivered</p>
                 </div>
               </div>
             </motion.div>
@@ -222,7 +162,7 @@ export default function AboutPage() {
                 >
                   40+
                 </motion.div>
-                <p className="text-sm font-bold text-foreground text-center">Happy Clients</p>
+                <p className="text-sm font-bold text-foreground text-center">Clients Partnered</p>
               </div>
             </motion.div>
 
@@ -242,9 +182,9 @@ export default function AboutPage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.3 }}
                 >
-                  3+
+                  3
                 </motion.div>
-                <p className="text-sm font-bold text-foreground text-center">Awards Won</p>
+                <p className="text-sm font-bold text-foreground text-center">Awards</p>
               </div>
             </motion.div>
 
@@ -266,7 +206,7 @@ export default function AboutPage() {
                 >
                   6+
                 </motion.div>
-                <p className="text-sm font-bold text-foreground text-center">Years of Craft</p>
+                <p className="text-sm font-bold text-foreground text-center">Years Operating</p>
               </div>
             </motion.div>
           </div>
@@ -292,7 +232,7 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              The Film Production <span className="text-gradient">Pipeline</span>
+              The ONEROAD Creatives Process
             </motion.h2>
           </div>
 
@@ -303,25 +243,25 @@ export default function AboutPage() {
                 { 
                   step: 'Pre-Production', 
                   icon: Briefcase,
-                  description: 'Listen, understand your vision, plan every detail — location scouting, lighting design, shot list preparation.',
+                  description: 'We understand your vision and plan every detail.',
                   color: 'from-blue-500/20 to-blue-600/10'
                 },
                 { 
                   step: 'On Set', 
                   icon: Film,
-                  description: 'Execute with precision and flexibility. Capture planned shots, then push for moments that transcend expectations.',
+                  description: 'We execute with precision and capture your story.',
                   color: 'from-purple-500/20 to-purple-600/10'
                 },
                 { 
                   step: 'Post-Production', 
                   icon: Wand2,
-                  description: 'Color grading, sound design, pacing, effects. Transform raw footage into a polished masterpiece.',
+                  description: 'Color grading, editing, and sound design to finish your project.',
                   color: 'from-amber-500/20 to-amber-600/10'
                 },
                 { 
                   step: 'Delivery', 
                   icon: Package,
-                  description: 'Final exports, multiple formats, archival quality. Delivered on time, every time, ready for impact.',
+                  description: 'Final files delivered on time in all formats you need.',
                   color: 'from-emerald-500/20 to-emerald-600/10'
                 },
               ].map((item, idx) => (
@@ -442,23 +382,9 @@ export default function AboutPage() {
                   <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
 
-                {/* Content */}
                 <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2 tracking-tight">{founder.name}</h3>
                 <p className="text-sm font-semibold text-primary mb-4 tracking-wide uppercase">{founder.role}</p>
-                
-                {/* One-line Philosophy */}
-                <motion.p 
-                  className="text-lg font-light text-foreground italic mb-4 leading-relaxed border-l-2 border-primary/50 pl-4"
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 + 0.2 }}
-                >
-                  "{founder.philosophy}"
-                </motion.p>
-
-                {/* Bio - Shorter */}
-                <p className="text-muted-foreground leading-relaxed text-sm">
+                <p className="text-muted-foreground leading-relaxed">
                   {founder.bio}
                 </p>
               </motion.div>
