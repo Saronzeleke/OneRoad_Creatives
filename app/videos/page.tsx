@@ -269,12 +269,12 @@ export default function VideosPage() {
         {/* Dark overlay background */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/40" />
 
-        {/* Hero content - balanced two column layout */}
+        {/* Hero content */}
         <div className="relative z-10">
           <div className="container mx-auto px-6 py-12 md:py-20 lg:py-28 min-h-[auto] md:min-h-[600px] lg:min-h-screen flex items-center">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center w-full">
             
-            {/* LEFT COLUMN - Text Content */}
+            {/* LEFT COLUMN */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
@@ -325,7 +325,7 @@ export default function VideosPage() {
               </div>
             </motion.div>
 
-            {/* RIGHT COLUMN - Featured Video */}
+            {/* RIGHT COLUMN */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
@@ -371,7 +371,7 @@ export default function VideosPage() {
                 {/* Dark overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-85 group-hover:opacity-75 transition-opacity duration-300 z-30" />
 
-                {/* Play button - responsive sizing */}
+                {/* Play button */}
                 <motion.div
                   className="absolute inset-0 flex items-center justify-center z-40"
                   whileHover={{ scale: 1.15 }}
@@ -382,7 +382,7 @@ export default function VideosPage() {
                   </div>
                 </motion.div>
 
-                {/* Video metadata - responsive sizing */}
+                {/* Video metadata */}
                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-5 z-50 bg-gradient-to-t from-black/98 via-black/80 to-transparent">
                   <h3 className="text-base sm:text-lg md:text-lg font-bold text-white mb-1 md:mb-2">{FEATURED_FILMS[0].title}</h3>
                   <div className="flex items-center gap-1 sm:gap-2">
@@ -417,7 +417,7 @@ export default function VideosPage() {
             </p>
           </motion.div>
 
-          {/* Category Filter - Elegant professional buttons */}
+          {/* Category Filter */}
           <div className="mb-16 flex flex-wrap gap-3">
             <motion.button
               initial={{ opacity: 0, scale: 0.9 }}
@@ -506,7 +506,7 @@ export default function VideosPage() {
         </div>
       </section>
 
-      {/* Premium CTA Section */}
+      {/* CTA Section */}
       <section className="py-20 md:py-32 bg-muted/50 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5" />
         <div className="container mx-auto px-6 relative z-10">
@@ -599,19 +599,19 @@ function VideoCard({ video, index, onPlay }: { video: any; index: number; onPlay
       {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 group-hover:opacity-80 transition-opacity duration-300" />
 
-      {/* Play button - Always visible */}
+      {/* Play button */}
       <div className="absolute inset-0 flex items-center justify-center z-10">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/95 shadow-lg group-hover:scale-125 transition-transform duration-300">
           <Play className="h-6 w-6 text-white fill-white ml-0.5" />
         </div>
       </div>
 
-      {/* Video badge - Always visible top-left */}
+      {/* Video badge */}
       <div className="absolute top-4 left-4 z-20">
         <span className="px-3 py-1 bg-primary/90 backdrop-blur-sm border border-primary/40 text-white text-xs font-bold uppercase tracking-widest rounded-full">VIDEO</span>
       </div>
 
-      {/* Info - Always visible bottom */}
+      {/* Info */}
       <div className="absolute bottom-0 left-0 right-0 p-5 z-20 bg-gradient-to-t from-black/95 via-black/70 to-transparent">
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex-1 min-w-0">

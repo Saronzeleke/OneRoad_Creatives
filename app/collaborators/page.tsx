@@ -15,10 +15,6 @@ interface Collaborator {
   sort_order: number;
 }
 
-/**
- * Default collaborators data - used when API is unavailable
- * All 11 real partners with verified image paths
- */
 const DEFAULT_COLLABORATORS: Collaborator[] = [
   {
     id: '1',

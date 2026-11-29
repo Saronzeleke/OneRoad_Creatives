@@ -58,7 +58,7 @@ export default function AboutPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.4 }}
               >
-                We capture what matters. Whether it's your wedding, your brand's story, or your biggest moment—we shoot it with the same care a filmmaker brings to cinema. No shortcuts, no filters that fake authenticity, just real frames that last.
+                We capture Momements that would matters on your entire life. Whether it's your wedding,Graduation, Diffrent Cultural festivals or events, your brand's story, or your biggest moment—we shoot it with the same care a filmmaker brings to cinema. No shortcuts,just real frames that last.
               </motion.p>
 
               <motion.div
@@ -127,13 +127,13 @@ export default function AboutPage() {
               {
                 title: 'Our Mission',
                 icon: <div className="w-6 h-6 border-2 border-primary rounded-full" />,
-                body: 'Make work that stops people. Every video should grip. Every photo should live in memory. We refuse boring—whether we\'re shooting a 15-second ad, a wedding day, or a brand film, it gets the same uncompromising level of craft.',
+                body: 'Make work that stops people. Every video should grip. Every photo should live in memory. We refuse boring—whether we\'re shooting  a wedding day,Graduation and Your Unforgetable Moments or a brand film, it gets the same uncompromising level of craft.',
                 sub: 'We show up with expertise in lighting, color, pacing, and storytelling. We know how lenses lie and truth looks. We\'ve learned from every shoot, failed on some, perfected on others. That\'s what you get when you hire us.',
               },
               {
                 title: 'Our Vision',
                 icon: <div className="w-1.5 h-7 bg-primary rounded-full" />,
-                body: 'OneRoad Creatives becomes the studio Addis Ababa trusts. Where you don\'t have to explain your vision twice. Where we say yes only when we can deliver excellence, and no when we can\'t.',
+                body: 'OneRoad Creatives becomes the studio Addis Ababa trusts. Where you don\'t have to explain your vision twice.',
                 sub: 'We\'re building something that lasts—not by chasing trends, but by making work our founders believe in. Work we\'d show to other filmmakers and feel proud. That\'s the bar.',
               },
               
@@ -297,7 +297,7 @@ export default function AboutPage() {
             className="mb-16 md:mb-20 max-w-3xl mx-auto text-center"
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-foreground tracking-tight mb-6">The ONEROAD Process</h2>
-            <p className="text-lg md:text-xl text-muted-foreground">Our approach to turning your vision into reality. Step by step. Frame by frame.</p>
+            <p className="text-lg md:text-xl text-muted-foreground">Our approach to turning your vision into reality. Frame by frame.</p>
           </motion.div>
 
           {/* Vertical process list – centered */}
@@ -311,7 +311,7 @@ export default function AboutPage() {
               {
                 step: '02',
                 title: 'Plan & Prepare',
-                description: 'Scout. Test. Prepare. Contingencies built in.'
+                description: 'plan. Test. Prepare. Contingencies built in.'
               },
               {
                 step: '03',

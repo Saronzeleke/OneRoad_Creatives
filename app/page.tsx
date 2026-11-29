@@ -22,7 +22,7 @@ const fadeUp: any = {
   }),
 };
 
-// Featured reels data - showcase key videos
+// Featured reels data 
 const featuredReels: VideoReel[] = [
   {
     id: 'reel-1',
@@ -106,7 +106,7 @@ export default function Home() {
             <source src="/videos/back.mp4" type="video/mp4" />
           </video>
 
-          {/* Deep, moody overlays - intentional dark for cinematic feel */}
+          {/* Deep, moody overlays  */}
           <div className="absolute inset-0 bg-black/75" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
         </div>
@@ -181,7 +181,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/*Trust Strip - Social Proof Immediately After Hero */}
+      {/*Trust Strip */}
       <section className="relative py-8 bg-background border-b border-border/30">
         <div className="container mx-auto px-6">
           <motion.div
@@ -192,7 +192,7 @@ export default function Home() {
             className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 text-center"
           >
             <div>
-              <div className="text-3xl font-bold text-primary mb-1">40+</div>
+              <div className="text-3xl font-bold text-primary mb-1">10+</div>
               <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Happy Clients</div>
             </div>
             <div className="hidden sm:block w-px h-12 bg-border/50"></div>
@@ -517,26 +517,26 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-primary/10" />
                   )}
                   
-                  {/* Enhanced Dark Overlay */}
+                  {/* Dark Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-90 group-hover:opacity-85 transition-opacity duration-500" />
 
-                  {/* Content - Bottom Overlay - Always Visible */}
+                  {/* Content - Bottom Overlay */}
                   <div className="absolute bottom-0 left-0 right-0 p-8 z-10 bg-gradient-to-t from-black/98 via-black/85 to-transparent flex flex-col justify-end h-full">
-                    {/* Testimonial Quote - THE HERO */}
+                    {/* Testimonial Quote */}
                     <p 
                       className="text-base text-white/95 leading-relaxed font-light mb-6 italic"
                     >
                       "{testimonial.testimonial_text}"
                     </p>
 
-                    {/* Client Info - Name + Professional Context */}
+                    {/* Client Info - Name + Context */}
                     <h3 
                       className="mb-1 text-lg font-bold text-white tracking-tight"
                     >
                       {testimonial.client_name}
                     </h3>
 
-                    {/* Title & Company - Professional Credibility */}
+                    {/* Title & Company - Credibility */}
                     {(testimonial.client_title || testimonial.client_company) && (
                       <p 
                         className="text-xs text-white/70 font-semibold mb-4"

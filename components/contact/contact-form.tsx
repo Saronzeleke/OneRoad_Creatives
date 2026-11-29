@@ -7,22 +7,20 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { motion } from 'framer-motion';
-import { CheckCircle, AlertCircle } from 'lucide-react';
+import { CheckCircle, AlertCircle, ChevronDown } from 'lucide-react';
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [csrfToken, setCsrfToken] = useState('');
+  const [showPhoneField, setShowPhoneField] = useState(false);
+  const [interestedInBooking, setInterestedInBooking] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     message: '',
-    service: '',
-    eventDate: '',
-    duration: '',
-    budget: '',
   });
 
   // Fetch CSRF token on component mount
@@ -36,7 +34,6 @@ export function ContactForm() {
         }
       } catch (error) {
         console.warn('Failed to fetch CSRF token:', error);
-        // Continue without CSRF token if fetch fails (form will still work)
       }
     };
 
@@ -51,13 +48,21 @@ export function ContactForm() {
     }));
   };
 
+  const handleBookingCheckChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInterestedInBooking(e.target.checked);
+    setShowPhoneField(e.target.checked);
+    if (!e.target.checked) {
+      setFormData((prev) => ({ ...prev, phone: '' }));
+    }
+  };
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setErrorMessage('');
 
-    // Basic validation
+    // Basic validation - only 3 essential fields
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setSubmitStatus('error');
       setErrorMessage('Please fill in all required fields.');
@@ -74,8 +79,18 @@ export function ContactForm() {
       return;
     }
 
+    // Phone validation if shown and checked
+    if (showPhoneField && interestedInBooking && formData.phone.trim()) {
+      const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+      if (!phoneRegex.test(formData.phone)) {
+        setSubmitStatus('error');
+        setErrorMessage('Please enter a valid phone number.');
+        setIsSubmitting(false);
+        return;
+      }
+    }
+
     try {
-      // Include CSRF token in request headers if available
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
       };
@@ -96,7 +111,9 @@ export function ContactForm() {
       }
 
       setSubmitStatus('success');
-      setFormData({ name: '', email: '', phone: '', message: '', service: '', eventDate: '', duration: '', budget: '' });
+      setFormData({ name: '', email: '', phone: '', message: '' });
+      setInterestedInBooking(false);
+      setShowPhoneField(false);
     } catch (error) {
       setSubmitStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'An unexpected error occurred. Please try again.');
@@ -119,12 +136,14 @@ export function ContactForm() {
             </div>
             <h3 className="mb-2 text-2xl font-bold text-foreground">Message Sent Successfully!</h3>
             <p className="text-muted-foreground mb-6">
-              Thank you for contacting us. We've received your inquiry and will respond within 24 hours. We look forward to working with you.
+              Thank you for reaching out. We've received your message and will respond within 24 hours.
             </p>
             <Button
               onClick={() => {
                 setSubmitStatus('idle');
-                setFormData({ name: '', email: '', phone: '', message: '', service: '', eventDate: '', duration: '', budget: '' });
+                setFormData({ name: '', email: '', phone: '', message: '' });
+                setInterestedInBooking(false);
+                setShowPhoneField(false);
               }}
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
@@ -140,7 +159,13 @@ export function ContactForm() {
     <Card className="border-border bg-card">
       <CardContent className="p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-2">
+          {/* Name Field */}
+          <motion.div 
+            className="space-y-2"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
             <Label htmlFor="name" className="text-foreground font-semibold">
               Full Name <span className="text-primary">*</span>
             </Label>
@@ -155,9 +180,15 @@ export function ContactForm() {
               disabled={isSubmitting}
               className="bg-input border-border text-foreground placeholder:text-muted-foreground"
             />
-          </div>
+          </motion.div>
 
-          <div className="space-y-2">
+          {/* Email Field */}
+          <motion.div 
+            className="space-y-2"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.05 }}
+          >
             <Label htmlFor="email" className="text-foreground font-semibold">
               Email Address <span className="text-primary">*</span>
             </Label>
@@ -173,87 +204,15 @@ export function ContactForm() {
               disabled={isSubmitting}
               className="bg-input border-border text-foreground placeholder:text-muted-foreground"
             />
-          </div>
+          </motion.div>
 
-          <div className="space-y-2">
-            <Label htmlFor="phone" className="text-foreground font-semibold">
-              Phone Number <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
-            </Label>
-            <Input
-              id="phone"
-              name="phone"
-              type="tel"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="+251 93 115 3813"
-              disabled={isSubmitting}
-              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="service" className="text-foreground font-semibold">
-              Service <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
-            </Label>
-            <Input
-              id="service"
-              name="service"
-              value={formData.service}
-              onChange={handleChange}
-              placeholder="e.g., Wedding Photography, Corporate Event"
-              disabled={isSubmitting}
-              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="eventDate" className="text-foreground font-semibold">
-                Event Date <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
-              </Label>
-              <Input
-                id="eventDate"
-                name="eventDate"
-                type="date"
-                value={formData.eventDate}
-                onChange={handleChange}
-                disabled={isSubmitting}
-                className="bg-input border-border text-foreground placeholder:text-muted-foreground"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="duration" className="text-foreground font-semibold">
-                Duration <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
-              </Label>
-              <Input
-                id="duration"
-                name="duration"
-                placeholder="e.g., 4 hours, 8 hours"
-                value={formData.duration}
-                onChange={handleChange}
-                disabled={isSubmitting}
-                className="bg-input border-border text-foreground placeholder:text-muted-foreground"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="budget" className="text-foreground font-semibold">
-              Budget <span className="text-muted-foreground text-xs font-normal">(Optional)</span>
-            </Label>
-            <Input
-              id="budget"
-              name="budget"
-              placeholder="e.g., $1,000 - $5,000"
-              value={formData.budget}
-              onChange={handleChange}
-              disabled={isSubmitting}
-              className="bg-input border-border text-foreground placeholder:text-muted-foreground"
-            />
-          </div>
-
-          <div className="space-y-2">
+          {/* Message Field */}
+          <motion.div 
+            className="space-y-2"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.1 }}
+          >
             <Label htmlFor="message" className="text-foreground font-semibold">
               Message <span className="text-primary">*</span>
             </Label>
@@ -264,16 +223,65 @@ export function ContactForm() {
               onChange={handleChange}
               required
               aria-required="true"
-              placeholder="Tell us about your project, budget, timeline, and what you're looking to accomplish..."
-              rows={6}
+              placeholder="Tell us about your project, vision, and what you'd like to create together..."
+              rows={5}
               disabled={isSubmitting}
               className="bg-input border-border text-foreground placeholder:text-muted-foreground/50 resize-none"
             />
-            <p className="text-xs text-muted-foreground">
-              Provide as much detail as possible so we can better understand your needs.
-            </p>
-          </div>
+          </motion.div>
 
+          {/* Progressive Disclosure: Booking Checkbox */}
+          <motion.div 
+            className="space-y-3 py-2"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.15 }}
+          >
+            <div className="flex items-center gap-3">
+              <input
+                id="interested-booking"
+                type="checkbox"
+                checked={interestedInBooking}
+                onChange={handleBookingCheckChange}
+                disabled={isSubmitting}
+                className="h-4 w-4 rounded border-border bg-input text-primary cursor-pointer"
+              />
+              <Label htmlFor="interested-booking" className="text-foreground font-medium cursor-pointer flex-1">
+                Interested in booking a shoot?
+              </Label>
+            </div>
+          </motion.div>
+
+          {/* Progressive Disclosure: Phone Field (Conditional) */}
+          {showPhoneField && (
+            <motion.div 
+              className="space-y-2"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Label htmlFor="phone" className="text-foreground font-semibold flex items-center gap-2">
+                Phone Number 
+                <span className="text-xs text-muted-foreground font-normal">(Optional)</span>
+              </Label>
+              <Input
+                id="phone"
+                name="phone"
+                type="tel"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="+251 93 115 3813"
+                disabled={isSubmitting}
+                className="bg-input border-border text-foreground placeholder:text-muted-foreground"
+              />
+              <p className="text-xs text-muted-foreground">
+                We'll use this for quick consultations about your project.
+              </p>
+            </motion.div>
+          )}
+
+          {/* Error Message */}
           {submitStatus === 'error' && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
@@ -288,6 +296,7 @@ export function ContactForm() {
             </motion.div>
           )}
 
+          {/* Submit Button */}
           <Button
             type="submit"
             className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold h-12"

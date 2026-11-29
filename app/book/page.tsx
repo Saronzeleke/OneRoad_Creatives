@@ -6,13 +6,19 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowRight, Check, CheckCircle, Zap } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle, Zap, Users, Heart, CreditCard } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { BookingFormSchema, validateBookingForm } from '@/lib/utils/validation';
 
 interface FormErrors {
   [key: string]: string;
+}
+
+interface PricingData {
+  service_name: string;
+  base_price: number;
+  display_label: string;
 }
 
 export default function BookPage() {
@@ -23,6 +29,9 @@ export default function BookPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [csrfToken, setCsrfToken] = useState('');
+  const [pricing, setPricing] = useState<Record<string, number>>({});
+  const [pricingLoading, setPricingLoading] = useState(true);
+  const [pricingError, setPricingError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,7 +41,7 @@ export default function BookPage() {
     budget: '',
   });
 
-  // Fetch CSRF token on component mount
+  // Fetch CSRF token and pricing on component mount
   useEffect(() => {
     const fetchCsrfToken = async () => {
       try {
@@ -43,21 +52,46 @@ export default function BookPage() {
         }
       } catch (error) {
         console.warn('Failed to fetch CSRF token:', error);
-        // Continue without CSRF token if fetch fails (form will still work)
+      }
+    };
+
+    const fetchPricing = async () => {
+      setPricingLoading(true);
+      setPricingError('');
+      try {
+        const response = await fetch('/api/pricing');
+        if (!response.ok) {
+          throw new Error('Failed to fetch pricing');
+        }
+        const data = await response.json();
+        if (data.success && data.data) {
+          const priceMap: Record<string, number> = {};
+          data.data.forEach((item: PricingData) => {
+            priceMap[item.service_name] = item.base_price;
+          });
+          setPricing(priceMap);
+        }
+      } catch (error) {
+        console.error('Error fetching pricing:', error);
+        setPricingError('Unable to load pricing. Please try again later.');
+      } finally {
+        setPricingLoading(false);
       }
     };
 
     fetchCsrfToken();
+    fetchPricing();
   }, []);
 
   const packages = [
     {
       id: 'starter',
       name: 'Starter',
-      price: null,
+      serviceName: 'Starter',
       duration: '2-4 hours',
       description: 'Perfect for portraits, headshots, and small projects',
       color: 'from-blue-500 to-blue-600',
+      badge: 'Includes Photos',
       deliverables: [
         '2-4 hours of photography',
         '50+ edited digital photos',
@@ -70,10 +104,11 @@ export default function BookPage() {
     {
       id: 'professional',
       name: 'Professional',
-      price: null,
+      serviceName: 'Professional',
       duration: '6-8 hours',
       description: 'Ideal for weddings, events, and important moments',
       color: 'from-purple-500 to-purple-600',
+      badge: 'Includes Video & Photos',
       deliverables: [
         '6-8 hours of photography',
         '150+ edited digital photos',
@@ -89,10 +124,11 @@ export default function BookPage() {
     {
       id: 'premium',
       name: 'Premium',
-      price: null,
+      serviceName: 'Premium',
       duration: 'Full day',
       description: 'Complete coverage with video and premium deliverables',
       color: 'from-amber-500 to-amber-600',
+      badge: 'Includes Album & Video',
       deliverables: [
         '10+ hours full day coverage',
         '300+ edited digital photos',
@@ -113,7 +149,6 @@ export default function BookPage() {
     const errors: FormErrors = {};
 
     if (step === 1) {
-      // Use Zod schema validation for immediate feedback
       const validation = validateBookingForm({
         name: formData.name,
         email: formData.email,
@@ -134,7 +169,6 @@ export default function BookPage() {
       if (!formData.eventDate) {
         errors.eventDate = 'Preferred date is required';
       } else {
-        // Validate date with Zod schema
         const validation = validateBookingForm({
           name: formData.name || 'test',
           email: formData.email || 'test@test.com',
@@ -164,7 +198,6 @@ export default function BookPage() {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error for this field when user starts typing
     if (formErrors[name]) {
       setFormErrors((prev) => {
         const updated = { ...prev };
@@ -183,7 +216,6 @@ export default function BookPage() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     
-    // Validate all steps one final time
     if (!validateStep(currentStep)) {
       return;
     }
@@ -205,13 +237,12 @@ export default function BookPage() {
       message: formData.message,
       package: selectedPackage,
       packageName: selectedPackageData?.name,
-      packagePrice: selectedPackageData?.price,
+      packagePrice: pricing[selectedPackageData?.serviceName || ''],
       eventDate: formData.eventDate,
       budget: formData.budget,
     };
 
     try {
-      // Prepare headers with CSRF token if available
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
       };
@@ -220,7 +251,6 @@ export default function BookPage() {
         headers['x-csrf-token'] = csrfToken;
       }
 
-      // Send to /api/bookings endpoint
       const response = await fetch('/api/bookings', {
         method: 'POST',
         headers,
@@ -297,81 +327,171 @@ export default function BookPage() {
         </div>
       </section>
 
+      {/* Trust Elements Section */}
+      {!selectedPackage && (
+        <section className="py-20 bg-gradient-to-b from-background to-muted">
+          <div className="container mx-auto px-6">
+            <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              {/* Happy Clients */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="text-center"
+              >
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 mb-4">
+                  <Users className="h-7 w-7 text-primary" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-2">40+ Happy Clients</h3>
+                <p className="text-muted-foreground">
+                  Trusted by couples, businesses, and creators worldwide.
+                </p>
+              </motion.div>
+
+              {/* Satisfaction Guaranteed */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="text-center"
+              >
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 mb-4">
+                  <Heart className="h-7 w-7 text-primary" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-2">Satisfaction Guaranteed</h3>
+                <p className="text-muted-foreground">
+                  We're committed to delivering exceptional results every time.
+                </p>
+              </motion.div>
+
+              {/* Flexible Payment */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="text-center"
+              >
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 mb-4">
+                  <CreditCard className="h-7 w-7 text-primary" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-2xl font-bold text-foreground mb-2">Flexible Payment Terms</h3>
+                <p className="text-muted-foreground">
+                  Payment plans available to suit your budget.
+                </p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Pricing Packages */}
       {!selectedPackage ? (
         <section className="py-32 bg-muted">
           <div className="container mx-auto px-6">
+            {pricingError && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-8 p-4 bg-destructive/10 border border-destructive/30 rounded-lg text-destructive text-sm max-w-4xl mx-auto"
+              >
+                {pricingError}
+              </motion.div>
+            )}
+
             <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {packages.map((pkg, idx) => (
-                <motion.div
-                  key={pkg.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                >
-                  <Card
-                    className={`border-2 h-full flex flex-col transition-all hover:shadow-lg ${
-                      pkg.featured ? 'border-primary shadow-lg md:scale-105' : 'border-border'
-                    }`}
+              {packages.map((pkg, idx) => {
+                const price = pricing[pkg.serviceName];
+                return (
+                  <motion.div
+                    key={pkg.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.1 }}
                   >
-                    {pkg.featured && (
-                      <div
-                        className={`bg-gradient-to-r ${pkg.color} text-white px-4 py-2 text-center text-sm font-bold flex items-center justify-center gap-1`}
-                      >
-                        <Zap className="h-4 w-4" />
-                        Most Popular
-                      </div>
-                    )}
-                    <CardContent className="p-8 flex flex-col flex-grow">
-                      <h3 className="text-2xl font-bold text-foreground mb-2">{pkg.name}</h3>
-                      <p className="text-muted-foreground mb-6 text-sm">{pkg.description}</p>
+                    <Card
+                      className={`border-2 h-full flex flex-col transition-all hover:shadow-lg ${
+                        pkg.featured ? 'border-primary shadow-lg md:scale-105' : 'border-border'
+                      }`}
+                    >
+                      {pkg.featured && (
+                        <div
+                          className={`bg-gradient-to-r ${pkg.color} text-white px-4 py-2 text-center text-sm font-bold flex items-center justify-center gap-1`}
+                        >
+                          <Zap className="h-4 w-4" />
+                          Most Popular
+                        </div>
+                      )}
+                      <CardContent className="p-8 flex flex-col flex-grow">
+                        <h3 className="text-2xl font-semibold text-foreground mb-2">{pkg.name}</h3>
+                        <p className="text-muted-foreground mb-6 text-sm">{pkg.description}</p>
 
-                      <div className="mb-8">
-                        <div className="text-4xl font-bold text-foreground">{pkg.price}</div>
-                        <div className="text-sm text-muted-foreground mt-1">{pkg.duration}</div>
-                      </div>
+                        {/* Badge */}
+                        <div className="mb-6">
+                          <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full">
+                            {pkg.badge}
+                          </span>
+                        </div>
 
-                      <div className="space-y-3 mb-8 flex-grow">
-                        <div className="font-semibold text-foreground mb-4">What's Included:</div>
-                        {pkg.deliverables.map((item, i) => (
-                          <div key={i} className="flex items-start gap-3">
-                            <Check className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                            <span className="text-sm text-foreground">{item}</span>
-                          </div>
-                        ))}
+                        {/* Price */}
+                        <div className="mb-8">
+                          {pricingLoading ? (
+                            <div className="h-10 bg-muted rounded animate-pulse" />
+                          ) : price ? (
+                            <>
+                              <div className="text-4xl font-bold text-foreground">${price.toLocaleString()}</div>
+                              <div className="text-sm text-muted-foreground mt-1">{pkg.duration}</div>
+                            </>
+                          ) : (
+                            <div className="text-lg text-muted-foreground">Contact for pricing</div>
+                          )}
+                        </div>
 
-                        {pkg.notIncluded.length > 0 && (
-                          <>
-                            <div className="font-semibold text-foreground mt-6 mb-3">Not Included:</div>
-                            {pkg.notIncluded.map((item, i) => (
-                              <div key={i} className="flex items-start gap-3 opacity-60">
-                                <div className="h-5 w-5 border border-muted-foreground rounded flex-shrink-0 mt-0.5" />
-                                <span className="text-sm text-muted-foreground">{item}</span>
-                              </div>
-                            ))}
-                          </>
-                        )}
-                      </div>
+                        {/* Deliverables */}
+                        <div className="space-y-3 mb-8 flex-grow">
+                          <div className="font-semibold text-foreground mb-4">What's Included:</div>
+                          {pkg.deliverables.map((item, i) => (
+                            <div key={i} className="flex items-start gap-3">
+                              <Check className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                              <span className="text-sm text-foreground">{item}</span>
+                            </div>
+                          ))}
 
-                      <Button
-                        onClick={() => {
-                          setSelectedPackage(pkg.id as 'starter' | 'professional' | 'premium');
-                          setCurrentStep(1);
-                          setFormErrors({});
-                        }}
-                        className={`w-full h-12 font-semibold ${
-                          pkg.featured
-                            ? 'bg-primary hover:bg-primary/90 text-primary-foreground'
-                            : 'bg-secondary hover:bg-secondary/90 text-secondary-foreground'
-                        }`}
-                      >
-                        Choose {pkg.name}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
+                          {pkg.notIncluded.length > 0 && (
+                            <>
+                              <div className="font-semibold text-foreground mt-6 mb-3">Not Included:</div>
+                              {pkg.notIncluded.map((item, i) => (
+                                <div key={i} className="flex items-start gap-3 opacity-60">
+                                  <div className="h-5 w-5 border border-muted-foreground rounded flex-shrink-0 mt-0.5" />
+                                  <span className="text-sm text-muted-foreground">{item}</span>
+                                </div>
+                              ))}
+                            </>
+                          )}
+                        </div>
+
+                        <Button
+                          onClick={() => {
+                            setSelectedPackage(pkg.id as 'starter' | 'professional' | 'premium');
+                            setCurrentStep(1);
+                            setFormErrors({});
+                          }}
+                          className={`w-full h-12 font-semibold ${
+                            pkg.featured
+                              ? 'bg-primary hover:bg-primary/90 text-primary-foreground'
+                              : 'bg-secondary hover:bg-secondary/90 text-secondary-foreground'
+                          }`}
+                        >
+                          Choose {pkg.name}
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                );
+              })}
             </div>
 
             {/* Custom Inquiry */}
@@ -437,7 +557,7 @@ export default function BookPage() {
                   <div>
                     <p className="text-sm text-muted-foreground">Selected Package</p>
                     <p className="text-lg sm:text-xl font-bold text-foreground">
-                      {selectedPackageData?.name} - {selectedPackageData?.price}
+                      {selectedPackageData?.name} - ${pricing[selectedPackageData?.serviceName || '']?.toLocaleString() || 'Loading...'}
                     </p>
                   </div>
                   <Button
@@ -712,7 +832,7 @@ export default function BookPage() {
                           <p className="text-muted-foreground mb-4">
                             You're about to submit your booking inquiry for the{' '}
                             <strong>{selectedPackageData?.name}</strong> package (
-                            {selectedPackageData?.price}). Our team will review your request and contact you
+                            ${pricing[selectedPackageData?.serviceName || '']?.toLocaleString() || 'Price pending'}). Our team will review your request and contact you
                             within 24 hours.
                           </p>
                           <p className="text-sm text-muted-foreground">

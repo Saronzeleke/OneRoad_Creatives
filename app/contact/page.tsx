@@ -1,14 +1,22 @@
 'use client';
 
 import { PageLayout } from '@/components/layout/page-layout';
-import { ContactForm } from '@/components/contact/contact-form';
-import { Mail, Phone, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, ArrowRight, AlertCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
+import { useState } from 'react';
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
   const contactDetails = [
     {
       icon: Mail,
@@ -40,6 +48,39 @@ export default function ContactPage() {
     },
   ];
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+      setTimeout(() => setSubmitStatus('idle'), 5000);
+    } catch (error) {
+      setSubmitStatus('error');
+      setErrorMessage(error instanceof Error ? error.message : 'An error occurred');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <PageLayout>
       {/* Hero Section */}
@@ -67,18 +108,107 @@ export default function ContactPage() {
       <section className="py-32 bg-muted">
         <div className="container mx-auto px-6">
           <div className="grid gap-8 lg:gap-16 lg:grid-cols-2">
-            {/* Contact Form */}
+            {/* Contact Form - Simplified */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <div className="mb-6">
-                <h2 className="text-3xl font-bold text-foreground mb-2">Send us a Message</h2>
-                <p className="text-muted-foreground">Fill out the form below and we'll get back to you shortly.</p>
+              <div className="mb-8">
+                <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">Send us a Message</h2>
+                <p className="text-muted-foreground">Just the essentials. We'll handle the rest.</p>
               </div>
-              <ContactForm />
+
+              <Card className="border-border bg-card">
+                <CardContent className="p-6 md:p-8">
+                  {submitStatus === 'success' ? (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="text-center py-8"
+                    >
+                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 mb-4">
+                        <ArrowRight className="h-6 w-6 text-primary" />
+                      </div>
+                      <h3 className="text-lg font-semibold text-foreground mb-2">Message Received</h3>
+                      <p className="text-sm text-muted-foreground">We'll get back to you within 24 hours.</p>
+                    </motion.div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                      <div>
+                        <Label htmlFor="name" className="font-semibold text-foreground mb-2 block">
+                          Your Name <span className="text-primary">*</span>
+                        </Label>
+                        <Input
+                          id="name"
+                          name="name"
+                          placeholder="Amanuel"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          required
+                          disabled={isSubmitting}
+                          className="border-border bg-input text-foreground"
+                        />
+                      </div>
+
+                      <div>
+                        <Label htmlFor="email" className="font-semibold text-foreground mb-2 block">
+                          Email <span className="text-primary">*</span>
+                        </Label>
+                        <Input
+                          id="email"
+                          name="email"
+                          type="email"
+                          placeholder="you@example.com"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          required
+                          disabled={isSubmitting}
+                          className="border-border bg-input text-foreground"
+                        />
+                      </div>
+
+                      <div>
+                        <Label htmlFor="message" className="font-semibold text-foreground mb-2 block">
+                          Tell Us About Your Project <span className="text-primary">*</span>
+                        </Label>
+                        <Textarea
+                          id="message"
+                          name="message"
+                          placeholder="What do you have in mind? Wedding, brand content, event coverage, something else?"
+                          value={formData.message}
+                          onChange={handleInputChange}
+                          required
+                          disabled={isSubmitting}
+                          rows={5}
+                          className="border-border bg-input text-foreground resize-none"
+                        />
+                      </div>
+
+                      {submitStatus === 'error' && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg flex gap-3"
+                        >
+                          <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
+                          <p className="text-sm text-destructive">{errorMessage}</p>
+                        </motion.div>
+                      )}
+
+                      <Button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-11 font-semibold uppercase tracking-wide"
+                      >
+                        {isSubmitting ? 'Sending...' : 'Send Message'}
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </form>
+                  )}
+                </CardContent>
+              </Card>
             </motion.div>
 
             {/* Contact Information */}

@@ -155,10 +155,10 @@ function ReelCard({
         </div>
       )}
 
-      {/* Video Container - Always Show Poster */}
+      {/* Video Container */}
       {!isError && (
         <div className="relative aspect-video bg-black overflow-hidden">
-          {/* Poster Image - Only render if provided, else gradient fallback */}
+          {/* Poster Image */}
           {reel.posterUrl ? (
             <Image
               src={reel.posterUrl}
@@ -171,7 +171,7 @@ function ReelCard({
               onError={onError}
             />
           ) : (
-            /* Professional gradient fallback when no poster */
+            /*  gradient fallback when no poster */
             <div className="absolute inset-0 bg-gradient-to-br from-primary/50 via-primary/30 to-black/80 group-hover:from-primary/60 group-hover:via-primary/40 transition-all duration-700" />
           )}
 
@@ -208,7 +208,7 @@ function ReelCard({
             </span>
           </div>
 
-          {/* Title + Description - Always Visible */}
+          {/* Title + Description  */}
           <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
             <h3 className="font-semibold text-white text-sm leading-tight">{reel.title}</h3>
             <p className="text-xs text-white/75 mt-1 line-clamp-2">{reel.description}</p>
@@ -243,7 +243,6 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
-  // Focus trap: keep focus within modal
   React.useEffect(() => {
     const handleTabKey = (e: KeyboardEvent) => {
       if (e.key !== 'Tab' || !modalRef.current) return;
