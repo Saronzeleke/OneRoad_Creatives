@@ -9,13 +9,30 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [csrfToken, setCsrfToken] = useState('');
+
+  // Fetch CSRF token on mount
+  useEffect(() => {
+    const fetchCsrfToken = async () => {
+      try {
+        const response = await fetch('/api/csrf-token');
+        if (response.ok) {
+          const data = await response.json();
+          setCsrfToken(data.token);
+        }
+      } catch (error) {
+        console.warn('Failed to fetch CSRF token:', error);
+      }
+    };
+    fetchCsrfToken();
+  }, []);
 
   const contactDetails = [
     {
@@ -62,7 +79,10 @@ export default function ContactPage() {
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(csrfToken && { 'x-csrf-token': csrfToken }),
+        },
         body: JSON.stringify(formData),
       });
 
@@ -143,7 +163,7 @@ export default function ContactPage() {
                         <Input
                           id="name"
                           name="name"
-                          placeholder="Amanuel"
+                          placeholder="Amanuel Endashaw"
                           value={formData.name}
                           onChange={handleInputChange}
                           required
@@ -160,7 +180,7 @@ export default function ContactPage() {
                           id="email"
                           name="email"
                           type="email"
-                          placeholder="you@example.com"
+                          placeholder="hello@addisababa.com"
                           value={formData.email}
                           onChange={handleInputChange}
                           required
@@ -257,43 +277,6 @@ export default function ContactPage() {
                   </motion.div>
                 );
               })}
-
-              {/* Quick Links */}
-              <div className="pt-8 border-t border-border/50">
-                <h3 className="font-semibold text-foreground mb-4">Quick Links</h3>
-                <div className="space-y-3">
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full justify-start border-border hover:border-primary/50"
-                  >
-                    <Link href="/book">
-                      Book a Session
-                      <ArrowRight className="ml-auto h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full justify-start border-border hover:border-primary/50"
-                  >
-                    <Link href="/portfolio">
-                      View Portfolio
-                      <ArrowRight className="ml-auto h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full justify-start border-border hover:border-primary/50"
-                  >
-                    <Link href="/services">
-                      Our Services
-                      <ArrowRight className="ml-auto h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
             </motion.div>
           </div>
         </div>
