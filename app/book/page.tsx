@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { PageLayout } from '@/components/layout/page-layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -308,6 +309,7 @@ export default function BookPage() {
   const validateStep = (step: number): boolean => {
     const errors: FormErrors = {};
 
+    // Step 1: Contact Information - STRICT validation
     if (step === 1) {
       const validation = validateBookingForm({
         name: formData.name,
@@ -325,10 +327,24 @@ export default function BookPage() {
       }
     }
 
+    // Step 2: Event Date - STRICT validation
     if (step === 2) {
       if (!formData.eventDate) {
-        errors.eventDate = 'Preferred date is required';
+        errors.eventDate = 'Event date is required';
       } else {
+        // Parse the date string (YYYY-MM-DD format from date input)
+        const [year, month, day] = formData.eventDate.split('-').map(Number);
+        const selectedDate = new Date(year, month - 1, day);
+        
+        // Get today's date at midnight
+        const today = new Date();
+        const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        
+        // Compare: selected date must be >= today
+        if (selectedDate < todayDate) {
+          errors.eventDate = 'Event date must be today or in the future';
+        }
+
         const validation = validateBookingForm({
           name: formData.name || 'test',
           email: formData.email || 'test@test.com',
@@ -344,9 +360,15 @@ export default function BookPage() {
       }
     }
 
+    // Step 3: Project Description - STRICT validation (final step before submission)
     if (step === 3) {
-      if (!formData.message.trim()) errors.message = 'Please tell us about your project';
-      else if (formData.message.length < 10) errors.message = 'Message must be at least 10 characters';
+      if (!formData.message.trim()) {
+        errors.message = 'Project description is required';
+      } else if (formData.message.length < 20) {
+        errors.message = 'Please describe your project in at least 20 characters';
+      } else if (formData.message.length > 1000) {
+        errors.message = 'Project description must not exceed 1000 characters';
+      }
     }
 
     setFormErrors(errors);
@@ -392,7 +414,14 @@ export default function BookPage() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     
-    if (!validateStep(currentStep)) {
+    // Ensure user is on final step (Step 3)
+    if (currentStep !== 3) {
+      setErrorMessage('Please complete all steps');
+      return;
+    }
+    
+    // Validate all three steps before submission
+    if (!validateStep(1) || !validateStep(2) || !validateStep(3)) {
       return;
     }
 
@@ -454,56 +483,171 @@ export default function BookPage() {
   if (submitStatus === 'success') {
     return (
       <PageLayout>
-        <div className="container mx-auto px-6 py-32">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="mx-auto max-w-2xl text-center"
-          >
+        {/* Premium background with gradient overlay */}
+        <div className="fixed inset-0 -z-10 bg-gradient-to-br from-black via-black/95 to-black pointer-events-none" />
+        <div className="fixed inset-0 -z-10 bg-gradient-to-t from-[#C6A15B]/5 via-transparent to-transparent pointer-events-none" />
+        
+        <div className="container mx-auto px-6 py-20 md:py-32">
+          <div className="mx-auto max-w-4xl">
+            {/* Success Animation - Premium geometric design */}
             <motion.div
-              className="mb-8 flex justify-center"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.4, type: 'spring', stiffness: 100 }}
+              className="mb-20 flex justify-center"
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.1, duration: 0.6, type: 'spring', stiffness: 80 }}
             >
-              <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 shadow-lg">
+              <div className="relative">
+                {/* Concentric circles - premium geometric */}
                 <motion.div
-                  initial={{ rotate: 0 }}
+                  className="absolute inset-0 rounded-full border border-[#C6A15B]/20"
+                  style={{ width: '160px', height: '160px', top: '-20px', left: '-20px' }}
                   animate={{ rotate: 360 }}
-                  transition={{ delay: 0.4, duration: 0.6 }}
-                >
-                  <CheckCircle className="h-10 w-10 text-primary" />
-                </motion.div>
+                  transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                />
+                <motion.div
+                  className="absolute inset-0 rounded-full border border-[#C6A15B]/10"
+                  style={{ width: '200px', height: '200px', top: '-40px', left: '-40px' }}
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+                />
+                
+                {/* Main checkmark circle */}
+                <div className="relative inline-flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-[#C6A15B]/15 to-[#C6A15B]/5 border border-[#C6A15B]/40 backdrop-blur-sm">
+                  <motion.div
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ delay: 0.4, duration: 0.7, type: 'spring', stiffness: 120 }}
+                  >
+                    <CheckCircle className="h-14 w-14 text-[#C6A15B]" strokeWidth={1.5} />
+                  </motion.div>
+                </div>
               </div>
             </motion.div>
 
+            {/* Premium headline with refined typography */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              className="mb-6 text-center"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.5 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
             >
-              <h1 className="mb-4 text-5xl font-bold text-foreground">Booking Request Received!</h1>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-            >
-              <p className="mb-10 text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
-                Thank you for choosing OneRod Creatives. We've received your booking inquiry and will review your project details carefully. Our team will be in touch within 24 hours to confirm availability and discuss your vision.
+              <div className="mb-3 inline-block">
+                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#C6A15B]">
+                  Inquiry Received
+                </span>
+              </div>
+              <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-2">
+                Your Story Awaits
+              </h1>
+              <p className="text-lg text-white/70 font-light tracking-wide">
+                We're excited to collaborate with you
               </p>
             </motion.div>
 
+            {/* Premium content section */}
             <motion.div
+              className="mb-16 rounded-xl border border-[#C6A15B]/20 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-md p-10 md:p-14 space-y-8"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+            >
+              {/* Primary message */}
+              <div className="space-y-4 border-b border-white/10 pb-8">
+                <p className="text-xl text-white font-light leading-relaxed">
+                  Thank you for entrusting OneRod Creatives with your vision.
+                </p>
+                <p className="text-sm text-white/70 leading-relaxed">
+                  Your booking inquiry has been received and is now under review by our creative team. We carefully evaluate each project to ensure we're the right fit for your creative goals. Within 24 hours, we'll reach out to discuss your project, timeline, and creative direction.
+                </p>
+              </div>
+
+              {/* Timeline of next steps - Premium styling */}
+              <div className="space-y-6">
+                <div className="text-xs uppercase tracking-[0.15em] font-semibold text-[#C6A15B]">
+                  Your Journey Begins
+                </div>
+                
+                <div className="space-y-5">
+                  {/* Step 1 */}
+                  <motion.div
+                    className="flex gap-5 items-start"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.8, duration: 0.5 }}
+                  >
+                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[#C6A15B] flex-shrink-0" />
+                    <div className="flex-1">
+                      <p className="font-semibold text-white text-sm mb-1">
+                        Our team reviews your project
+                      </p>
+                      <p className="text-xs text-white/60">
+                        We analyze your requirements and project scope
+                      </p>
+                    </div>
+                  </motion.div>
+
+                  {/* Step 2 */}
+                  <motion.div
+                    className="flex gap-5 items-start"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.9, duration: 0.5 }}
+                  >
+                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[#C6A15B] flex-shrink-0" />
+                    <div className="flex-1">
+                      <p className="font-semibold text-white text-sm mb-1">
+                        Creative consultation
+                      </p>
+                      <p className="text-xs text-white/60">
+                        We'll discuss your vision, timeline, and creative approach in detail
+                      </p>
+                    </div>
+                  </motion.div>
+
+                  {/* Step 3 */}
+                  <motion.div
+                    className="flex gap-5 items-start"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1.0, duration: 0.5 }}
+                  >
+                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[#C6A15B] flex-shrink-0" />
+                    <div className="flex-1">
+                      <p className="font-semibold text-white text-sm mb-1">
+                        Project planning & confirmation
+                      </p>
+                      <p className="text-xs text-white/60">
+                        Agreement finalized and production scheduling begins
+                      </p>
+                    </div>
+                  </motion.div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* CTA Buttons - Premium styling */}
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
+              transition={{ delay: 1.1, duration: 0.6 }}
             >
               <Button
                 asChild
-                className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest transition-all hover:shadow-lg active:scale-95"
+                className="h-13 rounded-lg bg-[#C6A15B] px-12 text-sm font-semibold uppercase tracking-wider text-black hover:bg-[#D5B477] transition-all shadow-lg hover:shadow-xl"
+              >
+                <motion.a
+                  href="/portfolio"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Explore Our Portfolio
+                </motion.a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-13 rounded-lg border-[#C6A15B]/40 bg-transparent px-12 text-sm font-semibold uppercase tracking-wider text-white hover:bg-[#C6A15B]/10 hover:border-[#C6A15B] transition-all"
               >
                 <motion.a
                   href="/"
@@ -515,17 +659,24 @@ export default function BookPage() {
               </Button>
             </motion.div>
 
+            {/* Email confirmation */}
             <motion.div
-              className="mt-12 p-6 rounded-lg bg-primary/5 border border-primary/10"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
+              className="text-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2, duration: 0.6 }}
             >
-              <p className="text-xs text-muted-foreground">
-                Check your email for confirmation. If you don't see it, check your spam folder or contact us at oneroadfilms1@gmail.com
+              <p className="text-xs text-white/60 mb-3">
+                Confirmation sent to <span className="font-mono text-white/80">{formData.email}</span>
+              </p>
+              <p className="text-xs text-white/50">
+                Check your spam folder if you don't receive it. Have questions?{' '}
+                <a href="/contact" className="text-[#C6A15B] hover:text-[#D5B477] transition-colors font-semibold">
+                  Contact us directly
+                </a>
               </p>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </PageLayout>
     );
@@ -561,30 +712,167 @@ export default function BookPage() {
 
   return (
     <PageLayout>
-      {/* Hero Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background pointer-events-none" />
+      {/* Premium Editorial Booking Hero */}
+      <section className="relative isolate overflow-hidden bg-[#101010] text-white">
+        <div className="mx-auto grid min-h-[680px] max-w-[1440px] grid-cols-1 lg:min-h-[720px] lg:grid-cols-[1fr_0.9fr]">
+          {/* Left: Editorial Content */}
+          <div className="relative z-10 flex flex-col justify-center px-6 py-20 sm:px-12 lg:px-16 xl:px-24">
+            {/* Label with animation - Clean, no lines */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="mb-8 inline-block"
+            >
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A15B]">
+                Begin Your Story
+              </span>
+            </motion.div>
 
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl">
+            {/* Main Headline with line-by-line animation */}
+            <div className="max-w-2xl font-serif text-5xl font-medium leading-[1.12] tracking-tight sm:text-6xl xl:text-7xl">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                Every Moment
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.35 }}
+              >
+                Deserves to Be
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+              >
+                <span className="italic text-[#C6A15B]">
+                  Remembered.
+                </span>
+              </motion.div>
+            </div>
+
+            {/* Description with fade-in animation */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.65 }}
+              className="mt-8 max-w-lg text-base leading-8 text-white/65 sm:text-lg"
+            >
+            </motion.p>
+
+            {/* CTA Buttons with staggered animation */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="mt-10 flex flex-col gap-4 sm:flex-row"
+            >
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  asChild
+                  className="h-12 rounded-lg bg-[#C6A15B] px-8 text-sm font-semibold uppercase tracking-wider text-black hover:bg-[#D5B477] transition-colors"
+                >
+                  <a href="#packages">
+                    Explore Packages
+                    <ArrowRight className="ml-3 h-4 w-4" />
+                  </a>
+                </Button>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-12 rounded-lg border-white/40 bg-transparent px-8 text-sm font-semibold uppercase tracking-wider text-white hover:border-[#C6A15B] hover:bg-white/5 hover:text-[#C6A15B] transition-colors"
+                >
+                  <a href="/portfolio">
+                    View Our Work
+                  </a>
+                </Button>
+              </motion.div>
+            </motion.div>
+
+            {/* Service badges with animation */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.95 }}
+              className="mt-16 flex items-center gap-4 border-t border-white/10 pt-6"
+            >
+              <span className="text-xs uppercase tracking-[0.2em] text-white/40">
+                Photography
+              </span>
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.5, delay: 1.05 }}
+                className="h-1 w-1 rounded-full bg-[#C6A15B]"
+              />
+              <span className="text-xs uppercase tracking-[0.2em] text-white/40">
+                Cinematic Films
+              </span>
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.5, delay: 1.1 }}
+                className="h-1 w-1 rounded-full bg-[#C6A15B]"
+              />
+              <span className="text-xs uppercase tracking-[0.2em] text-white/40">
+                Creative Production
+              </span>
+            </motion.div>
+          </div>
+
+          {/* Right: Featured Photography with enhanced animation */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, scale: 1.08, x: 30 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
+            className="relative min-h-[420px] lg:min-h-full"
           >
-            <span className="label-pill mb-6 inline-flex">Transparent Pricing</span>
-            <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground md:text-7xl text-balance leading-[1.1]">
-              Book Your <span className="text-gradient">Moments</span>
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Choose the experience that matches your vision. Fair pricing. Exceptional results. Direct communication.
-            </p>
+            <Image
+              src="/images/wedding.jpg"
+              
+              alt="Wedding photography by OneRod Creatives"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover object-center"
+            />
+
+            {/* Image Overlay Animation */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 0.5 }}
+              className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 lg:bg-gradient-to-r lg:from-[#101010]/20 lg:via-transparent lg:to-transparent"
+            />
+
+            {/* Gold Accent with animation */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 1.2, type: 'spring', stiffness: 100 }}
+              className="absolute bottom-8 right-8 hidden h-24 w-24 border-b border-r border-[#C6A15B]/70 lg:block"
+            />
           </motion.div>
         </div>
       </section>
 
       {/* Pricing Packages */}
       {!selectedPackage ? (
-        <section className="py-20 bg-muted">
+        <section id="packages" className="py-20 bg-muted">
           <div className="container mx-auto px-6">
             {/* Section Header */}
             <motion.div
@@ -667,13 +955,17 @@ export default function BookPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="py-16 bg-gradient-to-b from-muted to-background"
+          className="py-16 relative bg-black"
         >
-          <div className="container mx-auto px-6">
+          {/* Premium background layer */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-[#C6A15B]/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#C6A15B]/3 via-transparent to-transparent pointer-events-none" />
+          
+          <div className="container mx-auto px-6 relative z-10">
             <div className="mx-auto max-w-3xl">
               {/* Step Indicator */}
               <div className="flex justify-between items-center mb-12 px-2">
-                {[1, 2, 3, 4, 5].map((step) => (
+                {[1, 2, 3].map((step) => (
                   <div key={step} className="flex items-center flex-1">
                     <motion.div
                       animate={{
@@ -681,8 +973,8 @@ export default function BookPage() {
                       }}
                       className={`w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all flex-shrink-0 ${
                         currentStep >= step
-                          ? 'bg-primary text-primary-foreground shadow-md'
-                          : 'bg-muted-foreground/20 text-muted-foreground'
+                          ? 'bg-[#C6A15B] text-black shadow-lg'
+                          : 'bg-white/10 text-white/50'
                       }`}
                       role="img"
                       aria-label={`Step ${step} ${currentStep >= step ? 'completed' : ''}`}
@@ -690,10 +982,10 @@ export default function BookPage() {
                     >
                       {step}
                     </motion.div>
-                    {step < 5 && (
+                    {step < 3 && (
                       <motion.div
                         animate={{
-                          backgroundColor: currentStep > step ? 'var(--primary)' : 'var(--muted-foreground-20)',
+                          backgroundColor: currentStep > step ? '#C6A15B' : 'rgba(255,255,255,0.1)',
                         }}
                         className={`h-1 flex-1 mx-1 md:mx-2 transition-all`}
                         aria-hidden="true"
@@ -726,7 +1018,10 @@ export default function BookPage() {
                       setSelectedPackage(null);
                       setCurrentStep(1);
                       setFormErrors({});
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      const packagesSection = document.getElementById('packages');
+                      if (packagesSection) {
+                        packagesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
                     }}
                     className="text-xs font-semibold hover:bg-primary/10"
                   >
@@ -735,7 +1030,7 @@ export default function BookPage() {
                 </div>
               </motion.div>
 
-              <Card className="border-border bg-card shadow-lg">
+              <Card className="border-[#C6A15B]/30 bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-black/20 backdrop-blur-lg shadow-2xl">
                 <CardContent className="p-6 md:p-10">
                   <form onSubmit={handleSubmit} className="space-y-8" noValidate>
                     {/* Step 1: Your Information */}
@@ -751,8 +1046,8 @@ export default function BookPage() {
                           aria-label="Your information"
                         >
                           <div>
-                            <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
+                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C6A15B]/20 text-xs font-bold text-[#C6A15B]">
                                 1
                               </span>
                               Your Details
@@ -761,8 +1056,8 @@ export default function BookPage() {
 
                           <div className="grid gap-4 md:grid-cols-2">
                             <div className="space-y-2">
-                              <Label htmlFor="name" className="font-semibold text-foreground text-sm">
-                                Full Name <span className="text-primary">*</span>
+                              <Label htmlFor="name" className="font-semibold text-white text-sm">
+                                Full Name <span className="text-[#C6A15B]">*</span>
                               </Label>
                               <Input
                                 id="name"
@@ -786,8 +1081,8 @@ export default function BookPage() {
                             </div>
 
                             <div className="space-y-2">
-                              <Label htmlFor="email" className="font-semibold text-foreground text-sm">
-                                Email Address <span className="text-primary">*</span>
+                              <Label htmlFor="email" className="font-semibold text-white text-sm">
+                                Email Address <span className="text-[#C6A15B]">*</span>
                               </Label>
                               <Input
                                 id="email"
@@ -849,13 +1144,13 @@ export default function BookPage() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.3 }}
-                          className="space-y-6 pt-6 border-t border-border/50"
+                          className="space-y-6 pt-6 border-t border-[#C6A15B]/20"
                           role="region"
                           aria-label="Event details"
                         >
                           <div>
-                            <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
+                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C6A15B]/20 text-xs font-bold text-[#C6A15B]">
                                 2
                               </span>
                               Your Vision
@@ -863,8 +1158,8 @@ export default function BookPage() {
                           </div>
 
                           <div className="space-y-2">
-                            <Label htmlFor="eventDate" className="font-semibold text-foreground text-sm">
-                              Preferred Date <span className="text-primary">*</span>
+                            <Label htmlFor="eventDate" className="font-semibold text-white text-sm">
+                              Preferred Date <span className="text-[#C6A15B]">*</span>
                             </Label>
                             <Input
                               id="eventDate"
@@ -873,10 +1168,11 @@ export default function BookPage() {
                               required
                               aria-required="true"
                               aria-describedby={formErrors.eventDate ? 'eventDate-error' : undefined}
+                              min={new Date().toISOString().split('T')[0]}
                               value={formData.eventDate}
                               onChange={handleInputChange}
                               disabled={isSubmitting}
-                              className={`border-border bg-input text-foreground focus:border-primary focus:ring-1 focus:ring-primary/30 ${
+                              className={`border-[#C6A15B]/30 bg-white/5 text-white focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30 ${
                                 formErrors.eventDate ? 'border-destructive focus:ring-destructive/30 focus:border-destructive' : ''
                               }`}
                             />
@@ -898,13 +1194,13 @@ export default function BookPage() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.3 }}
-                          className="space-y-6 pt-6 border-t border-border/50"
+                          className="space-y-6 pt-6 border-t border-[#C6A15B]/20"
                           role="region"
                           aria-label="Project details"
                         >
                           <div>
-                            <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
+                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C6A15B]/20 text-xs font-bold text-[#C6A15B]">
                                 3
                               </span>
                               Your Story
@@ -912,8 +1208,8 @@ export default function BookPage() {
                           </div>
 
                           <div className="space-y-2">
-                            <Label htmlFor="message" className="font-semibold text-foreground text-sm">
-                              Tell us about your project <span className="text-primary">*</span>
+                            <Label htmlFor="message" className="font-semibold text-white text-sm">
+                              Tell us about your project <span className="text-[#C6A15B]">*</span>
                             </Label>
                             <Textarea
                               id="message"
@@ -926,7 +1222,7 @@ export default function BookPage() {
                               value={formData.message}
                               onChange={handleInputChange}
                               disabled={isSubmitting}
-                              className={`border-border bg-input text-foreground placeholder:text-muted-foreground resize-none focus:border-primary focus:ring-1 focus:ring-primary/30 ${
+                              className={`border-[#C6A15B]/30 bg-white/5 text-white placeholder:text-white/50 resize-none focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30 ${
                                 formErrors.message ? 'border-destructive focus:ring-destructive/30 focus:border-destructive' : ''
                               }`}
                             />
@@ -936,7 +1232,7 @@ export default function BookPage() {
                               </p>
                             )}
                             {!formErrors.message && (
-                              <p id="message-help" className="text-xs text-muted-foreground">
+                              <p id="message-help" className="text-xs text-white/60">
                                 The more detail, the better we plan your shoot.
                               </p>
                             )}
@@ -947,81 +1243,6 @@ export default function BookPage() {
 
                     {/* Step 4: Budget & Confirmation */}
                     <AnimatePresence mode="wait">
-                      {currentStep >= 4 && (
-                        <motion.div
-                          key="step4"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ duration: 0.3 }}
-                          className="space-y-6 pt-6 border-t border-border/50"
-                          role="region"
-                          aria-label="Additional information"
-                        >
-                          <div>
-                            <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                                4
-                              </span>
-                              Budget & Notes
-                            </h3>
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="budget" className="font-semibold text-foreground text-sm">
-                              Budget (Optional)
-                            </Label>
-                            <Input
-                              id="budget"
-                              name="budget"
-                              placeholder="e.g., $3,000 - $5,000"
-                              value={formData.budget}
-                              onChange={handleInputChange}
-                              disabled={isSubmitting}
-                              className="border-border bg-input text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary/30"
-                            />
-                            <p className="text-xs text-muted-foreground">
-                              This helps us align with your expectations.
-                            </p>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Step 5: Review & Submit */}
-                    <AnimatePresence mode="wait">
-                      {currentStep >= 5 && (
-                        <motion.div
-                          key="step5"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ duration: 0.3 }}
-                          className="space-y-6 pt-6 border-t border-border/50"
-                          role="region"
-                          aria-label="Review and confirm"
-                        >
-                          <div>
-                            <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                                5
-                              </span>
-                              Confirm & Send
-                            </h3>
-                          </div>
-
-                          <div className="bg-muted p-5 rounded-lg border border-border/50">
-                            <p className="text-foreground font-medium mb-3 text-sm">
-                              You're submitting your booking inquiry for the{' '}
-                              <span className="text-primary font-bold">{selectedPackageData?.name}</span> package
-                              {pricing[selectedPackageData?.serviceName || ''] && (
-                                <> (<span className="text-primary">${pricing[selectedPackageData?.serviceName || '']?.toLocaleString()}</span>)</>
-                              )}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              Our team will review your project details and contact you within 24 hours.
-                            </p>
-                          </div>
-                        </motion.div>
-                      )}
                     </AnimatePresence>
 
                     {/* Error Message */}
@@ -1038,30 +1259,30 @@ export default function BookPage() {
                     )}
 
                     {/* Navigation Buttons */}
-                    <motion.div className="pt-6 border-t border-border/50 flex gap-3 flex-col sm:flex-row">
+                    <motion.div className="pt-6 border-t border-[#C6A15B]/20 flex gap-3 flex-col sm:flex-row">
                       {currentStep > 1 && (
                         <Button
                           type="button"
                           onClick={() => setCurrentStep(currentStep - 1)}
                           variant="outline"
-                          className="sm:flex-1 h-11 font-semibold"
+                          className="sm:flex-1 h-11 font-semibold border-[#C6A15B]/40 text-white hover:bg-white/5 hover:border-[#C6A15B]"
                         >
                           ← Previous
                         </Button>
                       )}
 
-                      {currentStep < 5 ? (
+                      {currentStep < 3 ? (
                         <Button
                           type="button"
                           onClick={handleNextStep}
-                          className="sm:flex-1 bg-primary hover:bg-primary/90 h-11 font-semibold"
+                          className="sm:flex-1 bg-[#C6A15B] hover:bg-[#D5B477] text-black h-11 font-semibold transition-all"
                         >
                           Next <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       ) : (
                         <Button
                           type="submit"
-                          className="sm:flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-11 uppercase tracking-wide text-sm"
+                          className="sm:flex-1 h-12 rounded-lg bg-[#C6A15B] px-8 text-sm font-semibold uppercase tracking-wider text-black hover:bg-[#D5B477] transition-colors disabled:opacity-50"
                           disabled={isSubmitting}
                           aria-busy={isSubmitting}
                         >
@@ -1072,7 +1293,7 @@ export default function BookPage() {
                             </span>
                           ) : (
                             <span className="flex items-center gap-2">
-                              Confirm Booking Request
+                              Submit Booking Request
                               <ArrowRight className="h-4 w-4" />
                             </span>
                           )}
