@@ -59,10 +59,10 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https:; frame-src 'none'; object-src 'none';",
           },
-          // Prevent Google FLoC tracking
+          // Prevent Google FLoC tracking and disable unload event
           {
             key: "Permissions-Policy",
-            value: "interest-cohort=()",
+            value: "interest-cohort=(), unload=()",
           },
         ],
       },

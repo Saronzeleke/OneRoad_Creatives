@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowRight, CheckCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle, Mail, Headphones, Calendar, Play, Heart, Share2, Share } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookingFormSchema, validateBookingForm } from '@/lib/utils/validation';
@@ -26,6 +26,7 @@ export default function BookPage() {
   const [selectedPackage, setSelectedPackage] = useState<'starter' | 'professional' | 'premium' | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submittedEmail, setSubmittedEmail] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [currentStep, setCurrentStep] = useState(1);
   const [formErrors, setFormErrors] = useState<FormErrors>({});
@@ -34,6 +35,7 @@ export default function BookPage() {
   const [pricingLoading, setPricingLoading] = useState(true);
   const [pricingError, setPricingError] = useState('');
   const formSectionRef = useRef<HTMLDivElement>(null);
+  const successSectionRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -85,17 +87,26 @@ export default function BookPage() {
     fetchPricing();
   }, []);
 
+  // Auto-scroll to success section when success page appears
+  useEffect(() => {
+    if (submitStatus === 'success' && successSectionRef.current) {
+      setTimeout(() => {
+        successSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 300);
+    }
+  }, [submitStatus]);
+
   const packages = [
     {
       id: 'starter',
       name: 'Essential',
       serviceName: 'Starter',
       tagline: 'Shoot & Deliver',
-      description: 'Perfect for intimate sessions and essential coverage with professional quality.',
+      // description: 'Perfect for intimate sessions and essential coverage with professional quality.',
       color: 'from-blue-500 to-blue-600',
       badge: 'Photography',
       deliverables: [
-        'Professional edited collection',
+        'edited collection',
         'Color correction & retouching',
         'Full commercial rights',
         'On-location expertise',
@@ -107,19 +118,17 @@ export default function BookPage() {
       name: 'Premium',
       serviceName: 'Professional',
       tagline: 'Capture & Craft',
-      description: 'Comprehensive coverage combining photography and video for complete storytelling.',
+      // description: 'Comprehensive coverage combining photography and video for complete storytelling.',
       color: 'from-purple-500 to-purple-600',
       badge: 'Photography & Video',
       deliverables: [
         'Extended photo coverage',
         'Cinematic video production',
         'Professional color grading',
-        'Secure online gallery',
         'Two revision rounds',
-        'Commercial licensing',
         'Multi-location access',
       ],
-      notIncluded: ['Physical album', 'Extended travel logistics'],
+      notIncluded: ['Extended travel logistics'],
       featured: true,
     },
     {
@@ -127,16 +136,14 @@ export default function BookPage() {
       name: 'Luxury',
       serviceName: 'Premium',
       tagline: 'Collaborate & Create',
-      description: 'Complete creative partnership with dedicated team for your most important projects.',
+      // description: 'Complete creative partnership with dedicated team for your most important projects.',
       color: 'from-amber-500 to-amber-600',
       badge: 'Full Production',
       deliverables: [
         'Comprehensive photo coverage',
         'Full-scale video production',
         'Behind-the-scenes documentation',
-        'Complete digital archive',
         'Unlimited revisions',
-        'Dedicated creative team',
         'Priority scheduling',
         'Multi-location coordination',
         'Complete travel arrangement',
@@ -327,7 +334,7 @@ export default function BookPage() {
       }
     }
 
-    // Step 2: Event Date - STRICT validation
+    // Step 2: Event Date
     if (step === 2) {
       if (!formData.eventDate) {
         errors.eventDate = 'Event date is required';
@@ -360,7 +367,7 @@ export default function BookPage() {
       }
     }
 
-    // Step 3: Project Description - STRICT validation (final step before submission)
+    // Step 3: Project Description 
     if (step === 3) {
       if (!formData.message.trim()) {
         errors.message = 'Project description is required';
@@ -468,6 +475,7 @@ export default function BookPage() {
       }
 
       setSubmitStatus('success');
+      setSubmittedEmail(formData.email);
       setFormData({ name: '', email: '', phone: '', message: '', eventDate: '', budget: '' });
       setSelectedPackage(null);
       setCurrentStep(1);
@@ -483,199 +491,314 @@ export default function BookPage() {
   if (submitStatus === 'success') {
     return (
       <PageLayout>
-        {/* Premium background with gradient overlay */}
-        <div className="fixed inset-0 -z-10 bg-gradient-to-br from-black via-black/95 to-black pointer-events-none" />
-        <div className="fixed inset-0 -z-10 bg-gradient-to-t from-[#C6A15B]/5 via-transparent to-transparent pointer-events-none" />
+        {/* Background overlay */}
+        <div className="fixed inset-0 -z-10 bg-black pointer-events-none" />
         
-        <div className="container mx-auto px-6 py-20 md:py-32">
-          <div className="mx-auto max-w-4xl">
-            {/* Success Animation - Premium geometric design */}
+        <div className="container mx-auto px-6 py-8 md:py-12" ref={successSectionRef}>
+          {/* Side-by-side layout: 40% card, 60% image */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 sm:gap-4 items-stretch w-full lg:max-w-7xl lg:mx-auto">
+            {/* LEFT SIDE: 2 of 5 cols = 40% */}
+            <div className="lg:col-span-2">
             <motion.div
-              className="mb-20 flex justify-center"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.1, duration: 0.6, type: 'spring', stiffness: 80 }}
+              className="rounded-2xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-white/[0.01] backdrop-blur-xl p-6 sm:p-7 md:p-8 lg:p-10 shadow-2xl"
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: 0.1, duration: 0.8, type: 'spring', stiffness: 50 }}
+              whileHover={{ 
+                boxShadow: '0 20px 60px rgba(245, 166, 35, 0.2)',
+              }}
             >
-              <div className="relative">
-                {/* Concentric circles - premium geometric */}
-                <motion.div
-                  className="absolute inset-0 rounded-full border border-[#C6A15B]/20"
-                  style={{ width: '160px', height: '160px', top: '-20px', left: '-20px' }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                />
-                <motion.div
-                  className="absolute inset-0 rounded-full border border-[#C6A15B]/10"
-                  style={{ width: '200px', height: '200px', top: '-40px', left: '-40px' }}
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-                />
-                
-                {/* Main checkmark circle */}
-                <div className="relative inline-flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-[#C6A15B]/15 to-[#C6A15B]/5 border border-[#C6A15B]/40 backdrop-blur-sm">
-                  <motion.div
-                    initial={{ scale: 0, rotate: -180 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ delay: 0.4, duration: 0.7, type: 'spring', stiffness: 120 }}
-                  >
-                    <CheckCircle className="h-14 w-14 text-[#C6A15B]" strokeWidth={1.5} />
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Premium headline with refined typography */}
-            <motion.div
-              className="mb-6 text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-            >
-              <div className="mb-3 inline-block">
-                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#C6A15B]">
-                  Inquiry Received
-                </span>
-              </div>
-              <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-2">
-                Your Story Awaits
-              </h1>
-              <p className="text-lg text-white/70 font-light tracking-wide">
-                We're excited to collaborate with you
-              </p>
-            </motion.div>
-
-            {/* Premium content section */}
-            <motion.div
-              className="mb-16 rounded-xl border border-[#C6A15B]/20 bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-md p-10 md:p-14 space-y-8"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-            >
-              {/* Primary message */}
-              <div className="space-y-4 border-b border-white/10 pb-8">
-                <p className="text-xl text-white font-light leading-relaxed">
-                  Thank you for entrusting OneRod Creatives with your vision.
-                </p>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  Your booking inquiry has been received and is now under review by our creative team. We carefully evaluate each project to ensure we're the right fit for your creative goals. Within 24 hours, we'll reach out to discuss your project, timeline, and creative direction.
-                </p>
-              </div>
-
-              {/* Timeline of next steps - Premium styling */}
-              <div className="space-y-6">
-                <div className="text-xs uppercase tracking-[0.15em] font-semibold text-[#C6A15B]">
-                  Your Journey Begins
-                </div>
-                
-                <div className="space-y-5">
-                  {/* Step 1 */}
-                  <motion.div
-                    className="flex gap-5 items-start"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.8, duration: 0.5 }}
-                  >
-                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[#C6A15B] flex-shrink-0" />
-                    <div className="flex-1">
-                      <p className="font-semibold text-white text-sm mb-1">
-                        Our team reviews your project
-                      </p>
-                      <p className="text-xs text-white/60">
-                        We analyze your requirements and project scope
-                      </p>
-                    </div>
-                  </motion.div>
-
-                  {/* Step 2 */}
-                  <motion.div
-                    className="flex gap-5 items-start"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.9, duration: 0.5 }}
-                  >
-                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[#C6A15B] flex-shrink-0" />
-                    <div className="flex-1">
-                      <p className="font-semibold text-white text-sm mb-1">
-                        Creative consultation
-                      </p>
-                      <p className="text-xs text-white/60">
-                        We'll discuss your vision, timeline, and creative approach in detail
-                      </p>
-                    </div>
-                  </motion.div>
-
-                  {/* Step 3 */}
-                  <motion.div
-                    className="flex gap-5 items-start"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.0, duration: 0.5 }}
-                  >
-                    <div className="mt-1.5 h-2.5 w-2.5 rounded-full bg-[#C6A15B] flex-shrink-0" />
-                    <div className="flex-1">
-                      <p className="font-semibold text-white text-sm mb-1">
-                        Project planning & confirmation
-                      </p>
-                      <p className="text-xs text-white/60">
-                        Agreement finalized and production scheduling begins
-                      </p>
-                    </div>
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* CTA Buttons - Premium styling */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.1, duration: 0.6 }}
-            >
-              <Button
-                asChild
-                className="h-13 rounded-lg bg-[#C6A15B] px-12 text-sm font-semibold uppercase tracking-wider text-black hover:bg-[#D5B477] transition-all shadow-lg hover:shadow-xl"
+              <div className="w-full">
+              {/* Animated Gold Checkmark Circle */}
+              <motion.div
+                className="mb-8 flex justify-center"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.1, duration: 0.6, type: 'spring', stiffness: 80 }}
               >
-                <motion.a
-                  href="/portfolio"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Explore Our Portfolio
-                </motion.a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="h-13 rounded-lg border-[#C6A15B]/40 bg-transparent px-12 text-sm font-semibold uppercase tracking-wider text-white hover:bg-[#C6A15B]/10 hover:border-[#C6A15B] transition-all"
-              >
-                <motion.a
-                  href="/"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Return Home
-                </motion.a>
-              </Button>
-            </motion.div>
+                <div className="relative">
+                  {/* Concentric circles - premium glow effect */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full border border-primary/40"
+                    style={{ width: '160px', height: '160px', top: '-20px', left: '-20px' }}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                  />
+                  <motion.div
+                    className="absolute inset-0 rounded-full border border-primary/20"
+                    style={{ width: '200px', height: '200px', top: '-40px', left: '-40px' }}
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+                  />
+                  
+                  {/* Main checkmark circle */}
+                  <div className="relative inline-flex h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 backdrop-blur-sm">
+                    <motion.div
+                      initial={{ scale: 0, rotate: -180 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ delay: 0.4, duration: 0.7, type: 'spring', stiffness: 120 }}
+                    >
+                      <CheckCircle className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 text-primary" strokeWidth={1.5} />
+                    </motion.div>
+                  </div>
+                </div>
+              </motion.div>
 
-            {/* Email confirmation */}
-            <motion.div
-              className="text-center"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2, duration: 0.6 }}
-            >
-              <p className="text-xs text-white/60 mb-3">
-                Confirmation sent to <span className="font-mono text-white/80">{formData.email}</span>
-              </p>
-              <p className="text-xs text-white/50">
-                Check your spam folder if you don't receive it. Have questions?{' '}
-                <a href="/contact" className="text-[#C6A15B] hover:text-[#D5B477] transition-colors font-semibold">
-                  Contact us directly
-                </a>
-              </p>
+              {/* Headline*/}
+              <motion.div
+                className="mb-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.6 }}
+              >
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
+                  Your Booking is{' '}
+                  <span className="text-primary">Confirmed!</span>
+                </h1>
+              </motion.div>
+
+              {/* Confirmation Email */}
+              <motion.div
+                className="mb-6 rounded-lg bg-gradient-to-r from-primary/5 to-primary/[0.02] backdrop-blur-md p-4 ring-1 ring-primary/20"
+                initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: 0.6, duration: 0.5, type: 'spring', stiffness: 70 }}
+                whileHover={{
+                  boxShadow: '0 12px 32px rgba(245, 166, 35, 0.15)',
+                }}
+              >
+                <p className="text-xs text-white/70 mb-1">
+                  <span className="font-semibold text-primary">Confirmation sent to: </span>
+                </p>
+                <motion.p 
+                  className="text-xs font-mono text-primary font-medium"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.8, duration: 0.5 }}
+                >
+                  {submittedEmail}
+                </motion.p>
+                <p className="text-xs text-white/50 mt-2">
+                  Check your spam folder if you don't receive it
+                </p>
+              </motion.div>
+
+              {/* Timeline Section - No borders */}
+              <motion.div
+                className="mb-8 rounded-xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] backdrop-blur-md p-5 ring-1 ring-primary/15"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7, duration: 0.6 }}
+              >
+
+                {/* 3-Step Timeline with Cards */}
+                <div className="space-y-3 border-t border-white/10 pt-5">
+                  <div className="text-xs uppercase tracking-[0.15em] font-semibold text-primary mb-4">
+                    What Happens Next
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {/* Step 1: Card */}
+                    <motion.div
+                      className="rounded-lg bg-gradient-to-r from-white/[0.08] to-white/[0.01] backdrop-blur-md p-4 ring-1 ring-primary/15 hover:ring-primary/30 transition-all"
+                      initial={{ opacity: 0, x: -30, scale: 0.95 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      transition={{ delay: 0.8, duration: 0.5, type: 'spring', stiffness: 70 }}
+                      whileHover={{
+                        y: -3,
+                        boxShadow: '0 12px 32px rgba(245, 166, 35, 0.12)',
+                      }}
+                    >
+                      <div className="flex gap-3 items-start">
+                        <motion.div 
+                          className="flex-shrink-0 h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center"
+                          whileHover={{ scale: 1.1, rotate: 5 }}
+                        >
+                          <Mail className="h-4 w-4 text-primary" />
+                        </motion.div>
+                        <div className="flex-1 min-w-0">
+                          <motion.p 
+                            className="font-semibold text-white text-xs mb-0.5"
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.95, duration: 0.4 }}
+                          >
+                            We've received your request
+                          </motion.p>
+                          <motion.p 
+                            className="text-xs text-white/60"
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.1, duration: 0.4 }}
+                          >
+                            Logged in our system
+                          </motion.p>
+                        </div>
+                      </div>
+                    </motion.div>
+
+                    {/* Step 2 Card */}
+                    <motion.div
+                      className="rounded-lg bg-gradient-to-r from-white/[0.08] to-white/[0.01] backdrop-blur-md p-4 ring-1 ring-primary/15 hover:ring-primary/30 transition-all"
+                      initial={{ opacity: 0, x: -30, scale: 0.95 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      transition={{ delay: 0.95, duration: 0.5, type: 'spring', stiffness: 70 }}
+                      whileHover={{
+                        y: -3,
+                        boxShadow: '0 12px 32px rgba(245, 166, 35, 0.12)',
+                      }}
+                    >
+                      <div className="flex gap-3 items-start">
+                        <motion.div 
+                          className="flex-shrink-0 h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center"
+                          whileHover={{ scale: 1.1, rotate: -5 }}
+                        >
+                          <Headphones className="h-4 w-4 text-primary" />
+                        </motion.div>
+                        <div className="flex-1 min-w-0">
+                          <motion.p 
+                            className="font-semibold text-white text-xs mb-0.5"
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.2, duration: 0.4 }}
+                          >
+                            Our team will review it
+                          </motion.p>
+                          <motion.p 
+                            className="text-xs text-white/60"
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.35, duration: 0.4 }}
+                          >
+                            Analyzing details
+                          </motion.p>
+                        </div>
+                      </div>
+                    </motion.div>
+
+                    {/* Step 3 Card */}
+                    <motion.div
+                      className="rounded-lg bg-gradient-to-r from-white/[0.08] to-white/[0.01] backdrop-blur-md p-4 ring-1 ring-primary/15 hover:ring-primary/30 transition-all"
+                      initial={{ opacity: 0, x: -30, scale: 0.95 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      transition={{ delay: 1.1, duration: 0.5, type: 'spring', stiffness: 70 }}
+                      whileHover={{
+                        y: -3,
+                        boxShadow: '0 12px 32px rgba(245, 166, 35, 0.12)',
+                      }}
+                    >
+                      <div className="flex gap-3 items-start">
+                        <motion.div 
+                          className="flex-shrink-0 h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center"
+                          whileHover={{ scale: 1.1, rotate: 5 }}
+                        >
+                          <Calendar className="h-4 w-4 text-primary" />
+                        </motion.div>
+                        <div className="flex-1 min-w-0">
+                          <motion.p 
+                            className="font-semibold text-white text-xs mb-0.5"
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.45, duration: 0.4 }}
+                          >
+                            We'll get back to you soon
+                          </motion.p>
+                          <motion.p 
+                            className="text-xs text-white/60"
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.6, duration: 0.4 }}
+                          >
+                            Within 24 hours
+                          </motion.p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* CTA Buttons */}
+              <motion.div
+                className="flex flex-col sm:flex-row gap-3 justify-start mb-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.25, duration: 0.6 }}
+              >
+                <Button
+                  asChild
+                  className="h-11 rounded-lg bg-primary px-10 text-xs font-semibold uppercase tracking-wider text-primary-foreground hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl"
+                >
+                  <motion.a
+                    href="/portfolio"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Explore Our Portfolio
+                  </motion.a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-11 rounded-lg bg-transparent px-10 text-xs font-semibold uppercase tracking-wider text-white hover:bg-primary/5 hover:text-primary transition-all ring-1 ring-primary/40 hover:ring-primary/60"
+                >
+                  <motion.a
+                    href="/"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Return Home
+                  </motion.a>
+                </Button>
+              </motion.div>
+
+              {/* Footer Section  */}
+              <motion.div
+                className="border-t border-white/10 pt-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.75, duration: 0.6 }}
+              >
+               
+              </motion.div>
+              </div>
             </motion.div>
+            </div>
+
+            {/* hero RIGHT SIDE: 3 of 5 cols = 60% */}
+            <div className="lg:col-span-3">
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, x: 50, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ delay: 0.25, duration: 0.9, type: 'spring', stiffness: 40 }}
+              whileHover={{
+                y: -8,
+                boxShadow: '0 30px 60px rgba(245, 166, 35, 0.2)',
+                scale: 1.02
+              }}
+            >
+              {/* Image with premium frame effect and strong dark overlay */}
+              <div className="relative overflow-hidden rounded-2xl shadow-2xl h-72 sm:h-80 md:h-96 lg:h-full lg:min-h-[500px] ring-1 ring-primary/30">
+                <motion.img
+                  src="/images/camera.png"
+                  alt="Premium camera equipment"
+                  className="w-full h-full object-cover"
+                  initial={{ scale: 1.15, filter: 'blur(15px)' }}
+                  animate={{ scale: 1, filter: 'blur(0px)' }}
+                  transition={{ delay: 0.35, duration: 1.2 }}
+                  whileHover={{ scale: 1.05 }}
+                />
+                {/* Strong dark overlay */}
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-black/20 pointer-events-none"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5, duration: 0.8 }}
+                />
+              </div>
+            </motion.div>
+            </div>
           </div>
         </div>
       </PageLayout>
@@ -724,7 +847,7 @@ export default function BookPage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-8 inline-block"
             >
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A15B]">
+              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
                 Begin Your Story
               </span>
             </motion.div>
@@ -750,7 +873,7 @@ export default function BookPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
               >
-                <span className="italic text-[#C6A15B]">
+                <span className="italic text-primary">
                   Remembered.
                 </span>
               </motion.div>
@@ -778,7 +901,7 @@ export default function BookPage() {
               >
                 <Button
                   asChild
-                  className="h-12 rounded-lg bg-[#C6A15B] px-8 text-sm font-semibold uppercase tracking-wider text-black hover:bg-[#D5B477] transition-colors"
+                  className="h-12 rounded-lg bg-primary px-8 text-sm font-semibold uppercase tracking-wider text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   <a href="#packages">
                     Explore Packages
@@ -794,7 +917,7 @@ export default function BookPage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-lg border-white/40 bg-transparent px-8 text-sm font-semibold uppercase tracking-wider text-white hover:border-[#C6A15B] hover:bg-white/5 hover:text-[#C6A15B] transition-colors"
+                  className="h-12 rounded-lg border-white/40 bg-transparent px-8 text-sm font-semibold uppercase tracking-wider text-white hover:border-primary hover:bg-primary/5 hover:text-primary transition-colors"
                 >
                   <a href="/portfolio">
                     View Our Work
@@ -817,7 +940,7 @@ export default function BookPage() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.5, delay: 1.05 }}
-                className="h-1 w-1 rounded-full bg-[#C6A15B]"
+                className="h-1 w-1 rounded-full bg-primary"
               />
               <span className="text-xs uppercase tracking-[0.2em] text-white/40">
                 Cinematic Films
@@ -826,7 +949,7 @@ export default function BookPage() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.5, delay: 1.1 }}
-                className="h-1 w-1 rounded-full bg-[#C6A15B]"
+                className="h-1 w-1 rounded-full bg-primary"
               />
               <span className="text-xs uppercase tracking-[0.2em] text-white/40">
                 Creative Production
@@ -864,7 +987,7 @@ export default function BookPage() {
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 1.2, type: 'spring', stiffness: 100 }}
-              className="absolute bottom-8 right-8 hidden h-24 w-24 border-b border-r border-[#C6A15B]/70 lg:block"
+              className="absolute bottom-8 right-8 hidden h-24 w-24 border-b border-r border-primary/70 lg:block"
             />
           </motion.div>
         </div>
@@ -886,7 +1009,7 @@ export default function BookPage() {
                <span className="text-gradient label-pill mb-6 inline-flex">Our Packages</span> 
               </h1>
               <h3 className="text-4xl md:text-5xl font-black text-foreground mb-4">
-                Choose Your <span className="text-gradient">Perfect Package</span>
+                Choose Your <span className="text-gradient">loved  Package</span>
               </h3>
     
             </motion.div>
@@ -958,8 +1081,8 @@ export default function BookPage() {
           className="py-16 relative bg-black"
         >
           {/* Premium background layer */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-[#C6A15B]/5 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#C6A15B]/3 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-primary/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/3 via-transparent to-transparent pointer-events-none" />
           
           <div className="container mx-auto px-6 relative z-10">
             <div className="mx-auto max-w-3xl">
@@ -973,7 +1096,7 @@ export default function BookPage() {
                       }}
                       className={`w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all flex-shrink-0 ${
                         currentStep >= step
-                          ? 'bg-[#C6A15B] text-black shadow-lg'
+                          ? 'bg-primary text-primary-foreground shadow-lg'
                           : 'bg-white/10 text-white/50'
                       }`}
                       role="img"
@@ -985,7 +1108,7 @@ export default function BookPage() {
                     {step < 3 && (
                       <motion.div
                         animate={{
-                          backgroundColor: currentStep > step ? '#C6A15B' : 'rgba(255,255,255,0.1)',
+                          backgroundColor: currentStep > step ? 'var(--primary)' : 'rgba(255,255,255,0.1)',
                         }}
                         className={`h-1 flex-1 mx-1 md:mx-2 transition-all`}
                         aria-hidden="true"
@@ -1030,7 +1153,7 @@ export default function BookPage() {
                 </div>
               </motion.div>
 
-              <Card className="border-[#C6A15B]/30 bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-black/20 backdrop-blur-lg shadow-2xl">
+              <Card className="border-primary/30 bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-black/20 backdrop-blur-lg shadow-2xl">
                 <CardContent className="p-6 md:p-10">
                   <form onSubmit={handleSubmit} className="space-y-8" noValidate>
                     {/* Step 1: Your Information */}
@@ -1047,7 +1170,7 @@ export default function BookPage() {
                         >
                           <div>
                             <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C6A15B]/20 text-xs font-bold text-[#C6A15B]">
+                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
                                 1
                               </span>
                               Your Details
@@ -1057,7 +1180,7 @@ export default function BookPage() {
                           <div className="grid gap-4 md:grid-cols-2">
                             <div className="space-y-2">
                               <Label htmlFor="name" className="font-semibold text-white text-sm">
-                                Full Name <span className="text-[#C6A15B]">*</span>
+                                Full Name <span className="text-primary">*</span>
                               </Label>
                               <Input
                                 id="name"
@@ -1082,7 +1205,7 @@ export default function BookPage() {
 
                             <div className="space-y-2">
                               <Label htmlFor="email" className="font-semibold text-white text-sm">
-                                Email Address <span className="text-[#C6A15B]">*</span>
+                                Email Address <span className="text-primary">*</span>
                               </Label>
                               <Input
                                 id="email"
@@ -1144,13 +1267,13 @@ export default function BookPage() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.3 }}
-                          className="space-y-6 pt-6 border-t border-[#C6A15B]/20"
+                          className="space-y-6 pt-6 border-t border-primary/20"
                           role="region"
                           aria-label="Event details"
                         >
                           <div>
                             <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C6A15B]/20 text-xs font-bold text-[#C6A15B]">
+                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
                                 2
                               </span>
                               Your Vision
@@ -1159,7 +1282,7 @@ export default function BookPage() {
 
                           <div className="space-y-2">
                             <Label htmlFor="eventDate" className="font-semibold text-white text-sm">
-                              Preferred Date <span className="text-[#C6A15B]">*</span>
+                              Preferred Date <span className="text-primary">*</span>
                             </Label>
                             <Input
                               id="eventDate"
@@ -1172,7 +1295,7 @@ export default function BookPage() {
                               value={formData.eventDate}
                               onChange={handleInputChange}
                               disabled={isSubmitting}
-                              className={`border-[#C6A15B]/30 bg-white/5 text-white focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30 ${
+                              className={`border-primary/30 bg-white/5 text-white focus:border-primary focus:ring-1 focus:ring-primary/30 ${
                                 formErrors.eventDate ? 'border-destructive focus:ring-destructive/30 focus:border-destructive' : ''
                               }`}
                             />
@@ -1194,13 +1317,13 @@ export default function BookPage() {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.3 }}
-                          className="space-y-6 pt-6 border-t border-[#C6A15B]/20"
+                          className="space-y-6 pt-6 border-t border-primary/20"
                           role="region"
                           aria-label="Project details"
                         >
                           <div>
                             <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
-                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#C6A15B]/20 text-xs font-bold text-[#C6A15B]">
+                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
                                 3
                               </span>
                               Your Story
@@ -1209,7 +1332,7 @@ export default function BookPage() {
 
                           <div className="space-y-2">
                             <Label htmlFor="message" className="font-semibold text-white text-sm">
-                              Tell us about your project <span className="text-[#C6A15B]">*</span>
+                              Tell us about your project <span className="text-primary">*</span>
                             </Label>
                             <Textarea
                               id="message"
@@ -1259,13 +1382,13 @@ export default function BookPage() {
                     )}
 
                     {/* Navigation Buttons */}
-                    <motion.div className="pt-6 border-t border-[#C6A15B]/20 flex gap-3 flex-col sm:flex-row">
+                    <motion.div className="pt-6 border-t border-primary/20 flex gap-3 flex-col sm:flex-row">
                       {currentStep > 1 && (
                         <Button
                           type="button"
                           onClick={() => setCurrentStep(currentStep - 1)}
                           variant="outline"
-                          className="sm:flex-1 h-11 font-semibold border-[#C6A15B]/40 text-white hover:bg-white/5 hover:border-[#C6A15B]"
+                          className="sm:flex-1 h-11 font-semibold border-primary/40 text-white hover:bg-white/5 hover:border-primary"
                         >
                           ← Previous
                         </Button>
@@ -1275,14 +1398,14 @@ export default function BookPage() {
                         <Button
                           type="button"
                           onClick={handleNextStep}
-                          className="sm:flex-1 bg-[#C6A15B] hover:bg-[#D5B477] text-black h-11 font-semibold transition-all"
+                          className="sm:flex-1 bg-primary hover:bg-primary/90 text-primary-foreground h-11 font-semibold transition-all"
                         >
                           Next <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       ) : (
                         <Button
                           type="submit"
-                          className="sm:flex-1 h-12 rounded-lg bg-[#C6A15B] px-8 text-sm font-semibold uppercase tracking-wider text-black hover:bg-[#D5B477] transition-colors disabled:opacity-50"
+                          className="sm:flex-1 h-12 rounded-lg bg-primary px-8 text-sm font-semibold uppercase tracking-wider text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50"
                           disabled={isSubmitting}
                           aria-busy={isSubmitting}
                         >

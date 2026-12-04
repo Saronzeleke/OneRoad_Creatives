@@ -103,7 +103,7 @@ export const BookingFormSchema = z.object({
       'Invalid package selection'
     ),
   packageName: z.string().optional(),
-  packagePrice: z.string().optional(),
+  packagePrice: z.union([z.string(), z.number()]).optional().transform((val) => val?.toString() || undefined),
   eventDate: z
     .string()
     .refine(
