@@ -67,8 +67,7 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
   ];
 
   const displayProducts = products || defaultProducts;
-  const showcaseProducts = displayProducts.slice(0, 8); // Show ALL 8 products
-
+  const showcaseProducts = displayProducts.slice(0, 8); 
   return (
     <section className="py-32 relative overflow-hidden bg-background">
       <div className="container mx-auto px-6">
@@ -81,8 +80,8 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
         >
           <div>
             <span className="label-pill mb-5 inline-flex">Commercial Excellence</span>
-            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-              Product & Commercial <br className="hidden sm:block" />Photography
+            <h2 className="text-4xs font-bold tracking-tight text-foreground md:text-15xs">
+              Product & Commercial <span className='text-gradient'>Photography</span>
             </h2>
           </div>
           <Link
@@ -124,7 +123,7 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
               {/* Subtle overlay */}
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
               
-              {/* Caption - always visible */}
+              {/* Caption */}
               {product.caption && (
                 <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/85 to-transparent z-10">
                   <p className="text-white text-sm font-semibold">{product.caption}</p>

@@ -66,7 +66,7 @@ const PORTFOLIO_PROJECTS = [
   { id: 'c5', title: 'Heritage Documentation', category: 'Cultural', description: 'Complete cultural ceremony coverage with respectful artistry', media_type: 'image' as const, image_path: '/images/melse2.webp', alt_text: 'Extended documentation of Melse traditional ceremony', is_published: true, sort_order: 64, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'c6', title: 'Cultural Performance', category: 'Cultural', description: 'Dynamic capture of traditional performance and cultural expression', media_type: 'video' as const, media_path: '/videos/shmglna.mp4', image_path: '/images/shmglna.jpg', video_poster_path: '/images/shmglna.jpg', alt_text: 'Shmglna cultural celebration with traditional performers', is_published: true, sort_order: 65, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'c7', title: 'Festival Energy', category: 'Cultural', description: 'Spirited cultural festival with vibrant atmosphere and community', media_type: 'image' as const, image_path: '/images/shmglna (2).jpg', alt_text: 'Extended Shmglna cultural event with crowd celebration', is_published: true, sort_order: 66, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-  { id: 'c8', title: 'Spiritual Ritual', category: 'Cultural', description: 'Sacred baptism ceremony with spiritual depth and reverence', media_type: 'video' as const, media_path: '/videos/baptzing.mp4', image_path: '/images/baptz1.webp', video_poster_path: '/images/baptz1.webp', alt_text: 'Sacred baptism ceremony with religious ritual and gathering', is_published: true, sort_order: 67, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+  { id: 'c8', title: 'Spiritual Ritual', category: 'Cultural', description: 'Sacred baptism ceremony with spiritual depth and reverence', media_type: 'video' as const, media_path: '/videos/baptzing.mp4', image_path: '/images/baptz1.webp', video_poster_path: '/images/baptz1.webp', alt_text: ' baptism ceremony with religious ritual and gathering', is_published: true, sort_order: 67, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'c9', title: 'Ceremony Coverage', category: 'Cultural', description: 'Comprehensive spiritual ceremony documentation with artistry', media_type: 'image' as const, image_path: '/images/baptz2.webp', alt_text: 'Extended baptism ceremony documentation with participants', is_published: true, sort_order: 68, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   
   // TIER 6: MUSIC
@@ -104,27 +104,9 @@ export default function PortfolioPage() {
 
   return (
     <PageLayout>
-      {/* Hero Section */}
-      <section className="relative py-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background pointer-events-none" />
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <motion.span className="label-pill mb-4 inline-flex" variants={itemVariants} initial="hidden" animate="visible">
-              <Star className="h-3.5 w-3.5 mr-2" />
-              Our Portfolio
-            </motion.span>
-            <motion.h1 className="mb-4 text-5xl font-bold tracking-tight text-foreground md:text-6xl text-balance leading-[1.2]" variants={descriptionVariants} initial="hidden" animate="visible">
-              Stories Worth <span className="text-gradient">Seeing.</span>
-            </motion.h1>
-            <motion.p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto" variants={descriptionVariants} initial="hidden" animate="visible" transition={{ delay: 0.1 }}>
-              Professional photography and videography across weddings, events, cultural celebrations, music, and commercial work.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
-
+{/* 
       {/* Featured Project Hero */}
-      {featuredProject && (
+      {/* {featuredProject && (
         <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-6">
             <motion.div
@@ -150,8 +132,8 @@ export default function PortfolioPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="group relative overflow-hidden rounded-2xl aspect-video bg-black shadow-2xl cursor-pointer"
             >
-              {/* Featured video poster - Ensure it displays */}
-              {featuredProject.video_poster_path && (
+              {/* Featured video poster  */}
+              {/* {featuredProject.video_poster_path && (
                 <Image
                   src={featuredProject.video_poster_path}
                   alt={featuredProject.title}
@@ -160,12 +142,11 @@ export default function PortfolioPage() {
                   priority
                   sizes="100vw"
                 />
-              )}
+              )} */}
 
               {/* Overlay gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              {/* <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-              {/* Premium play button - Distinctive + prominent */}
               <motion.div
                 className="absolute inset-0 flex items-center justify-center z-10"
                 whileHover={{ scale: 1.15 }}
@@ -174,25 +155,25 @@ export default function PortfolioPage() {
                   className="relative"
                   whileHover={{ scale: 1.1 }}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                >
+                > */}
                   {/* Outer glow ring */}
-                  <div className="absolute inset-0 rounded-full bg-primary/30 blur-xl scale-125 group-hover:scale-150 transition-transform duration-300" />
+                  {/* <div className="absolute inset-0 rounded-full bg-primary/30 blur-xl scale-125 group-hover:scale-150 transition-transform duration-300" /> */}
                   
                   {/* Main button */}
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-primary/95 border-2 border-white/30 backdrop-blur-sm shadow-2xl transition-all duration-300 group-hover:scale-125 group-hover:border-white/60">
+                  {/* <div className="flex h-24 w-24 items-center justify-center rounded-full bg-primary/95 border-2 border-white/30 backdrop-blur-sm shadow-2xl transition-all duration-300 group-hover:scale-125 group-hover:border-white/60">
                     <Play className="h-10 w-10 text-white fill-white ml-1.5" />
                   </div>
                 </motion.div>
-              </motion.div>
+              </motion.div> */}
 
               {/* Premium film badge */}
-              <div className="absolute top-8 right-8 z-20 px-5 py-3 bg-black/70 backdrop-blur-lg border border-primary/50 rounded-full">
+              {/* <div className="absolute top-8 right-8 z-20 px-5 py-3 bg-black/70 backdrop-blur-lg border border-primary/50 rounded-full">
                 <span className="text-xs font-bold text-white uppercase tracking-widest">Premium Film</span>
-              </div>
+              </div> */}
 
               {/* Bottom premium info */}
-              <div className="absolute bottom-0 left-0 right-0 p-10 z-20 bg-gradient-to-t from-black/98 via-black/80 to-transparent">
-                <h3 className="text-3xl font-bold text-white mb-3">{featuredProject.title}</h3>
+              {/* <div className="absolute bottom-0 left-0 right-0 p-10 z-20 bg-gradient-to-t from-black/98 via-black/80 to-transparent">
+                <h3 className="text-3xs font-bold text-white mb-3">{featuredProject.title}</h3>
                 <p className="text-white/85 text-base mb-8 max-w-3xl leading-relaxed">
                   {featuredProject.description}
                 </p>
@@ -205,7 +186,7 @@ export default function PortfolioPage() {
             </motion.div>
           </div>
         </section>
-      )}
+      )}  */} 
 
       {/* Gallery Section */}
       <section className="py-16 relative" id="gallery">
@@ -221,7 +202,7 @@ export default function PortfolioPage() {
             <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground">Ready to Bring Your Vision to Life?</h2>
             <p className="text-muted-foreground mb-6">Let's create something amazing together.</p>
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest">
-              <Link href="/book">Schedule Consultation</Link>
+              <Link href="/book">Schedule Now</Link>
             </Button>
           </motion.div>
         </div>

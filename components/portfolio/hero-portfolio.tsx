@@ -58,7 +58,7 @@ export function HeroPortfolio() {
             <span className="label-pill bg-primary/10 border border-primary/40 text-primary">Portfolio</span>
           </motion.div>
 
-          {/* Heading - Animated line by line */}
+          {/* Heading */}
           <motion.div variants={itemVariants} className="text-center mb-8">
             <motion.span
               className="block text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-balance leading-[1.1] text-foreground"

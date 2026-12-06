@@ -60,7 +60,6 @@ const featuredReels: VideoReel[] = [
 
 export default function Home() {
   const [dynamicReels, setDynamicReels] = useState<VideoReel[]>(featuredReels);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -78,9 +77,9 @@ export default function Home() {
         setDynamicReels(reels);
       }
 
-      const testimonialsResult = await getFeaturedTestimonials(3);
+      const testimonialsResult = await getFeaturedVideos(3);
       if (testimonialsResult.success && testimonialsResult.data) {
-        setTestimonials(testimonialsResult.data);
+        // testimonials fetching handled separately if needed
       }
 
       setIsLoading(false);
@@ -100,7 +99,7 @@ export default function Home() {
             loop
             muted
             playsInline
-            poster="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=2070&auto=format&fit=crop"
+            poster="/images/camera.png"
             className="absolute inset-0 h-full w-full object-cover scale-105"
           >
             <source src="/videos/back.mp4" type="video/mp4" />
@@ -118,10 +117,10 @@ export default function Home() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-8 flex justify-center"
           >
-            <span className="label-pill bg-white/10 border-white/20 text-white backdrop-blur-md">
+            {/* <span className="label-pill bg-white/10 border-white/20 text-white backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse mr-2" />
               Photography & Film Studio
-            </span>
+            </span> */}
           </motion.div>
 
           <motion.h1
@@ -129,20 +128,11 @@ export default function Home() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mb-8 text-6xl font-serif tracking-tight text-white md:text-8xl lg:text-[100px] leading-[1.15] text-balance"
+            className="mb-8 text-6xs font-serif tracking-tight text-white md:text-8xs lg:text-[50px] leading-[1.15] text-balance"
           >
             Every frame tells a story. <br />
             <span className="text-primary italic pr-2">Make yours unforgettable.</span>
           </motion.h1>
-
-          <motion.p
-            custom={0.5}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="mb-12 mx-auto max-w-xl text-lg text-white/75 md:text-xl font-light leading-relaxed"
-          >
-            Capturing unforgettable photos and films for people, events, and brands that stand out.          </motion.p>
 
           <motion.div
             custom={0.7}
@@ -192,15 +182,10 @@ export default function Home() {
             className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 text-center"
           >
             <div>
-              <div className="text-3xl font-bold text-primary mb-1">10+</div>
+              <div className="text-3xl font-bold text-primary mb-1">30+</div>
               <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Happy Clients</div>
-            </div>
-            <div className="hidden sm:block w-px h-12 bg-border/50"></div>
-            <div>
-              <div className="text-3xl font-bold text-primary mb-1">50+</div>
-              <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Films & Photos</div>
-            </div>
-            <div className="hidden sm:block w-px h-12 bg-border/50"></div>
+            </div>  
+            {/* <div className="hidden sm:block w-px h-12 bg-border/50"></div> */}
             <div>
               <div className="text-3xl font-bold text-primary mb-1">6+</div>
               <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Years Crafting</div>
@@ -308,42 +293,42 @@ export default function Home() {
               {
                 id: 'service-1',
                 title: 'Commercial',
-                description: 'High-impact product and brand photography designed to elevate your business.',
+                // description: 'High-impact product and brand photography designed to elevate your business.',
                 image: '/images/chef.jpg',
                 tag: 'Commercial',
               },
               {
                 id: 'service-2',
                 title: 'Corporate',
-                description: 'Professional photography for corporate events, conferences, and team experiences.',
+                // description: 'Professional photography for corporate events, conferences, and team experiences.',
                 image: '/images/ashenda.jpg',
                 tag: 'Corporate',
               },
               {
                 id: 'service-3',
                 title: 'Events',
-                description: 'Comprehensive event coverage from intimate gatherings to grand celebrations.',
+                // description: 'Comprehensive event coverage from intimate gatherings to grand celebrations.',
                 image: '/images/gumaaward3.jpg',
                 tag: 'Event',
               },
               {
                 id: 'service-4',
                 title: 'Wedding',
-                description: 'Timeless wedding photography capturing love, emotion, and every precious moment.',
+                // description: 'Timeless wedding photography capturing love, emotion, and every precious moment.',
                 image: '/images/wedding.jpg',
                 tag: 'Wedding',
               },
               {
               id: 'service-5',
               title: 'Islamic Wedding',
-              description: 'Capturing the beauty of love, faith, and tradition through timeless moments that make every wedding unforgettable.',
+              // description: 'Capturing the beauty of love, faith, and tradition through timeless moments that make every wedding unforgettable.',
               image: '/images/musilm_wedding.jpg',
               tag: 'Islamic Wedding',
               },
               {
                 id: 'service-6',
                 title: 'Graduation',
-                description: 'Cinematic capture of academic milestones and celebratory moments.',
+                // description: 'Cinematic capture of academic milestones and celebratory moments.',
                 image: '/images/graduate.webp',
                 tag: 'Graduation',
               },
@@ -387,17 +372,6 @@ export default function Home() {
                   >
                     {service.title}
                   </motion.h3>
-                  <motion.p 
-                    className="text-sm text-white/85 leading-relaxed font-light mb-4"
-                  >
-                    {service.description}
-                  </motion.p>
-                  <motion.div 
-                    className="flex items-center gap-2 text-primary text-xs font-bold uppercase tracking-widest"
-                    whileHover={{ x: 4 }}
-                  >
-                    Learn More <ArrowRight className="h-3.5 w-3.5" />
-                  </motion.div>
                 </div>
               </motion.div>
             ))}
@@ -468,93 +442,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/*Client Testimonials (Service Card Style)*/}
-      {testimonials.length > 0 && (
-        <section className="relative py-20 md:py-32 px-6 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background pointer-events-none" />
-
-          <div className="container mx-auto max-w-6xl relative z-10">
-            {/* Header */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="mb-16 text-center"
-            >
-              <span className="label-pill mb-5 inline-flex">Client Work</span>
-              <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                Trusted by Professionals
-              </h2>
-              <p className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
-                Real results from real clients. Weddings, events, brands, and moments that matter.
-              </p>
-            </motion.div>
-
-            {/* Testimonials Grid - Full Height Image Cards */}
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {testimonials.slice(0, 3).map((testimonial, index) => (
-                <motion.div
-                  key={testimonial.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative overflow-hidden rounded-2xl cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl transition-shadow duration-300"
-                >
-                  {/* Client Photo Background */}
-                  {testimonial.client_photo_path ? (
-                    <Image
-                      src={testimonial.client_photo_path}
-                      alt={testimonial.client_name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      priority={index < 2}
-                      className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-primary/10" />
-                  )}
-                  
-                  {/* Dark Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent opacity-90 group-hover:opacity-85 transition-opacity duration-500" />
-
-                  {/* Content - Bottom Overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-8 z-10 bg-gradient-to-t from-black/98 via-black/85 to-transparent flex flex-col justify-end h-full">
-                    {/* Testimonial Quote */}
-                    <p 
-                      className="text-base text-white/95 leading-relaxed font-light mb-6 italic"
-                    >
-                      "{testimonial.testimonial_text}"
-                    </p>
-
-                    {/* Client Info - Name + Context */}
-                    <h3 
-                      className="mb-1 text-lg font-bold text-white tracking-tight"
-                    >
-                      {testimonial.client_name}
-                    </h3>
-
-                    {/* Title & Company - Credibility */}
-                    {(testimonial.client_title || testimonial.client_company) && (
-                      <p 
-                        className="text-xs text-white/70 font-semibold mb-4"
-                      >
-                        {testimonial.client_title}
-                        {testimonial.client_title && testimonial.client_company && ' • '}
-                        {testimonial.client_company}
-                      </p>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/*  Featured Reels (Video Showcase)*/}
+      {/*  Featured Reels */}
       <section className="py-32 relative overflow-hidden bg-muted">
         <div className="container mx-auto px-6">
           <motion.div
@@ -576,7 +464,7 @@ export default function Home() {
           <FeaturedReels reels={isLoading ? featuredReels : dynamicReels} />
         </div>
       </section>
-      {/* Video Feature (Showreel) */}
+      {/* Video Feature */}
       <section className="py-32 bg-background relative overflow-hidden">
         <div className="absolute inset-0 noise-texture opacity-30 pointer-events-none" />
 
@@ -629,7 +517,7 @@ export default function Home() {
       <section className="relative py-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/black_1.PNG"
+            src="/images/casualphoto.jpg"
             alt="Photography studio background"
             fill
             sizes="100vw"
