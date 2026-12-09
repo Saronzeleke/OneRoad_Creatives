@@ -202,8 +202,18 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
                     ${price}
                   </motion.span>
                 </div>
+              ) : loading ? (
+                <div className="flex flex-col gap-2 flex-1">
+                  <div className="h-4 bg-gradient-to-r from-muted via-primary/10 to-muted rounded animate-pulse w-24" />
+                  <div className="h-8 bg-gradient-to-r from-muted via-primary/10 to-muted rounded animate-pulse w-32" />
+                </div>
               ) : (
-                <span className="text-sm font-medium text-muted-foreground">Custom Pricing</span>
+                <div className="flex flex-col">
+                  <span className="text-xs text-muted-foreground/70 uppercase tracking-widest font-semibold mb-1">
+                    Custom Projects
+                  </span>
+                  <span className="text-sm font-medium text-primary">Let's Create Together</span>
+                </div>
               )}
             </div>
 
@@ -234,8 +244,11 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
 
       {/* Animated glow border on hover */}
       <motion.div
-        className="absolute inset-0 rounded-2xl border-2 border-primary/0 pointer-events-none"
-        whileHover={{ borderColor: 'rgba(var(--primary-rgb), 0.4)', boxShadow: '0 0 30px rgba(var(--primary-rgb), 0.2)' }}
+        className="absolute inset-0 rounded-2xl border-2 border-primary/0 pointer-events-none shadow-none"
+        whileHover={{ 
+          borderColor: 'rgba(245, 166, 35, 0.4)',
+          boxShadow: '0 0 40px rgba(245, 166, 35, 0.25), inset 0 0 20px rgba(245, 166, 35, 0.08)'
+        }}
         transition={{ duration: 0.4 }}
       />
     </motion.div>

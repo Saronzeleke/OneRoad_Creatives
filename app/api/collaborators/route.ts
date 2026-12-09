@@ -15,7 +15,12 @@ export async function GET(request: NextRequest) {
         success: true,
         data: collaborators || [],
       },
-      { status: 200 }
+      { 
+        status: 200,
+        headers: {
+          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        },
+      }
     );
   } catch (error) {
     console.error('Error fetching collaborators:', error);
@@ -27,7 +32,12 @@ export async function GET(request: NextRequest) {
         success: true,
         data: [],
       },
-      { status: 200 }
+      { 
+        status: 200,
+        headers: {
+          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        },
+      }
     );
   }
 }

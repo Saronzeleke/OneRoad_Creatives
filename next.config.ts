@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
       },
     ],
-    qualities: [75, 90],
+    qualities: [75, 90, 95],
     formats: ["image/webp", "image/avif"],
   },
   experimental: {

@@ -51,7 +51,7 @@ const featuredReels: VideoReel[] = [
    {
     id: 'reel-4',
     title: 'Showreel',
-    description: 'Cinimatic videoshoot coverage and moments',
+    description: 'Cinematic videoshoot coverage and moments',
     videoUrl: '/videos/showreel.mp4',
     posterUrl: '/images/vaccation.jpg',
     category: 'videoshoot',

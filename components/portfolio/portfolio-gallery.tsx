@@ -62,7 +62,7 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
 
   return (
     <>
-      {/* Category Filter - Clean professional navigation */}
+      {/* Category Filter */}
       {categories.length > 0 && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -86,19 +86,12 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
           ))}
         </motion.div>
       )}
-
-      {/* Gallery Grid - Professional unified layout */}
-      {/* All items (videos and images) same 1x width for consistent professional rhythm */}
-      {/* Each maintains proper aspect ratio: videos 16:9, images 1:1 */}
-      <motion.div 
+      <motion.div
         layout
         variants={containerVariants}
         initial={isInitialLoad ? 'hidden' : 'visible'}
         animate="visible"
-        className="grid gap-6 w-full auto-rows-max"
-        style={{
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-        }}
+        className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
       >
         <AnimatePresence mode="popLayout">
           {filteredItems.map((item, index) => (
@@ -109,10 +102,7 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="w-full"
-              style={{
-                gridColumn: 'span 1',
-              }}
+              className="min-w-0"
             >
               <PortfolioCard
                 item={item}
@@ -170,7 +160,7 @@ function getPosterPath(item: PortfolioItem): string | undefined {
   return undefined;
 }
 
-// Reliable video detection: check media_type column first (source of truth)
+// Reliable video detection
 function isVideo(item: PortfolioItem): boolean {
   // Primary check: explicit media_type from database
   if (item.media_type === 'video') return true;
@@ -239,181 +229,147 @@ function PortfolioCard({
   const mediaPath = getMediaPath(item);
   const isVideoItem = isVideo(item);
   const posterPath = getPosterPath(item);
-  const [mediaError, setMediaError] = useState(false);
-  const [imageLoading, setImageLoading] = useState(index !== 0);
+
   const [isHovered, setIsHovered] = useState(false);
+  const [posterError, setPosterError] = useState(false);
+  const [imageLoading, setImageLoading] = useState(true);
+
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
-  // Hover autoplay effect for videos
-  React.useEffect(() => {
-    if (videoRef.current && isVideoItem) {
-      if (isHovered) {
-        // Play video on hover - muted for autoplay compatibility
-        videoRef.current.play().catch(() => {
-          // Silently handle autoplay restrictions
-        });
-      } else {
-        // Reset on leave
-        videoRef.current.pause();
-        videoRef.current.currentTime = 0;
+  // Desktop hover preview
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !isVideoItem) return;
+
+    if (isHovered) {
+      video.play().catch(() => {
+        // Keep the poster visible if autoplay is unavailable.
+      });
+    } else {
+      video.pause();
+
+      // Reset only when metadata is available.
+      if (video.readyState >= 1) {
+        video.currentTime = 0;
       }
     }
+
+    return () => {
+      video.pause();
+    };
   }, [isHovered, isVideoItem]);
 
   if (!mediaPath) {
     return (
-      <motion.div layout className="card-luxury group relative overflow-hidden">
-        <div className="relative aspect-square flex items-center justify-center bg-muted border border-border/30">
-          <div className="text-center p-6">
-            <AlertCircle className="h-8 w-8 text-muted-foreground/50 mx-auto mb-2" />
-            <p className="text-xs text-muted-foreground">Media unavailable</p>
-          </div>
+      <div className="relative aspect-square w-full rounded-xl bg-black flex items-center justify-center">
+        <div className="text-center p-6">
+          <AlertCircle className="h-8 w-8 text-muted-foreground/50 mx-auto mb-2" />
+          <p className="text-xs text-muted-foreground">
+            Media unavailable
+          </p>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.93 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="card-luxury group relative overflow-hidden cursor-pointer h-full w-full"
+      className="card-luxury group relative w-full overflow-hidden cursor-pointer rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 aspect-square bg-black"
       onClick={onOpen}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Video aspect ratio 16:9, Image aspect ratio 1:1 */}
-      <div className={`relative w-full overflow-hidden bg-secondary ${isVideoItem ? 'aspect-video' : 'aspect-square'}`}>
-        
-        {/* --- VIDEO RENDERING LOGIC --- */}
-        {isVideoItem ? (
-          <>
-            {/* Poster image for instant loading */}
-            {posterPath ? (
-              <Image
-                src={posterPath}
-                alt={item.alt_text || item.title}
-                fill
-                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 absolute inset-0"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 66vw"
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-            ) : (
-              /* Clean thumbnail UI when no poster exists */
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-muted">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black/30 border border-white/20 backdrop-blur-sm">
-                  <Play className="h-6 w-6 text-white fill-white ml-0.5" />
-                </div>
-              </div>
-            )}
-
-            {/* Autoplay video overlay on hover */}
-            <video
-              ref={videoRef}
-              src={mediaPath}
-              muted
-              playsInline
-              preload="none"
-              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            />
-            
-            {/* Video overlay play button */}
-            {posterPath && !mediaError && (
-              <motion.div 
-                className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
-                whileHover={{ scale: 1.05 }}
-              >
-                <motion.div 
-                  className="flex h-14 w-14 items-center justify-center rounded-full bg-black/40 border border-white/30 backdrop-blur-sm transition-transform duration-300 group-hover:scale-125 shadow-lg"
-                  whileHover={{ scale: 1.2 }}
-                >
-                  <Play className="h-5 w-5 text-white fill-white ml-0.5" />
-                </motion.div>
-              </motion.div>
-            )}
-          </>
-        ) : (
-          /*IMAGE RENDERING LOGIC*/
-          <>
-            {imageLoading && <ImageSkeleton />}
+      {isVideoItem ? (
+        <>
+          {/* Video poster */}
+          {posterPath && !posterError ? (
             <Image
-              src={mediaPath}
+              src={posterPath}
               alt={item.alt_text || item.title}
               fill
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              priority={index === 0}
               loading={index === 0 ? 'eager' : 'lazy'}
-              onLoad={() => setImageLoading(false)}
-              onError={() => {
-                setMediaError(true);
-                setImageLoading(false);
-              }}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              onError={() => setPosterError(true)}
+              className={`absolute inset-0 z-10 object-contain transition-opacity duration-500 ${
+                isHovered ? 'opacity-0' : 'opacity-100'
+              }`}
             />
-          </>
-        )}
-
-        {/* Gradient overlay - Always visible for text readability */}
-        <div 
-          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none"
-        />
-
-        {/* Video indicator badge - Always visible for videos */}
-        {isVideoItem && (
-          <motion.div 
-            className="absolute top-4 left-4 z-20"
-            animate={{ opacity: [0.8, 1, 0.8] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-primary/95 backdrop-blur-md border border-primary/40 rounded-lg shadow-lg">
-              <Play className="h-3.5 w-3.5 text-white fill-white" />
-              <span className="text-xs font-bold text-white">VIDEO</span>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Zoom icon for photos */}
-        {!isVideoItem && (
-          <motion.div 
-            className="absolute top-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ opacity: 1, scale: 1 }}
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 backdrop-blur-md border border-white/20 shadow-lg">
-              <ZoomIn className="h-3.5 w-3.5 text-white" />
-            </div>
-          </motion.div>
-        )}
-
-        {/* Title + category + description - Always visible, prominent */}
-        <div 
-          className="absolute bottom-0 left-0 right-0 p-5 z-20"
-        >
-          <div className="flex items-start justify-between gap-3 mb-3">
-            <div className="flex-1">
-              <h3 className="font-bold text-white text-base leading-tight mb-2">{item.title}</h3>
-              {item.category && (
-                <span className="text-xs text-primary/90 font-semibold uppercase tracking-widest">{item.category}</span>
-              )}
-            </div>
-            {isVideoItem && (
-              <div className="flex-shrink-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/90 backdrop-blur-sm">
-                  <Play className="h-3.5 w-3.5 text-white fill-white ml-0.5" />
-                </div>
-              </div>
-            )}
-          </div>
-          {item.description && (
-            <p className="text-xs text-white/80 line-clamp-2">{item.description}</p>
+          ) : (
+            <div className="absolute inset-0 z-10 bg-gradient-to-br from-primary/20 via-secondary to-black/70" />
           )}
-        </div>
-      </div>
+
+          {/* Video element */}
+          <video
+            ref={videoRef}
+            src={mediaPath}
+            muted
+            playsInline
+            loop
+            preload="metadata"
+            className="absolute inset-0 z-0 w-full h-full object-contain bg-black"
+          />
+
+          {/* Bottom gradient */}
+          <div className={`absolute inset-x-0 bottom-0 z-[20] h-2/5 pointer-events-none transition-opacity duration-500 ${
+            isHovered ? 'opacity-0' : 'opacity-100'
+          } bg-gradient-to-t from-black/90 via-black/40 to-transparent`} />
+
+          {/* Video badge */}
+          <div className="absolute left-4 top-4 z-[30]">
+            <div className="flex items-center gap-2 rounded-lg border border-white/20 bg-primary/90 px-3 py-1.5 shadow-lg backdrop-blur-md">
+              <Play className="h-3 w-3 fill-current text-primary-foreground" />
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary-foreground">
+                Video
+              </span>
+            </div>
+          </div>
+
+          {/* Center play button */}
+          <div className="absolute inset-0 z-[25] flex items-center justify-center pointer-events-none">
+            <div className={`flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/30 bg-primary shadow-2xl transition-all duration-300 ${
+              isHovered ? 'scale-110 opacity-100' : 'scale-100 opacity-100'
+            }`}>
+              <Play className="ml-1 h-7 w-7 fill-current text-primary-foreground" />
+            </div>
+          </div>
+
+          {/* Video title */}
+          <div className="absolute inset-x-0 bottom-0 z-[25] p-5 pointer-events-none">
+            <h3 className="text-base font-bold leading-tight text-white">
+              {item.title}
+            </h3>
+          </div>
+        </>
+      ) : (
+        <>
+          {imageLoading && <ImageSkeleton />}
+
+          <Image
+            src={mediaPath}
+            alt={item.alt_text || item.title}
+            fill
+            priority={index === 0}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            onLoad={() => setImageLoading(false)}
+            onError={() => setImageLoading(false)}
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+
+          {/* Image title */}
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 to-transparent p-5 pointer-events-none">
+            <h3 className="text-base font-bold leading-tight text-white">
+              {item.title}
+            </h3>
+          </div>
+        </>
+      )}
     </motion.div>
   );
 }
+
 
 /*  Lightbox */
 
@@ -495,7 +451,7 @@ function LightboxModal({
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 10 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-5xl rounded-lg overflow-hidden bg-card border border-border/40 shadow-2xl"
+        className="relative z-10 w-full max-w-5xl rounded-lg overflow-hidden bg-card shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -505,7 +461,7 @@ function LightboxModal({
         <motion.button
           onClick={onClose}
           aria-label="Close media viewer"
-          className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 border border-white/15 text-white hover:bg-black/90 transition-all duration-200 backdrop-blur-md"
+          className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/90 text-primary-foreground hover:bg-primary transition-all duration-200 backdrop-blur-md shadow-lg"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -528,7 +484,8 @@ function LightboxModal({
               playsInline
               onError={() => setMediaError(true)}
               aria-label={`Video player: ${item.title}`}
-              className="h-full w-full object-contain"
+              className="h-full w-full object-contain bg-black"
+              controlsList="nodownload"
             />
           ) : (
             <Image
@@ -545,7 +502,7 @@ function LightboxModal({
 
         {/* Info Section */}
         <motion.div 
-          className="p-6 sm:p-8 border-t border-border/40 bg-card/50 backdrop-blur-sm"
+          className="p-6 sm:p-8 bg-card/50 backdrop-blur-sm"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}

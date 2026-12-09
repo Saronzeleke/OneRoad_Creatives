@@ -20,7 +20,7 @@ const FEATURED_FILMS = [
     id: 'featured-2',
     title: 'Muslim Wedding Celebration',
     videoPath: '/videos/musilm_wedding.mp4',
-    posterPath: '/images/musilm_wedding.jpg',
+    posterPath: '/images/musilm_wedding_cover.jpg',
   },
 ];
 
@@ -41,19 +41,21 @@ const VIDEO_CATEGORIES = [
         id: 'featured-2',
         title: 'Muslim Wedding Celebration',
         videoPath: '/videos/musilm_wedding.mp4',
-        posterPath: '/images/musilm_wedding.jpg',
+        posterPath: '/images/musilm_wedding_cover.jpg',
+        objectPosition: 'center 40%',
       },
       {
         id: 'featured-3',
-        title: 'Show Real',
+        title: 'Showreel',
         videoPath: '/videos/showreel.mp4',
-        posterPath: '/images/vaccation.jpg'
+        posterPath: '/images/showreel.png',
+        objectPosition: 'center 22%',
       },
       {
         id: 'featured-4',
         title: 'ACSIS Haile Grand Recap',
         videoPath: '/videos/ACSIS _HAILE_GRAND_RECAP.mp4',
-        posterPath: '/images/event4.webp',
+        posterPath: '/images/event2.webp',
         objectPosition: 'center 28%',
       },
     ],
@@ -72,27 +74,24 @@ const VIDEO_CATEGORIES = [
       },
       {
         id: '2',
-        title: 'Wedding',
+        title: 'Wedding Reception',
         videoPath: '/videos/back.mp4',
-        posterPath: '/images/wedding.jpg',
+        posterPath: '/images/weddingflower.webp',
+        objectPosition: 'center 35%',
       },
       {
         id: '2a',
         title: 'Muslim Wedding',
         videoPath: '/videos/muslim_weddin2.mp4',
-        posterPath: '/images/serg.jpg',
+        posterPath: '/images/musilm_wedding_cover.jpg',
+        objectPosition: 'center 40%',
       },
       {
         id: '3',
         title: 'Graduation Ceremony',
         videoPath: '/videos/graduation.mp4',
         posterPath: '/images/graduate.webp',
-      },
-      {
-        id: '5',
-        title: 'Baptism Ceremony',
-        videoPath: '/videos/baptzing.mp4',
-        posterPath: '/images/baptz1.webp',
+        objectPosition: 'center 35%',
       },
     ],
   },
@@ -112,14 +111,22 @@ const VIDEO_CATEGORIES = [
         id: '6',
         title: 'Melse Ceremony',
         videoPath: '/videos/Melse.mp4',
-        posterPath: '/images/melse2.webp',
+        posterPath: '/images/mels_cover.webp',
         objectPosition: 'center 5%',
       },
       {
         id: '7',
-        title: 'Shimglena',
+        title: 'Shimglena Festival',
         videoPath: '/videos/shmglna.mp4',
         posterPath: '/images/shmglna.jpg',
+        objectPosition: 'center 25%',
+      },
+      {
+        id: '5b',
+        title: 'Baptism Ceremony',
+        videoPath: '/videos/baptzing.mp4',
+        posterPath: '/images/baptz1.webp',
+        objectPosition: 'center 35%',
       },
     ],
   },
@@ -133,6 +140,7 @@ const VIDEO_CATEGORIES = [
         title: 'Aerial Cinematography',
         videoPath: '/videos/drone-footage.MP4',
         posterPath: '/images/collaborators/dega water logo.jpg',
+        objectPosition: 'center',
       },
     ],
   },
@@ -164,7 +172,7 @@ const VIDEO_CATEGORIES = [
         id: 'social-2',
         title: 'Social Media Reel',
         videoPath: '/videos/SOCIAL MEDIAL VIDEOS/socialmedia.mp4',
-        posterPath: '/videos/SOCIAL MEDIAL VIDEOS/sociamedia_lcover.png',
+        posterPath: '/images/socialmedia.png',
         objectPosition: 'center 25%',
       },
       {
@@ -228,8 +236,7 @@ export default function VideosPage() {
                   transition={{ duration: 0.7, delay: 0.35 }}
                   className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg"
                 >
-                  From cinematic weddings to powerful brand stories, our video production brings your moments to life with emotion, elegance, and unmatched quality.
-                </motion.p>
+                  Intimate celebrations and flagship brand films, crafted with cinema-grade precision and quiet elegance.                </motion.p>
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button
@@ -264,34 +271,17 @@ export default function VideosPage() {
                 <div
                   onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
                   className="group relative w-full aspect-video rounded-xl overflow-hidden cursor-pointer shadow-2xl"
-                  onMouseEnter={(e) => {
-                    const video = e.currentTarget.querySelector('video') as HTMLVideoElement;
-                    video?.play().catch(() => {});
-                  }}
-                  onMouseLeave={(e) => {
-                    const video = e.currentTarget.querySelector('video') as HTMLVideoElement;
-                    if (video) {
-                      video.pause();
-                      video.currentTime = 0;
-                    }
-                  }}
                 >
-                  <Image
-                    src={FEATURED_FILMS[0].posterPath}
-                    alt={FEATURED_FILMS[0].title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    style={{ objectPosition: FEATURED_FILMS[0].objectPosition || 'center' }}
-                    priority
-                  />
-
+                  {/* Video plays automatically */}
                   <video
                     src={FEATURED_FILMS[0].videoPath}
                     muted
                     playsInline
-                    preload="none"
-                    className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    preload="metadata"
+                    autoPlay
+                    loop
+                    poster={FEATURED_FILMS[0].posterPath}
+                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
@@ -492,8 +482,10 @@ function VideoCard({
           alt={video.title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-          style={{ objectPosition }}
+          className={`transition-all duration-500 ${
+            isHovered ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
+          }`}
+          style={{ objectFit: 'cover', objectPosition: video.objectPosition || 'center' }}
         />
       )}
 
@@ -503,10 +495,15 @@ function VideoCard({
         muted
         playsInline
         preload="none"
-        className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+        className={`absolute inset-0 w-full h-full bg-black transition-all duration-500 ${
+          isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        }`}
+        style={{ objectFit: 'contain' }}
       />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent opacity-100 group-hover:opacity-90 transition-opacity duration-300" />
+      <div className={`absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent transition-opacity duration-500 ${
+        isHovered ? 'opacity-30' : 'opacity-100'
+      }`} />
 
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/90 shadow-lg transition-transform duration-300 group-hover:scale-110">
