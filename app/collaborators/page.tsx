@@ -119,7 +119,7 @@ export default function CollaboratorsPage() {
 
   return (
     <PageLayout>
-      {/*HERO - SIDE BY SIDE LAYOUT */}
+      {/*HERO */}
       <section className="relative py-20 lg:py-32 flex items-center justify-center overflow-hidden bg-background">
         {/* Dark Background Base */}
         <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-black/40 z-0" />
@@ -127,14 +127,14 @@ export default function CollaboratorsPage() {
         {/* Premium Content Grid */}
         <div className="container mx-auto px-4 md:px-4 lg:px-6 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 lg:gap-10 items-center">
-            {/* LEFT SIDE - PREMIUM IMAGE */}
+            {/* LEFT SIDE */}
             <motion.div
               initial={{ opacity: 0, x: -40, scale: 0.95 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="relative order-2 lg:order-1 w-full"
             >
-              {/* Animated Rectangle Border - TOP & LEFT */}
+              {/* Animated Rectangle Border */}
               <svg
                 className="absolute -top-4 -left-4 w-32 h-32 pointer-events-none"
                 viewBox="0 0 128 128"
@@ -171,7 +171,7 @@ export default function CollaboratorsPage() {
                 </defs>
               </svg>
 
-              {/* Animated Rectangle Border - BOTTOM & RIGHT */}
+              {/* Animated Rectangle Border*/}
               <svg
                 className="absolute -bottom-4 -right-4 w-32 h-32 pointer-events-none"
                 viewBox="0 0 128 128"
@@ -213,7 +213,7 @@ export default function CollaboratorsPage() {
                 {/* Premium Border Gradient Overlay */}
                 <div className="absolute inset-0 rounded-xl md:rounded-2xl border border-gradient-to-br from-primary/60 via-primary/20 to-transparent pointer-events-none z-20" />
 
-                {/* Image - Responsive sizing */}
+                {/* Image */}
                 <div className="relative aspect-square md:aspect-auto md:w-full md:h-auto">
                   <Image
                     src="/images/teamphoto.jpg"
@@ -233,7 +233,7 @@ export default function CollaboratorsPage() {
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(245,166,35,0.15),transparent_60%)] rounded-xl md:rounded-2xl" />
               </div>
 
-              {/* Floating accent badge - responsive positioning */}
+              {/* Floating accent badge  */}
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
@@ -247,14 +247,14 @@ export default function CollaboratorsPage() {
               </motion.div>
             </motion.div>
 
-            {/* RIGHT SIDE - TEXT CONTENT */}
+            {/* RIGHT SIDE */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col justify-center space-y-3 md:space-y-4 order-1 lg:order-2 pr-0 lg:pr-6"
             >
-              {/* Headline - Premium Typography */}
+              {/* Headline */}
               <motion.h1
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -266,7 +266,7 @@ export default function CollaboratorsPage() {
                 <span className="text-primary">With the Best.</span>
               </motion.h1>
 
-              {/* Subheading - Refined Typography */}
+              {/* Subheading  */}
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -276,7 +276,7 @@ export default function CollaboratorsPage() {
                 From Ethiopian Airlines to innovative local brands — we partner with visionaries who demand cinematic excellence.
               </motion.p>
 
-              {/* CTAs - Premium Buttons */}
+              {/* CTAs */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}

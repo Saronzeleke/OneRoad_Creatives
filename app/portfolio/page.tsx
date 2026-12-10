@@ -84,7 +84,7 @@ const PORTFOLIO_PROJECTS = [
   { id: 'l5', title: 'Travel & Adventure', category: 'Lifestyle', media_type: 'image' as const, image_path: '/images/vaccation.jpg', alt_text: 'Travel vacation photography capturing beautiful destination moments', is_published: true, sort_order: 78, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   
   // TIER 8: PORTRAIT & PROFESSIONAL
-  { id: 'p1', title: 'Cultural Heritage', category: 'Cultural Heritage', media_type: 'image' as const, image_path: '/images/photoshoot.webp', alt_text: 'Professional headshot portrait in studio lighting', is_published: true, sort_order: 80, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+  { id: 'p1', title: 'portrait', category: 'portrait', media_type: 'image' as const, image_path: '/images/photoshoot.webp', alt_text: 'Professional headshot portrait in studio lighting', is_published: true, sort_order: 80, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   
   // TIER 9: PREMIUM FILMS
   { id: 's1', title: 'Social Reels ', category: 'Films', media_type: 'video' as const, media_path: '/videos/SOCIAL MEDIAL VIDEOS/1tesh t.mp4', image_path: '', video_poster_path: '/videos/SOCIAL MEDIAL VIDEOS/1tesh_cover.png', alt_text: 'Professional videography showreel with best creative work', is_published: true, sort_order: 90, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
