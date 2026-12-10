@@ -114,10 +114,10 @@ export default function ContactPage() {
             transition={{ duration: 0.6 }}
           >
             <span className="label-pill mb-6 inline-flex">Get in Touch</span>
-            <h1 className="mb-6 text-5xl font-bold tracking-tight text-foreground md:text-7xl text-balance leading-[1.1]">
+            <h1 className="h1-hero mb-6">
               Let's Talk About <span className="text-gradient">Your Project</span>
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+            <p className="body-text text-muted-foreground mb-8 max-w-2xl">
               Tell us about your project. We're here to help bring your creative vision to life.
             </p>
           </motion.div>
@@ -136,8 +136,8 @@ export default function ContactPage() {
               transition={{ duration: 0.6 }}
             >
               <div className="mb-8">
-                <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">Send us a Message</h2>
-                <p className="text-muted-foreground">Just the essentials. We'll handle the rest.</p>
+                <h2 className="h2-serif mb-3">Send us a Message</h2>
+                <p className="body-small">Just the essentials. We'll handle the rest.</p>
               </div>
 
               <Card className="border-border bg-card">
@@ -239,7 +239,7 @@ export default function ContactPage() {
               transition={{ duration: 0.6 }}
               className="space-y-4"
             >
-              <h2 className="text-3xl font-bold text-foreground mb-8">Contact Information</h2>
+              <h2 className="h2-serif mb-8">Contact Information</h2>
               
               {contactDetails.map((detail, index) => {
                 const Icon = detail.icon;
@@ -258,7 +258,7 @@ export default function ContactPage() {
                             <Icon className="h-6 w-6 text-primary" strokeWidth={1.5} />
                           </div>
                           <div className="flex-1">
-                            <h3 className="mb-1 font-semibold text-foreground text-lg">{detail.title}</h3>
+                            <h3 className="h4-sans mb-1">{detail.title}</h3>
                             {detail.href ? (
                               <a
                                 href={detail.href}
@@ -291,8 +291,8 @@ export default function ContactPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl font-bold text-foreground mb-4">Ready to Create Something Extraordinary?</h2>
-            <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
+            <h2 className="h2-serif mb-4">Ready to Create Something Extraordinary?</h2>
+            <p className="body-text text-muted-foreground text-lg mb-10">
               Whether you have a specific project in mind or want to explore possibilities, let's start a conversation.
             </p>
             <Button

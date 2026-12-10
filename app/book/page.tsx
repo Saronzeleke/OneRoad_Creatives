@@ -27,6 +27,7 @@ export default function BookPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submittedEmail, setSubmittedEmail] = useState('');
+  const [submittedName, setSubmittedName] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [currentStep, setCurrentStep] = useState(1);
   const [formErrors, setFormErrors] = useState<FormErrors>({});
@@ -476,6 +477,7 @@ export default function BookPage() {
 
       setSubmitStatus('success');
       setSubmittedEmail(formData.email);
+      setSubmittedName(formData.name);
       setFormData({ name: '', email: '', phone: '', message: '', eventDate: '', budget: '' });
       setSelectedPackage(null);
       setCurrentStep(1);
@@ -491,315 +493,171 @@ export default function BookPage() {
   if (submitStatus === 'success') {
     return (
       <PageLayout>
-        {/* Background overlay */}
-        <div className="fixed inset-0 -z-10 bg-black pointer-events-none" />
-        
-        <div className="container mx-auto px-6 py-8 md:py-12" ref={successSectionRef}>
-          {/* Side-by-side layout: 40% card, 60% image */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 sm:gap-4 items-stretch w-full lg:max-w-7xl lg:mx-auto">
-            {/* LEFT SIDE: 2 of 5 cols = 40% */}
-            <div className="lg:col-span-2">
+        <div className="relative min-h-screen flex items-center justify-center px-6 py-14 sm:py-16 md:py-20" style={{ background: 'var(--background)', color: 'var(--foreground)' }} ref={successSectionRef}>
+          <div className="absolute inset-0 opacity-50 pointer-events-none" style={{ background: `linear-gradient(135deg, var(--primary), var(--background))`, opacity: 0.03 }} />
+          
+          <motion.div
+            className="w-full max-w-2xl relative z-10"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            {/* Checkmark Icon */}
             <motion.div
-              className="rounded-2xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-white/[0.01] backdrop-blur-xl p-6 sm:p-7 md:p-8 lg:p-10 shadow-2xl"
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.1, duration: 0.8, type: 'spring', stiffness: 50 }}
-              whileHover={{ 
-                boxShadow: '0 20px 60px rgba(245, 166, 35, 0.2)',
-              }}
+              className="mb-10 flex justify-center"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.1, duration: 0.5, type: 'spring', stiffness: 100 }}
             >
-              <div className="w-full">
-              {/* Animated Gold Checkmark Circle */}
-              <motion.div
-                className="mb-8 flex justify-center"
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.1, duration: 0.6, type: 'spring', stiffness: 80 }}
-              >
-                <div className="relative">
-                  {/* Concentric circles - premium glow effect */}
-                  <motion.div
-                    className="absolute inset-0 rounded-full border border-primary/40"
-                    style={{ width: '160px', height: '160px', top: '-20px', left: '-20px' }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                  />
-                  <motion.div
-                    className="absolute inset-0 rounded-full border border-primary/20"
-                    style={{ width: '200px', height: '200px', top: '-40px', left: '-40px' }}
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-                  />
-                  
-                  {/* Main checkmark circle */}
-                  <div className="relative inline-flex h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 backdrop-blur-sm">
-                    <motion.div
-                      initial={{ scale: 0, rotate: -180 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ delay: 0.4, duration: 0.7, type: 'spring', stiffness: 120 }}
-                    >
-                      <CheckCircle className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 text-primary" strokeWidth={1.5} />
-                    </motion.div>
-                  </div>
+              <div className="relative">
+                <div className="absolute inset-0 rounded-full blur-2xl" style={{ width: '120px', height: '120px', background: 'var(--primary)', opacity: 0.1 }} />
+                <div className="relative inline-flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full border-2" style={{ borderColor: 'var(--primary)', background: `linear-gradient(135deg, var(--card) 0%, var(--surface-highlight) 100%)`, boxShadow: `0 0 60px var(--primary)20` }}>
+                  <CheckCircle className="h-11 w-11 sm:h-14 sm:w-14" style={{ color: 'var(--primary)' }} strokeWidth={1.2} />
                 </div>
-              </motion.div>
+              </div>
+            </motion.div>
 
-              {/* Headline*/}
-              <motion.div
-                className="mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.6 }}
-              >
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
-                  Your Booking is{' '}
-                  <span className="text-primary">Confirmed!</span>
-                </h1>
-              </motion.div>
+            {/* Headline Section */}
+            <motion.div
+              className="mb-8 text-center"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+            >
+              <h1 className="h2-serif mb-2" style={{ color: 'var(--foreground)' }}>
+                Thank you, <span className="text-transparent bg-clip-text" style={{ backgroundImage: `linear-gradient(to right, var(--primary), var(--primary))`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{submittedName}</span>!
+              </h1>
+              <p className="body-text" style={{ color: 'var(--muted-foreground)' }}>
+                Your booking confirmation has been received
+              </p>
+            </motion.div>
 
-              {/* Confirmation Email */}
-              <motion.div
-                className="mb-6 rounded-lg bg-gradient-to-r from-primary/5 to-primary/[0.02] backdrop-blur-md p-4 ring-1 ring-primary/20"
-                initial={{ opacity: 0, y: -20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: 0.6, duration: 0.5, type: 'spring', stiffness: 70 }}
-                whileHover={{
-                  boxShadow: '0 12px 32px rgba(245, 166, 35, 0.15)',
-                }}
-              >
-                <p className="text-xs text-white/70 mb-1">
-                  <span className="font-semibold text-primary">Confirmation sent to: </span>
-                </p>
-                <motion.p 
-                  className="text-xs font-mono text-primary font-medium"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.8, duration: 0.5 }}
-                >
+            {/* Confirmation Email Card */}
+            <motion.div
+              className="mb-8 p-6 sm:p-7 rounded-xl backdrop-blur-xl border transition-all"
+              style={{ background: `linear-gradient(135deg, var(--card) 0%, var(--surface-highlight) 100%)`, borderColor: 'var(--border)' }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              whileHover={{ scale: 1.02, y: -5 }}
+            >
+              <div className="text-center">
+                <p className="text-xs uppercase tracking-widest font-semibold mb-2" style={{ color: 'var(--primary)' }}>Confirmation Email</p>
+                <p className="text-sm sm:text-base font-mono font-medium break-all mb-3" style={{ color: 'var(--primary)' }}>
                   {submittedEmail}
-                </motion.p>
-                <p className="text-xs text-white/50 mt-2">
-                  Check your spam folder if you don't receive it
                 </p>
-              </motion.div>
-
-              {/* Timeline Section - No borders */}
-              <motion.div
-                className="mb-8 rounded-xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] backdrop-blur-md p-5 ring-1 ring-primary/15"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7, duration: 0.6 }}
-              >
-
-                {/* 3-Step Timeline with Cards */}
-                <div className="space-y-3 border-t border-white/10 pt-5">
-                  <div className="text-xs uppercase tracking-[0.15em] font-semibold text-primary mb-4">
-                    What Happens Next
-                  </div>
-                  
-                  <div className="space-y-3">
-                    {/* Step 1: Card */}
-                    <motion.div
-                      className="rounded-lg bg-gradient-to-r from-white/[0.08] to-white/[0.01] backdrop-blur-md p-4 ring-1 ring-primary/15 hover:ring-primary/30 transition-all"
-                      initial={{ opacity: 0, x: -30, scale: 0.95 }}
-                      animate={{ opacity: 1, x: 0, scale: 1 }}
-                      transition={{ delay: 0.8, duration: 0.5, type: 'spring', stiffness: 70 }}
-                      whileHover={{
-                        y: -3,
-                        boxShadow: '0 12px 32px rgba(245, 166, 35, 0.12)',
-                      }}
-                    >
-                      <div className="flex gap-3 items-start">
-                        <motion.div 
-                          className="flex-shrink-0 h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center"
-                          whileHover={{ scale: 1.1, rotate: 5 }}
-                        >
-                          <Mail className="h-4 w-4 text-primary" />
-                        </motion.div>
-                        <div className="flex-1 min-w-0">
-                          <motion.p 
-                            className="font-semibold text-white text-xs mb-0.5"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.95, duration: 0.4 }}
-                          >
-                            We've received your request
-                          </motion.p>
-                          <motion.p 
-                            className="text-xs text-white/60"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1.1, duration: 0.4 }}
-                          >
-                            Logged in our system
-                          </motion.p>
-                        </div>
-                      </div>
-                    </motion.div>
-
-                    {/* Step 2 Card */}
-                    <motion.div
-                      className="rounded-lg bg-gradient-to-r from-white/[0.08] to-white/[0.01] backdrop-blur-md p-4 ring-1 ring-primary/15 hover:ring-primary/30 transition-all"
-                      initial={{ opacity: 0, x: -30, scale: 0.95 }}
-                      animate={{ opacity: 1, x: 0, scale: 1 }}
-                      transition={{ delay: 0.95, duration: 0.5, type: 'spring', stiffness: 70 }}
-                      whileHover={{
-                        y: -3,
-                        boxShadow: '0 12px 32px rgba(245, 166, 35, 0.12)',
-                      }}
-                    >
-                      <div className="flex gap-3 items-start">
-                        <motion.div 
-                          className="flex-shrink-0 h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center"
-                          whileHover={{ scale: 1.1, rotate: -5 }}
-                        >
-                          <Headphones className="h-4 w-4 text-primary" />
-                        </motion.div>
-                        <div className="flex-1 min-w-0">
-                          <motion.p 
-                            className="font-semibold text-white text-xs mb-0.5"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1.2, duration: 0.4 }}
-                          >
-                            Our team will review it
-                          </motion.p>
-                          <motion.p 
-                            className="text-xs text-white/60"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1.35, duration: 0.4 }}
-                          >
-                            Analyzing details
-                          </motion.p>
-                        </div>
-                      </div>
-                    </motion.div>
-
-                    {/* Step 3 Card */}
-                    <motion.div
-                      className="rounded-lg bg-gradient-to-r from-white/[0.08] to-white/[0.01] backdrop-blur-md p-4 ring-1 ring-primary/15 hover:ring-primary/30 transition-all"
-                      initial={{ opacity: 0, x: -30, scale: 0.95 }}
-                      animate={{ opacity: 1, x: 0, scale: 1 }}
-                      transition={{ delay: 1.1, duration: 0.5, type: 'spring', stiffness: 70 }}
-                      whileHover={{
-                        y: -3,
-                        boxShadow: '0 12px 32px rgba(245, 166, 35, 0.12)',
-                      }}
-                    >
-                      <div className="flex gap-3 items-start">
-                        <motion.div 
-                          className="flex-shrink-0 h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center"
-                          whileHover={{ scale: 1.1, rotate: 5 }}
-                        >
-                          <Calendar className="h-4 w-4 text-primary" />
-                        </motion.div>
-                        <div className="flex-1 min-w-0">
-                          <motion.p 
-                            className="font-semibold text-white text-xs mb-0.5"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1.45, duration: 0.4 }}
-                          >
-                            We'll get back to you soon
-                          </motion.p>
-                          <motion.p 
-                            className="text-xs text-white/60"
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 1.6, duration: 0.4 }}
-                          >
-                            Within 24 hours
-                          </motion.p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* CTA Buttons */}
-              <motion.div
-                className="flex flex-col sm:flex-row gap-3 justify-start mb-6"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.25, duration: 0.6 }}
-              >
-                <Button
-                  asChild
-                  className="h-11 rounded-lg bg-primary px-10 text-xs font-semibold uppercase tracking-wider text-primary-foreground hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl"
-                >
-                  <motion.a
-                    href="/portfolio"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    Explore Our Portfolio
-                  </motion.a>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-11 rounded-lg bg-transparent px-10 text-xs font-semibold uppercase tracking-wider text-white hover:bg-primary/5 hover:text-primary transition-all ring-1 ring-primary/40 hover:ring-primary/60"
-                >
-                  <motion.a
-                    href="/"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    Return Home
-                  </motion.a>
-                </Button>
-              </motion.div>
-
-              {/* Footer Section  */}
-              <motion.div
-                className="border-t border-white/10 pt-6"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.75, duration: 0.6 }}
-              >
-               
-              </motion.div>
+                <p className="text-xs" style={{ color: 'var(--muted-foreground)' }}>
+                  Check your spam folder if you don't see the email within a few minutes
+                </p>
               </div>
             </motion.div>
-            </div>
 
-            {/* hero RIGHT SIDE: 3 of 5 cols = 60% */}
-            <div className="lg:col-span-3">
+            {/* What Happens Next Card */}
             <motion.div
-              className="relative"
-              initial={{ opacity: 0, x: 50, scale: 0.9 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ delay: 0.25, duration: 0.9, type: 'spring', stiffness: 40 }}
-              whileHover={{
-                y: -8,
-                boxShadow: '0 30px 60px rgba(245, 166, 35, 0.2)',
-                scale: 1.02
-              }}
+              className="mb-8 p-6 sm:p-7 rounded-xl backdrop-blur-xl border transition-all"
+              style={{ background: `linear-gradient(135deg, var(--card) 0%, var(--surface-highlight) 100%)`, borderColor: 'var(--border)' }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+              whileHover={{ scale: 1.02, y: -5 }}
             >
-              {/* Image with premium frame effect and strong dark overlay */}
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl h-72 sm:h-80 md:h-96 lg:h-full lg:min-h-[500px] ring-1 ring-primary/30">
-                <motion.img
-                  src="/images/camera.png"
-                  alt="Premium camera equipment"
-                  className="w-full h-full object-cover"
-                  initial={{ scale: 1.15, filter: 'blur(15px)' }}
-                  animate={{ scale: 1, filter: 'blur(0px)' }}
-                  transition={{ delay: 0.35, duration: 1.2 }}
-                  whileHover={{ scale: 1.05 }}
-                />
-                {/* Strong dark overlay */}
-                <motion.div 
-                  className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-black/20 pointer-events-none"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5, duration: 0.8 }}
-                />
+              <div className="mb-5">
+                <h2 className="h4-sans mb-1" style={{ color: 'var(--foreground)' }}>What Happens Next</h2>
+                <p className="text-xs" style={{ color: 'var(--muted-foreground)' }}>Here's the timeline for your booking</p>
+              </div>
+              
+              <div className="space-y-4">
+                {/* Step 1 */}
+                <motion.div
+                  className="flex gap-4 pb-4 border-b"
+                  style={{ borderColor: 'var(--border)' }}
+                  initial={{ opacity: 0, x: -15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.5, duration: 0.4 }}
+                  whileHover={{ x: 5 }}
+                >
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full border flex items-center justify-center" style={{ background: `var(--primary)15`, borderColor: 'var(--primary)' }}>
+                    <Mail className="h-5 w-5" style={{ color: 'var(--primary)' }} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold leading-tight" style={{ color: 'var(--foreground)' }}>We've received your request</p>
+                    <p className="text-xs mt-1" style={{ color: 'var(--muted-foreground)' }}>Your booking is now logged in our system</p>
+                  </div>
+                </motion.div>
+
+                {/* Step 2 */}
+                <motion.div
+                  className="flex gap-4 pb-4 border-b"
+                  style={{ borderColor: 'var(--border)' }}
+                  initial={{ opacity: 0, x: -15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.55, duration: 0.4 }}
+                  whileHover={{ x: 5 }}
+                >
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full border flex items-center justify-center" style={{ background: `var(--primary)15`, borderColor: 'var(--primary)' }}>
+                    <Headphones className="h-5 w-5" style={{ color: 'var(--primary)' }} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold leading-tight" style={{ color: 'var(--foreground)' }}>Our team will review it</p>
+                    <p className="text-xs mt-1" style={{ color: 'var(--muted-foreground)' }}>We're analyzing your project details to give the best proposal</p>
+                  </div>
+                </motion.div>
+
+                {/* Step 3 */}
+                <motion.div
+                  className="flex gap-4"
+                  initial={{ opacity: 0, x: -15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.6, duration: 0.4 }}
+                  whileHover={{ x: 5 }}
+                >
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full border flex items-center justify-center" style={{ background: `var(--primary)15`, borderColor: 'var(--primary)' }}>
+                    <Calendar className="h-5 w-5" style={{ color: 'var(--primary)' }} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold leading-tight" style={{ color: 'var(--foreground)' }}>We'll get back to you soon</p>
+                    <p className="text-xs mt-1" style={{ color: 'var(--muted-foreground)' }}>Usually within 24 hours with a detailed proposal</p>
+                  </div>
+                </motion.div>
               </div>
             </motion.div>
-            </div>
-          </div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              className="flex flex-col sm:flex-row gap-3 justify-center"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.65, duration: 0.5 }}
+            >
+              <Button
+                asChild
+                className="h-11 sm:h-12 rounded-lg px-8 text-xs font-semibold uppercase tracking-wider transition-all"
+                style={{ background: 'var(--primary)', color: 'var(--primary-foreground)' }}
+              >
+                <motion.a
+                  href="/portfolio"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Explore Our Portfolio
+                </motion.a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 sm:h-12 rounded-lg px-8 text-xs font-semibold uppercase tracking-wider transition-all border"
+                style={{ background: 'var(--card)', color: 'var(--foreground)', borderColor: 'var(--border)' }}
+              >
+                <motion.a
+                  href="/"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Return Home
+                </motion.a>
+              </Button>
+            </motion.div>
+          </motion.div>
         </div>
       </PageLayout>
     );
@@ -811,7 +669,7 @@ export default function BookPage() {
   if (pricingLoading && !selectedPackage) {
     return (
       <PageLayout>
-        <section className="py-20 bg-muted">
+        <section className="py-12 bg-muted">
           <div className="container mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
               {[1, 2, 3].map((i) => (
@@ -835,167 +693,101 @@ export default function BookPage() {
 
   return (
     <PageLayout>
-      {/* Premium Editorial Booking Hero */}
-      <section className="relative isolate overflow-hidden bg-[#101010] text-white">
-        <div className="mx-auto grid min-h-[680px] max-w-[1440px] grid-cols-1 lg:min-h-[720px] lg:grid-cols-[1fr_0.9fr]">
-          {/* Left: Editorial Content */}
-          <div className="relative z-10 flex flex-col justify-center px-6 py-20 sm:px-12 lg:px-16 xl:px-24">
-            {/* Label with animation - Clean, no lines */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
+      {/* RUTHLESSLY TIGHT PROFESSIONAL HERO */}
+      <section className="relative bg-black text-white overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-7xl mx-auto min-h-screen">
+          {/* LEFT: Text - Tight, responsive, professional */}
+          <div className="flex flex-col justify-center px-6 py-14 sm:px-8 md:py-12 lg:px-12">
+            {/* Label */}
+            <motion.span
+              initial={{ opacity: 0, x: -15 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mb-8 inline-block"
+              transition={{ duration: 0.4, delay: 0.05 }}
+              className="label-eyebrow mb-3"
             >
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-                Begin Your Story
-              </span>
-            </motion.div>
+              Book Your Shoot
+            </motion.span>
 
-            {/* Main Headline with line-by-line animation */}
-            <div className="max-w-2xl font-serif text-5xl font-medium leading-[1.12] tracking-tight sm:text-6xl xl:text-7xl">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              >
-                Every Moment
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.35 }}
-              >
-                Deserves to Be
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-              >
-                <span className="italic text-primary">
-                  Remembered.
-                </span>
-              </motion.div>
-            </div>
-
-            {/* Description with fade-in animation */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.65 }}
-              className="mt-8 max-w-lg text-base leading-8 text-white/65 sm:text-lg"
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="h1-hero mb-4 leading-[1.05]"
             >
+              Capture Your <span className="text-primary italic">Perfect</span> Moment
+            </motion.h1>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="body-text text-white/70 max-w-sm mb-6"
+            >
+              Professional photography and videography for weddings, events, and commercial projects.
             </motion.p>
 
-            {/* CTA Buttons with staggered animation */}
+            {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="mt-10 flex flex-col gap-4 sm:flex-row"
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="flex flex-col sm:flex-row gap-2 mb-5"
             >
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <Button
+                asChild
+                className="h-10 rounded-md bg-primary px-6 text-xs font-bold uppercase tracking-widest hover:bg-primary/90"
               >
-                <Button
-                  asChild
-                  className="h-12 rounded-lg bg-primary px-8 text-sm font-semibold uppercase tracking-wider text-primary-foreground hover:bg-primary/90 transition-colors"
-                >
-                  <a href="#packages">
-                    Explore Packages
-                    <ArrowRight className="ml-3 h-4 w-4" />
-                  </a>
-                </Button>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                <a href="#packages">Explore Packages</a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 rounded-md border-white/25 px-6 text-xs font-bold uppercase tracking-widest hover:bg-white/5"
               >
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-12 rounded-lg border-white/40 bg-transparent px-8 text-sm font-semibold uppercase tracking-wider text-white hover:border-primary hover:bg-primary/5 hover:text-primary transition-colors"
-                >
-                  <a href="/portfolio">
-                    View Our Work
-                  </a>
-                </Button>
-              </motion.div>
+                <a href="/portfolio">Portfolio</a>
+              </Button>
             </motion.div>
 
-            {/* Service badges with animation */}
+            {/* Services */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.95 }}
-              className="mt-16 flex items-center gap-4 border-t border-white/10 pt-6"
+              transition={{ duration: 0.4, delay: 0.25 }}
+              className="text-xs uppercase tracking-[0.15em] text-white/40 flex items-center gap-2"
             >
-              <span className="text-xs uppercase tracking-[0.2em] text-white/40">
-                Photography
-              </span>
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5, delay: 1.05 }}
-                className="h-1 w-1 rounded-full bg-primary"
-              />
-              <span className="text-xs uppercase tracking-[0.2em] text-white/40">
-                Cinematic Films
-              </span>
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5, delay: 1.1 }}
-                className="h-1 w-1 rounded-full bg-primary"
-              />
-              <span className="text-xs uppercase tracking-[0.2em] text-white/40">
-                Creative Production
-              </span>
+              <span>Photography</span>
+              <span className="h-0.5 w-2 bg-primary/30" />
+              <span>Film</span>
+              <span className="h-0.5 w-2 bg-primary/30" />
+              <span>Events</span>
             </motion.div>
           </div>
 
-          {/* Right: Featured Photography with enhanced animation */}
+          {/* RIGHT: Image - Full, clean, no decoration */}
           <motion.div
-            initial={{ opacity: 0, scale: 1.08, x: 30 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
-            className="relative min-h-[420px] lg:min-h-full"
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.08 }}
+            className="relative hidden md:block min-h-screen"
           >
             <Image
               src="/images/wedding.jpg"
-              
-              alt="Wedding photography by OneRod Creatives"
+              alt="Wedding photography"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
+              sizes="50vw"
               className="object-cover object-center"
             />
-
-            {/* Image Overlay Animation */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 lg:bg-gradient-to-r lg:from-[#101010]/20 lg:via-transparent lg:to-transparent"
-            />
-
-            {/* Gold Accent with animation */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 1.2, type: 'spring', stiffness: 100 }}
-              className="absolute bottom-8 right-8 hidden h-24 w-24 border-b border-r border-primary/70 lg:block"
-            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent" />
           </motion.div>
         </div>
       </section>
 
       {/* Pricing Packages */}
       {!selectedPackage ? (
-        <section id="packages" className="py-20 bg-muted">
+        <section id="packages" className="py-14 bg-muted">
           <div className="container mx-auto px-6">
             {/* Section Header */}
             <motion.div
@@ -1008,7 +800,7 @@ export default function BookPage() {
               <h1 className="text-xs font-bold tracking-widest uppercase text-muted-foreground mb-3">
                <span className="text-gradient label-pill mb-6 inline-flex">Our Packages</span> 
               </h1>
-              <h3 className="text-4xl md:text-5xl font-black text-foreground mb-4">
+              <h3 className="h2-serif text-foreground mb-4">
                 Choose Your <span className="text-gradient">loved  Package</span>
               </h3>
     
@@ -1053,10 +845,10 @@ export default function BookPage() {
             </div>
 
             {/* Custom Inquiry */}
-            <div className="mt-16 text-center">
+            <div className="mt-10 text-center">
               <Card className="border-dashed border-2 border-border bg-transparent max-w-2xl mx-auto">
-                <CardContent className="p-8">
-                  <h3 className="text-lg font-bold text-foreground mb-2">Something Unique in Mind?</h3>
+                <CardContent className="p-6">
+                  <h3 className="h4-sans text-foreground mb-2">Something Unique in Mind?</h3>
                   <p className="text-sm text-muted-foreground mb-6">
                     We specialize in custom productions tailored to your vision.
                   </p>
@@ -1078,7 +870,7 @@ export default function BookPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="py-16 relative bg-black"
+          className="py-12 relative bg-black"
         >
           {/* Premium background layer */}
           <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-primary/5 pointer-events-none" />
@@ -1169,7 +961,7 @@ export default function BookPage() {
                           aria-label="Your information"
                         >
                           <div>
-                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
+                            <h3 className="h4-sans text-white mb-4 flex items-center gap-3">
                               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
                                 1
                               </span>
@@ -1272,7 +1064,7 @@ export default function BookPage() {
                           aria-label="Event details"
                         >
                           <div>
-                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
+                            <h3 className="h4-sans text-white mb-4 flex items-center gap-3">
                               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
                                 2
                               </span>
@@ -1322,7 +1114,7 @@ export default function BookPage() {
                           aria-label="Project details"
                         >
                           <div>
-                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-3">
+                            <h3 className="h4-sans text-white mb-4 flex items-center gap-3">
                               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
                                 3
                               </span>

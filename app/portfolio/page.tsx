@@ -118,7 +118,8 @@ export default function PortfolioPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.15 }}
-className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-foreground leading-[1.05]"              >
+                className="h1-hero leading-[1.05]"
+              >
                 Turning Moments Into <span className="text-primary italic">Timeless</span> Stories
               </motion.h1>
 
@@ -128,7 +129,7 @@ className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-lg text-muted-foreground leading-relaxed max-w-lg"
+                className="body-text text-muted-foreground max-w-lg"
               >
                 Every story deserves to be told beautifully. We capture life's most meaningful moments with creativity, passion, and an eye for every detail.
               </motion.p>
@@ -207,8 +208,8 @@ className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight 
       <section className="py-12 relative">
         <div className="container mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="max-w-2xl mx-auto">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground">Ready to Bring Your Vision to Life?</h2>
-            <p className="text-muted-foreground mb-6">Let's create something amazing together.</p>
+            <h2 className="h2-serif mb-4">Ready to Bring Your Vision to Life?</h2>
+            <p className="body-text text-muted-foreground mb-6">Let's create something amazing together.</p>
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-10 text-sm font-bold uppercase tracking-widest">
               <Link href="/book">Schedule Now</Link>
             </Button>

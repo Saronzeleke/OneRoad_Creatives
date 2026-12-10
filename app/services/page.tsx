@@ -77,10 +77,10 @@ export default async function ServicesPage() {
       <section className="py-20 md:py-32 bg-background relative" id="services-grid">
         <div className="container mx-auto px-6">
           <div className="mb-16">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4">
+            <h2 className="h2-serif mb-4">
               Our <span className="text-primary">Services</span>
             </h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl font-light">
+            <p className="body-text text-muted-foreground max-w-2xl">
               Full-service photography and film production, crafted to perfection.
             </p>
           </div>

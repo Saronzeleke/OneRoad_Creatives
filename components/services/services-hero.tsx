@@ -31,7 +31,7 @@ export function ServicesHero() {
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-background flex flex-col h-screen">
+    <section className="relative w-full overflow-hidden bg-background">
       {/* Background Image with Premium Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -46,41 +46,41 @@ export function ServicesHero() {
         <div className="absolute inset-0 cinematic-overlay" />
       </div>
 
-      {/* Content - Fits in viewport */}
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-12 lg:px-16 flex flex-col h-full justify-between py-12 md:py-16">
-        <div className="container mx-auto max-w-6xl w-full flex flex-col h-full justify-between">
+      {/* Content - Optimized for first viewport visibility */}
+      <div className="relative z-10 w-full px-6 sm:px-8 md:px-12 lg:px-16 py-12 md:py-16">
+        <div className="container mx-auto max-w-6xl w-full">
           
-          {/* Top Section: Eyebrow + Headline + Description */}
-          <div className="max-w-4xl mx-auto text-center pt-8 md:pt-12">
+          {/* Hero Content - Centered, Compact for viewport fit */}
+          <div className="max-w-4xl mx-auto text-center mb-10 md:mb-14">
             
-            {/* Eyebrow Label - TOP */}
+            {/* Eyebrow Label */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="mb-6 md:mb-8"
+              className="mb-4 md:mb-6"
             >
-              <span className="inline-block text-xs sm:text-sm uppercase tracking-[4px] text-primary font-bold">
+              <span className="label-eyebrow">
                 Photography · Film · Creative Production
               </span>
             </motion.div>
 
-            {/* Headline */}
+            {/* Headline - Slightly smaller for viewport fit */}
             <motion.h1
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-5 md:mb-6 leading-[1.1] text-center"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-semibold text-foreground mb-3 md:mb-4 leading-tight"
             >
-              We Bring Every Story to <span className="text-primary font-serif italic">Life</span>.
+              We Bring Every Story to <span className="text-primary">Life</span>.
             </motion.h1>
 
-            {/* Description */}
+            {/* Description - Shorter for viewport fit */}
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-base md:text-lg text-foreground/85 leading-relaxed mb-8 md:mb-10 max-w-2xl font-light mx-auto"
+              className="text-sm md:text-base text-foreground/80 mb-6 md:mb-8 max-w-2xl mx-auto leading-relaxed"
             >
               Elevated photography and cinema. We turn your vision into timeless visual experiences.
             </motion.p>
@@ -90,16 +90,16 @@ export function ServicesHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.45 }}
-              className="flex flex-col sm:flex-row gap-4 items-center justify-center"
+              className="flex flex-col sm:flex-row gap-3 items-center justify-center"
             >
               {/* Primary CTA */}
               <Button
                 asChild
                 size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 h-11 px-8 text-xs font-bold uppercase tracking-wider rounded-lg group"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 h-10 px-6 md:h-11 md:px-8 text-xs font-bold uppercase tracking-wider rounded-lg group"
               >
                 <Link href="#services-grid" className="flex items-center gap-2">
-                  Explore Our Services
+                  Explore Services
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
@@ -108,110 +108,94 @@ export function ServicesHero() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-foreground/40 text-foreground bg-foreground/10 hover:bg-foreground/20 hover:border-foreground/60 backdrop-blur-sm h-11 px-8 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-300"
+                className="border-foreground/40 text-foreground bg-foreground/10 hover:bg-foreground/20 hover:border-foreground/60 backdrop-blur-sm h-10 px-6 md:h-11 md:px-8 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-300"
                 onClick={() => {
                   const element = document.getElementById('services-grid');
                   element?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Watch Showreel
+                Showreel
               </Button>
             </motion.div>
           </div>
 
-          {/* Bottom Benefits Strip - Premium */}
+          {/* Benefits Grid - PREMIUM ANIMATIONS, VISIBLE ON FIRST SIGHT */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="w-full pt-10 md:pt-12 border-t border-foreground/15 pb-6"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="border-t border-foreground/15 pt-8 md:pt-10"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
               {benefits.map((benefit, idx) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.6 + idx * 0.08 }}
-                  className="flex items-start gap-3 group hover:opacity-80 transition-opacity duration-300"
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.7 + idx * 0.1 }}
+                  whileHover={{ y: -4 }}
+                  className="flex flex-col items-center md:items-start gap-3 md:gap-4 group cursor-default"
                 >
-                  {/* Icon with Premium Animations */}
-                  <div className="flex-shrink-0 relative">
-                    {/* Animated Background Circles */}
+                  {/* Icon - Premium Animations */}
+                  <motion.div
+                    className="flex items-center justify-center h-10 w-10 md:h-14 md:w-14 rounded-full bg-primary/20 border border-primary/50 relative overflow-hidden"
+                    whileHover={{ scale: 1.1 }}
+                    animate={{
+                      y: [0, -3, 0],
+                    }}
+                    transition={{
+                      duration: 2.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: idx * 0.2,
+                    }}
+                  >
+                    {/* Icon Glow on Hover */}
                     <motion.div
-                      className="absolute inset-0 rounded-full bg-primary/10 border border-primary/30"
-                      animate={{
-                        scale: [1, 1.4, 1],
-                        opacity: [0.5, 0.2, 0.5],
-                      }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
+                      className="absolute inset-0 bg-primary/10 rounded-full"
+                      initial={{ scale: 1, opacity: 0 }}
+                      whileHover={{ scale: 1.5, opacity: 1 }}
+                      transition={{ duration: 0.3 }}
                     />
                     
-                    {/* Inner rotating circle */}
-                    <motion.div
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/20 to-transparent"
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                      style={{ opacity: 0.3 }}
-                    />
-
-                    {/* Main Icon Container */}
-                    <motion.div
-                      className="relative flex items-center justify-center h-10 w-10 rounded-full bg-primary/20 border border-primary/50"
-                      whileHover={{ scale: 1.15, rotate: 5 }}
-                      animate={{
-                        y: [0, -2, 0],
-                      }}
-                      transition={{
-                        duration: 2.5,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: idx * 0.2,
-                      }}
+                    <svg
+                      className="h-5 w-5 md:h-7 md:w-7 text-primary relative z-10"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
                     >
-                      <svg
-                        className="h-5 w-5 text-primary"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d={benefit.icon}
-                        />
-                      </svg>
-                    </motion.div>
-                  </div>
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d={benefit.icon}
+                      />
+                    </svg>
+                  </motion.div>
                   
-                  {/* Text with Gradient Effect on Hover */}
-                  <div className="relative overflow-hidden">
+                  {/* Text - Stagger Animation */}
+                  <motion.div
+                    className="text-center md:text-left"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.8 + idx * 0.1, duration: 0.5 }}
+                  >
                     <motion.h4
-                      className="text-foreground font-semibold mb-0.5 text-xs md:text-sm"
-                      whileHover={{ x: 2 }}
-                      transition={{ type: "spring", stiffness: 300 }}
+                      className="text-sm md:text-base font-semibold text-white leading-tight"
+                      whileHover={{ color: "rgb(245, 166, 35)" }}
+                      transition={{ duration: 0.2 }}
                     >
                       {benefit.title}
                     </motion.h4>
-                    <motion.div
-                      className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-primary to-primary/0"
-                      initial={{ width: 0 }}
-                      whileHover={{ width: "100%" }}
-                      transition={{ duration: 0.3 }}
-                    />
-                    <p className="text-foreground/70 text-xs">{benefit.desc}</p>
-                  </div>
+                    <motion.p
+                      className="text-xs md:text-sm text-foreground/70 mt-1.5 leading-relaxed"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.9 + idx * 0.1, duration: 0.5 }}
+                    >
+                      {benefit.desc}
+                    </motion.p>
+                  </motion.div>
                 </motion.div>
               ))}
             </div>

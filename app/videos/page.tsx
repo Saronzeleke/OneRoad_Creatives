@@ -225,7 +225,7 @@ export default function VideosPage() {
                 transition={{ duration: 0.7, delay: 0.15 }}
                 className="flex flex-col justify-center"
               >
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-5 leading-[1.12]">
+                <h1 className="h1-hero mb-5">
                   Stories in Motion. <br />
                   Creativity in <span className="text-primary">Every Frame</span>.
                 </h1>
@@ -234,7 +234,7 @@ export default function VideosPage() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.35 }}
-                  className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg"
+                  className="body-text text-muted-foreground mb-8 max-w-lg"
                 >
                   Intimate celebrations and flagship brand films, crafted with cinema-grade precision and quiet elegance.                </motion.p>
 
@@ -293,7 +293,7 @@ export default function VideosPage() {
                   </div>
 
                   <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="text-lg font-bold text-foreground mb-1">{FEATURED_FILMS[0].title}</h3>
+                    <h3 className="h4-sans mb-1">{FEATURED_FILMS[0].title}</h3>
                   </div>
                 </div>
               </motion.div>
@@ -311,7 +311,7 @@ export default function VideosPage() {
             viewport={{ once: true }}
             className="mb-12"
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+            <h2 className="h2-serif">
               Complete <span className="text-primary">Videos</span>
             </h2>
           </motion.div>
@@ -350,7 +350,7 @@ export default function VideosPage() {
             <div className="space-y-16">
               {VIDEO_CATEGORIES.map((catGroup) => (
                 <div key={catGroup.category}>
-                  <h3 className="text-xl md:text-2xl font-bold mb-7 text-foreground flex items-center gap-3">
+                  <h3 className="h3-serif mb-7 flex items-center gap-3">
                     <catGroup.icon className="h-5 w-5 text-primary" />
                     {catGroup.category}
                   </h3>
@@ -371,7 +371,7 @@ export default function VideosPage() {
           ) : (
             <div>
               <div className="mb-8">
-                <h3 className="text-2xl font-bold text-foreground mb-2">
+                <h3 className="h3-serif mb-2">
                   {filteredCategory?.category}
                 </h3>
                 <motion.p
@@ -379,7 +379,7 @@ export default function VideosPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.1 }}
-                  className="text-muted-foreground"
+                  className="body-small"
                 >
                   {filteredCategory?.description}
                 </motion.p>
@@ -409,7 +409,7 @@ export default function VideosPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-3xl md:text-4xs lg:text-5xl font-bold text-foreground mb-8 tracking-tight"
+              className="h2-serif mb-8"
             >
               Let us create <span className='text-gradient'>something cinematic together</span>
             </motion.h2>
@@ -569,7 +569,7 @@ function VideoModal({ video, onClose }: { video: any; onClose: () => void }) {
         <div className="p-6 md:p-8 bg-card border-t border-border/40">
           <div className="flex items-start justify-between gap-6">
             <div>
-              <h3 className="text-xl md:text-2xl font-bold text-foreground">
+              <h3 className="h2-serif">
                 {video.title}
               </h3>
             </div>

@@ -28,7 +28,8 @@ const config: Config = {
         gold: "var(--gold)",
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['var(--font-serif)', 'georgia', 'serif'],
       },
       letterSpacing: {
         'widest-xl': '0.2em',

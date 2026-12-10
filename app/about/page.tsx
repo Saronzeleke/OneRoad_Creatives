@@ -42,7 +42,7 @@ export default function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <span className="text-xs uppercase tracking-[0.3em] font-semibold text-primary">
+              <span className="label-eyebrow">
                 About OneRod Creatives
               </span>
             </motion.div>
@@ -52,7 +52,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.05]"
+              className="h1-hero text-white"
             >
               Every story deserves to be remembered.
             </motion.h1>
@@ -62,7 +62,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed font-light"
+              className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed"
             >
               We are OneRod Creatives, a photography and video production studio capturing meaningful moments and transforming them into timeless visual stories.
             </motion.p>
@@ -128,7 +128,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-block text-xs uppercase tracking-[0.3em] font-semibold text-primary mb-6"
+              className="label-eyebrow"
             >
               Our Foundation
             </motion.span>
@@ -136,7 +136,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground"
+              className="h2-serif mt-6"
             >
               Vision & Mission
             </motion.h2>
@@ -155,10 +155,10 @@ export default function AboutPage() {
               {/* Top Separator */}
               <div className="absolute -top-8 left-0 w-12 h-0.5 bg-gradient-to-r from-primary to-transparent" />
               
-              <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-6">
+              <h3 className="h4-sans mb-6">
                 Mission
               </h3>
-              <p className="text-lg text-muted-foreground leading-relaxed font-light">
+              <p className="body-text text-muted-foreground">
                 To capture meaningful moments and tell compelling stories through thoughtful photography and cinematic video production.
               </p>
 
@@ -177,10 +177,10 @@ export default function AboutPage() {
               {/* Top Separator */}
               <div className="absolute -top-8 left-0 w-12 h-0.5 bg-gradient-to-r from-primary to-transparent" />
               
-              <h3 className="text-2xl md:text-3xl font-serif text-foreground mb-6">
+              <h3 className="h4-sans mb-6">
                 Vision
               </h3>
-              <p className="text-lg text-muted-foreground leading-relaxed font-light">
+              <p className="body-text text-muted-foreground">
                 To become a trusted creative production studio known for exceptional storytelling, lasting relationships, and work that inspires.
               </p>
 
@@ -201,7 +201,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="mb-16 md:mb-20"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground tracking-tight mb-6">
+            <h2 className="h2-serif">
               Our Creative <span className="text-gradient">Founders</span>
             </h2>
           </motion.div>
@@ -246,13 +246,13 @@ export default function AboutPage() {
                     </div>
 
                     <div className="p-6 md:p-8 flex flex-col justify-center bg-background">
-                      <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
+                      <h3 className="h4-sans mb-3">
                         {founder.name}
                       </h3>
-                      <p className="text-xs md:text-sm uppercase tracking-widest font-semibold text-primary mb-5">
+                      <p className="label-eyebrow mb-5">
                         {founder.role}
                       </p>
-                      <p className="text-muted-foreground italic text-sm font-light leading-relaxed">
+                      <p className="body-text text-muted-foreground italic">
                         "{founder.philosophy}"
                       </p>
                     </div>
@@ -280,7 +280,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-block text-xs uppercase tracking-[0.3em] font-semibold text-primary mb-6"
+              className="label-eyebrow"
             >
               How We Work
             </motion.span>
@@ -288,9 +288,9 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-5xl lg:text-6xl font-serif text-foreground"
+              className="h2-serif mt-6"
             >
-              The OneRoadCreatives Process
+              The OneRoad Process
             </motion.h2>
           </motion.div>
 
@@ -334,17 +334,17 @@ export default function AboutPage() {
                     className="pt-20 text-center relative"
                   >
                     {/* Large Gold Number */}
-                    <div className="text-6xl font-bold text-primary mb-6 font-serif">
+                    <div className="number-large mb-6">
                       {stage.number}
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-3">
+                    <h3 className="h4-sans mb-3">
                       {stage.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    <p className="body-small text-muted-foreground">
                       {stage.description}
                     </p>
                   </motion.div>
@@ -391,10 +391,10 @@ export default function AboutPage() {
 
                   {/* Content */}
                   <div>
-                    <h3 className="text-lg font-semibold text-foreground mb-2">
+                    <h3 className="h4-sans mb-2">
                       {stage.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed font-light text-sm">
+                    <p className="body-small text-muted-foreground">
                       {stage.description}
                     </p>
                   </div>
@@ -441,7 +441,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-block text-xs uppercase tracking-[0.3em] font-semibold text-primary mb-6"
+            className="label-eyebrow"
           >
             Our Home
           </motion.span>
@@ -452,7 +452,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.05] mb-6"
+            className="h1-hero text-white mb-6 mt-6"
           >
             Rooted in Ethiopia.<br />Creating stories without limits.
           </motion.h2>
@@ -463,7 +463,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed font-light mb-8"
+            className="body-text text-white/80 max-w-2xl mx-auto mb-8"
           >
             Based in Addis Ababa, we bring creative ideas to life through photography and video production that tells your unique story.
           </motion.p>
@@ -477,7 +477,7 @@ export default function AboutPage() {
             className="inline-block"
           >
             <div className="border border-primary/40 rounded-full px-6 py-3">
-              <span className="text-primary text-sm font-semibold tracking-wide">📍 Addis Ababa, Ethiopia</span>
+              <span className="label-eyebrow">📍 Addis Ababa, Ethiopia</span>
             </div>
           </motion.div>
         </motion.div>
@@ -494,12 +494,12 @@ export default function AboutPage() {
             className="text-center max-w-3xl mx-auto"
           >
             {/* Headline */}
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 md:mb-8 tracking-tight">
+            <h2 className="h1-hero text-white mb-6 md:mb-8">
               Let's create something <span className="text-primary">worth remembering.</span>
             </h2>
 
             {/* Supporting Text */}
-            <p className="text-lg md:text-xl text-white/70 mb-10 md:mb-12 leading-relaxed font-light">
+            <p className="body-text text-white/70 mb-10 md:mb-12">
               Have a story to tell or a moment to capture? We'd love to hear about it.
             </p>
 

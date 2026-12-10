@@ -259,7 +259,7 @@ export default function CollaboratorsPage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white leading-[1.1]"
+                className="h1-hero text-white"
               >
                 We Build
                 <br />
@@ -271,7 +271,7 @@ export default function CollaboratorsPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.3 }}
-                className="text-sm md:text-base text-white/70 leading-relaxed font-light max-w-md"
+                className="body-text text-white/70 max-w-md"
               >
                 From Ethiopian Airlines to innovative local brands — we partner with visionaries who demand cinematic excellence.
               </motion.p>
@@ -317,7 +317,7 @@ export default function CollaboratorsPage() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-block text-xs uppercase tracking-[0.25em] text-primary font-semibold mb-4"
+              className="label-eyebrow"
             >
               Selected Partners
             </motion.span>
@@ -326,7 +326,7 @@ export default function CollaboratorsPage() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground"
+              className="h2-serif mt-6"
             >
               Trusted by{' '}
               <span className="text-primary">Leading Brands</span>

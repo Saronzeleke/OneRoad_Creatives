@@ -128,7 +128,7 @@ export default function Home() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mb-8 text-6xs font-serif tracking-tight text-white md:text-8xs lg:text-[50px] leading-[1.15] text-balance"
+            className="mb-8 h1-hero tracking-tight text-white leading-[1.15] text-balance"
           >
             Every frame tells a story. <br />
             <span className="text-primary italic pr-2">Make yours unforgettable.</span>
@@ -182,13 +182,13 @@ export default function Home() {
             className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 text-center"
           >
             <div>
-              <div className="text-3xl font-bold text-primary mb-1">30+</div>
-              <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Happy Clients</div>
+              <div className="number-large mb-1">30+</div>
+              <div className="label-eyebrow">Happy Clients</div>
             </div>  
             {/* <div className="hidden sm:block w-px h-12 bg-border/50"></div> */}
             <div>
-              <div className="text-3xl font-bold text-primary mb-1">6+</div>
-              <div className="text-xs text-muted-foreground uppercase tracking-widest font-semibold">Years Crafting</div>
+              <div className="number-large mb-1">6+</div>
+              <div className="label-eyebrow">Years Crafting</div>
             </div>
           </motion.div>
         </div>
@@ -207,7 +207,7 @@ export default function Home() {
             className="mb-20 text-center"
           >
             <span className="label-pill mb-5 inline-flex">The ONEROAD Creatives Standard</span>
-            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            <h2 className="h2-serif">
               Precision. Intention. Artistry.
             </h2>
           </motion.div>
@@ -250,7 +250,7 @@ export default function Home() {
                     <feature.icon className="h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden="true" />
                   </motion.div>
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-foreground tracking-tight relative z-10">{feature.title}</h3>
+                <h3 className="mb-3 h4-sans text-foreground tracking-tight relative z-10">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed font-light relative z-10">{feature.description}</p>
               </motion.div>
             ))}
@@ -272,7 +272,7 @@ export default function Home() {
           >
             <div>
               <span className="label-pill mb-5 inline-flex">Our Expertise</span>
-              <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+              <h2 className="h2-serif">
                 Curated Services
               </h2>
               <p className="text-muted-foreground mt-3 max-w-xl leading-relaxed">
@@ -394,7 +394,7 @@ export default function Home() {
           >
             <div>
               <span className="label-pill mb-5 inline-flex">Event Coverage</span>
-              <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+              <h2 className="h2-serif">
                 Moments That Matter
               </h2>
             </div>
@@ -453,7 +453,7 @@ export default function Home() {
             className="mb-16 text-center"
           >
             <span className="label-pill mb-5 inline-flex">Featured Work</span>
-            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl mb-4">
+            <h2 className="h2-serif mb-4">
               See Our Work in Motion
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed font-light">
@@ -477,10 +477,10 @@ export default function Home() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="label-pill mb-6 inline-flex">Motion</span>
-              <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl mb-6 text-balance leading-[1.1]">
+              <h2 className="h2-serif mb-6 text-balance leading-[1.1]">
                 Emotion in <br /> <span className="text-gradient font-serif italic">Motion.</span>
               </h2>
-              <p className="text-muted-foreground leading-relaxed mb-10 max-w-md font-light text-lg">
+              <p className="body-text text-muted-foreground mb-10 max-w-md font-light text-lg">
                 From the first shot to the final edit, we create films that capture atmosphere, emotion, and detail.
               </p>
               <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 text-sm font-bold uppercase tracking-widest">
@@ -534,7 +534,7 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="mb-6 text-5xl font-bold tracking-tighter text-white md:text-7xl text-balance">
+            <h2 className="h1-hero mb-6 text-white text-balance">
               Let's Make Something <br /> <span className="text-gradient font-serif italic">Worth Remembering.</span>
             </h2>
             <p className="mb-12 text-white/75 max-w-md mx-auto text-lg font-light">
