@@ -8,6 +8,12 @@ import { Play, Film, Heart, Palette, Target, ArrowRight, X } from 'lucide-react'
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 
+// Check if user prefers reduced motion
+const prefersReducedMotion = () => {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+};
+
 const FEATURED_FILMS = [
   {
     id: 'featured-1',
@@ -213,8 +219,193 @@ export default function VideosPage() {
 
   return (
     <PageLayout>
-      {/* HERO */}
-      <section className="relative bg-background overflow-hidden">
+      {/* MOBILE HERO - Cinematic Full-Screen Video Background */}
+      <section className="md:hidden relative w-full h-screen overflow-hidden bg-black">
+        {/* Background Video - with reduced-motion support */}
+        <video
+          src={FEATURED_FILMS[0].videoPath}
+          poster={FEATURED_FILMS[0].posterPath}
+          muted
+          autoPlay={!prefersReducedMotion()}
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Featured wedding celebration video background"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        
+        {/* Dark Gradient Overlay - for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
+
+        {/* Content Overlay - positioned at bottom */}
+        <div className="absolute inset-0 flex flex-col justify-end px-6 pb-20 z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: prefersReducedMotion() ? 0 : 0.8 }}
+            className="space-y-6"
+          >
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: prefersReducedMotion() ? 0 : 0.8, delay: prefersReducedMotion() ? 0 : 0.1 }}
+              className="h1-hero text-white leading-tight"
+              style={{ color: 'rgb(245, 241, 232)' }}
+            >
+              Stories in Motion.<br />
+              Creativity in <span className="text-primary">Every Frame</span>.
+            </motion.h1>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: prefersReducedMotion() ? 0 : 0.8, delay: prefersReducedMotion() ? 0 : 0.2 }}
+              className="body-text text-white/85 leading-relaxed max-w-sm"
+            >
+              Intimate celebrations and flagship brand films, crafted with cinema-grade precision and quiet elegance.
+            </motion.p>
+
+            {/* Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: prefersReducedMotion() ? 0 : 0.8, delay: prefersReducedMotion() ? 0 : 0.3 }}
+              className="flex flex-col gap-3 pt-4"
+            >
+              <Button
+                size="lg"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 text-xs font-bold uppercase tracking-wider w-full"
+                onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
+                aria-label="Watch showreel video"
+              >
+                <Play className="h-4 w-4 mr-2" />
+                Watch Showreel
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/40 text-white hover:bg-white/10 h-12 px-8 text-xs font-bold uppercase tracking-wider w-full"
+                onClick={() => {
+                  document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                aria-label="Explore films gallery"
+              >
+                Explore Films
+                <ArrowRight className="h-4 w-4 ml-2" />
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* TABLET HERO - Optimized Two Column Layout (768px - 1023px) */}
+      <section className="hidden md:block lg:hidden relative bg-background overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-background/30" />
+
+        <div className="relative z-10">
+          <div className="container mx-auto px-6 py-16 md:py-20 min-h-[500px] md:min-h-[500px] flex items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center w-full">
+              
+              {/* Left Content */}
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: prefersReducedMotion() ? 0 : 0.7, delay: prefersReducedMotion() ? 0 : 0.15 }}
+                className="flex flex-col justify-center"
+              >
+                <h1 className="h2-serif mb-5">
+                  Stories in Motion. <br />
+                  Creativity in <span className="text-primary">Every Frame</span>.
+                </h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: prefersReducedMotion() ? 0 : 0.7, delay: prefersReducedMotion() ? 0 : 0.35 }}
+                  className="body-text text-muted-foreground mb-8"
+                >
+                  Intimate celebrations and flagship brand films, crafted with cinema-grade precision and quiet elegance.
+                </motion.p>
+
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Button
+                    size="lg"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-7 text-xs font-bold uppercase tracking-wider"
+                    onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
+                    aria-label="Watch showreel video"
+                  >
+                    <Play className="h-4 w-4 mr-2" />
+                    Watch Showreel
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-border/60 text-foreground hover:bg-muted h-12 px-7 text-xs font-bold uppercase tracking-wider"
+                    onClick={() => {
+                      document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    aria-label="View all films gallery"
+                  >
+                    View All Films
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
+              </motion.div>
+
+              {/* Right Featured Video */}
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: prefersReducedMotion() ? 0 : 0.7, delay: prefersReducedMotion() ? 0 : 0.3 }}
+                className="w-full"
+              >
+                <div
+                  onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
+                  className="group relative w-full aspect-video rounded-lg overflow-hidden cursor-pointer shadow-lg"
+                  aria-label="Featured video preview"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      setSelectedVideo(FEATURED_FILMS[0]);
+                    }
+                  }}
+                >
+                  {/* Video with metadata preload */}
+                  <video
+                    src={FEATURED_FILMS[0].videoPath}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    autoPlay={!prefersReducedMotion()}
+                    loop
+                    poster={FEATURED_FILMS[0].posterPath}
+                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+                    aria-hidden="true"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/95 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <Play className="h-6 w-6 text-primary-foreground fill-primary-foreground ml-1" />
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <h3 className="h4-sans mb-1">{FEATURED_FILMS[0].title}</h3>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DESKTOP HERO - Two Column Layout (1024px+) */}
+      <section className="hidden lg:block relative bg-background overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-background/30" />
 
         <div className="relative z-10">
@@ -274,6 +465,14 @@ export default function VideosPage() {
                 <div
                   onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
                   className="group relative w-full aspect-video rounded-xl overflow-hidden cursor-pointer shadow-2xl"
+                  aria-label="Featured video preview"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      setSelectedVideo(FEATURED_FILMS[0]);
+                    }
+                  }}
                 >
                   {/* Video plays automatically */}
                   <video
@@ -285,6 +484,7 @@ export default function VideosPage() {
                     loop
                     poster={FEATURED_FILMS[0].posterPath}
                     className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+                    aria-hidden="true"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
@@ -312,6 +512,7 @@ export default function VideosPage() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: prefersReducedMotion() ? 0 : 0.6 }}
             className="mb-12"
           >
             <h2 className="h2-serif">
@@ -328,6 +529,7 @@ export default function VideosPage() {
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-secondary text-muted-foreground hover:text-foreground'
               }`}
+              aria-label="Show all video categories"
             >
               All
             </button>
@@ -341,8 +543,10 @@ export default function VideosPage() {
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-secondary text-muted-foreground hover:text-foreground'
                 }`}
+                aria-label={`Filter videos by ${cat.category}`}
+                aria-pressed={selectedCategory === cat.category}
               >
-                <cat.icon className="h-3.5 w-3.5" />
+                <cat.icon className="h-3.5 w-3.5" aria-hidden="true" />
                 {cat.category}
               </button>
             ))}
@@ -351,10 +555,19 @@ export default function VideosPage() {
           {/* Grid */}
           {!selectedCategory ? (
             <div className="space-y-16">
-              {VIDEO_CATEGORIES.map((catGroup) => (
-                <div key={catGroup.category}>
+              {VIDEO_CATEGORIES.map((catGroup, catIdx) => (
+                <motion.div
+                  key={catGroup.category}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: prefersReducedMotion() ? 0 : 0.6,
+                    delay: prefersReducedMotion() ? 0 : catIdx * 0.1,
+                  }}
+                >
                   <h3 className="h3-serif mb-7 flex items-center gap-3">
-                    <catGroup.icon className="h-5 w-5 text-primary" />
+                    <catGroup.icon className="h-5 w-5 text-primary" aria-hidden="true" />
                     {catGroup.category}
                   </h3>
 
@@ -368,11 +581,16 @@ export default function VideosPage() {
                       />
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           ) : (
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: prefersReducedMotion() ? 0 : 0.6 }}
+            >
               <div className="mb-8">
                 <h3 className="h3-serif mb-2">
                   {filteredCategory?.category}
@@ -381,7 +599,7 @@ export default function VideosPage() {
                   initial={{ opacity: 0, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
+                  transition={{ duration: prefersReducedMotion() ? 0 : 0.6, delay: prefersReducedMotion() ? 0 : 0.1 }}
                   className="body-small"
                 >
                   {filteredCategory?.description}
@@ -398,7 +616,7 @@ export default function VideosPage() {
                   />
                 ))}
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
       </section>
@@ -411,14 +629,20 @@ export default function VideosPage() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: prefersReducedMotion() ? 0 : 0.7, delay: prefersReducedMotion() ? 0 : 0.1 }}
               className="h2-serif mb-8"
             >
               Let us create <span className='text-gradient'>something cinematic together</span>
             </motion.h2>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="h-12 px-8 text-sm uppercase tracking-wider">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: prefersReducedMotion() ? 0 : 0.7, delay: prefersReducedMotion() ? 0 : 0.2 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+            >
+              <Button asChild size="lg" className="h-12 px-8 text-sm uppercase tracking-wider" aria-label="Book your moments">
                 <Link href="/book">Book Your Moments</Link>
               </Button>
               <Button
@@ -426,10 +650,11 @@ export default function VideosPage() {
                 size="lg"
                 variant="outline"
                 className="h-12 px-8 text-sm uppercase tracking-wider"
+                aria-label="Get in touch with our team"
               >
                 <Link href="/contact">Get in Touch</Link>
               </Button>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -473,10 +698,22 @@ function VideoCard({
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
+      transition={{
+        delay: prefersReducedMotion() ? 0 : index * 0.05,
+        duration: prefersReducedMotion() ? 0 : 0.6,
+      }}
       onClick={onPlay}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onPlay();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Play video: ${video.title}`}
       className="group relative aspect-video rounded-xl overflow-hidden bg-neutral-950 cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300"
     >
       {video.posterPath && (
@@ -484,6 +721,7 @@ function VideoCard({
           src={video.posterPath}
           alt={video.title}
           fill
+          loading="lazy"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className={`transition-all duration-500 ${
             isHovered ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
@@ -546,6 +784,9 @@ function VideoModal({ video, onClose }: { video: any; onClose: () => void }) {
       exit={{ opacity: 0 }}
       onClick={onClose}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Video player: ${video.title}`}
     >
       <motion.div
         initial={{ scale: 0.97, opacity: 0, y: 10 }}
@@ -557,8 +798,9 @@ function VideoModal({ video, onClose }: { video: any; onClose: () => void }) {
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-lg bg-black/70 text-foreground hover:bg-black transition-colors"
+          aria-label="Close video player"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         <div className="relative aspect-video bg-black">
