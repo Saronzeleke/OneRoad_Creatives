@@ -68,22 +68,47 @@ export function PortfolioGallery({ items, categories }: PortfolioGalleryProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-20 flex flex-wrap gap-3 justify-center"
+          className="mb-20"
         >
-          <CategoryButton
-            category="all"
-            selected={selectedCategory === 'all'}
-            onClick={() => setSelectedCategory('all')}
-          />
-          {categories.map((category, idx) => (
+          {/* Mobile: 2-column grid layout */}
+          <div className="hidden md:flex md:flex-wrap md:gap-3 md:justify-center">
             <CategoryButton
-              key={category}
-              category={category}
-              selected={selectedCategory === category}
-              onClick={() => setSelectedCategory(category)}
-              delayIndex={idx + 1}
+              category="all"
+              selected={selectedCategory === 'all'}
+              onClick={() => setSelectedCategory('all')}
+              variant="inline"
             />
-          ))}
+            {categories.map((category, idx) => (
+              <CategoryButton
+                key={category}
+                category={category}
+                selected={selectedCategory === category}
+                onClick={() => setSelectedCategory(category)}
+                delayIndex={idx + 1}
+                variant="inline"
+              />
+            ))}
+          </div>
+
+          {/* Desktop: Grid layout for premium feel */}
+          <div className="md:hidden grid grid-cols-2 gap-3 sm:gap-4">
+            <CategoryButton
+              category="all"
+              selected={selectedCategory === 'all'}
+              onClick={() => setSelectedCategory('all')}
+              variant="grid"
+            />
+            {categories.map((category, idx) => (
+              <CategoryButton
+                key={category}
+                category={category}
+                selected={selectedCategory === category}
+                onClick={() => setSelectedCategory(category)}
+                delayIndex={idx + 1}
+                variant="grid"
+              />
+            ))}
+          </div>
         </motion.div>
       )}
       <motion.div
@@ -147,7 +172,7 @@ function getMediaPath(item: PortfolioItem): string {
   return item.media_path || item.image_path || '';
 }
 
-// Get poster path for video thumbnails (use video_poster_path first, fallback to image_path)
+// Get poster path for video thumbnails 
 function getPosterPath(item: PortfolioItem): string | undefined {
   // Prefer explicit video_poster_path if set
   if (item.video_poster_path) {
@@ -183,12 +208,42 @@ function CategoryButton({
   selected,
   onClick,
   delayIndex = 0,
+  variant = 'inline',
 }: {
   category: string;
   selected: boolean;
   onClick: () => void;
   delayIndex?: number;
+  variant?: 'inline' | 'grid';
 }) {
+  if (variant === 'grid') {
+    return (
+      <motion.button
+        initial={{ opacity: 0, scale: 0.9, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.3, delay: delayIndex * 0.08 }}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        onClick={onClick}
+        className={`relative w-full px-5 py-4 rounded-lg font-semibold uppercase tracking-wider text-xs transition-all duration-300 border ${
+          selected
+            ? 'bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/30'
+            : 'bg-secondary/70 text-muted-foreground border-border/50 hover:border-primary/40 hover:text-foreground hover:bg-secondary/90'
+        }`}
+      >
+        {category.charAt(0).toUpperCase() + category.slice(1)}
+        {selected && (
+          <motion.div
+            layoutId="category-pill"
+            className="absolute inset-0 rounded-lg -z-10"
+            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+          />
+        )}
+      </motion.button>
+    );
+  }
+
+  // Inline variant (desktop)
   return (
     <motion.button
       initial={{ opacity: 0, scale: 0.9 }}
