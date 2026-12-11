@@ -85,6 +85,7 @@ const VIDEO_CATEGORIES = [
         videoPath: '/videos/muslim_weddin2.mp4',
         posterPath: '/images/musilm_wedding_cover.jpg',
         objectPosition: 'center 40%',
+        needsRotation: true,
       },
       {
         id: '3',
@@ -113,6 +114,7 @@ const VIDEO_CATEGORIES = [
         videoPath: '/videos/Melse.mp4',
         posterPath: '/images/mels_cover.webp',
         objectPosition: 'center 5%',
+        needsRotation: true,
       },
       {
         id: '7',
@@ -141,6 +143,7 @@ const VIDEO_CATEGORIES = [
         videoPath: '/videos/drone-footage.MP4',
         posterPath: '/images/collaborators/dega water logo.jpg',
         objectPosition: 'center',
+        needsRotation: true,
       },
     ],
   },
@@ -498,7 +501,10 @@ function VideoCard({
         className={`absolute inset-0 w-full h-full bg-black transition-all duration-500 ${
           isHovered ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
         }`}
-        style={{ objectFit: 'contain' }}
+        style={{ 
+          objectFit: 'contain',
+          transform: video.needsRotation ? 'rotate(-90deg) scale(1.6)' : 'none'
+        }}
       />
 
       <div className={`absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent transition-opacity duration-500 ${
@@ -562,7 +568,12 @@ function VideoModal({ video, onClose }: { video: any; onClose: () => void }) {
             controls
             autoPlay
             playsInline
-            className="h-full w-full object-contain"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              transform: video.needsRotation ? 'rotate(-90deg) scale(1.6)' : 'none'
+            }}
           />
         </div>
 

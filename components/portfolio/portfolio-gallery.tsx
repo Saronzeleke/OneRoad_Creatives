@@ -308,6 +308,9 @@ function PortfolioCard({
             playsInline
             loop
             preload="metadata"
+            style={{
+              transform: (mediaPath?.includes('drone-footage') || mediaPath?.includes('Melse') || mediaPath?.includes('muslim_weddin2')) ? 'rotate(-90deg) scale(1.6)' : 'none'
+            }}
             className="absolute inset-0 z-0 w-full h-full object-contain bg-black"
           />
 
@@ -484,6 +487,9 @@ function LightboxModal({
               playsInline
               onError={() => setMediaError(true)}
               aria-label={`Video player: ${item.title}`}
+              style={{
+                transform: (mediaPath?.includes('drone-footage') || mediaPath?.includes('Melse') || mediaPath?.includes('muslim_weddin2')) ? 'rotate(-90deg) scale(1.6)' : 'none'
+              }}
               className="h-full w-full object-contain bg-black"
               controlsList="nodownload"
             />

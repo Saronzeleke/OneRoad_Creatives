@@ -182,7 +182,10 @@ function ReelCard({
             muted
             playsInline
             preload="none"
-            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style={{
+              transform: (reel.videoUrl?.includes('drone-footage') || reel.videoUrl?.includes('Melse') || reel.videoUrl?.includes('muslim_weddin2')) ? 'rotate(-90deg) scale(1.6)' : 'none'
+            }}
           />
 
           {/* Overlay - Always Visible */}
@@ -319,6 +322,9 @@ function ReelModal({ reel, isMuted, onMuteToggle, onClose }: ReelModalProps) {
             muted={isMuted}
             playsInline
             aria-label={`Video player: ${reel.title}`}
+            style={{
+              transform: (reel.videoUrl?.includes('drone-footage') || reel.videoUrl?.includes('Melse') || reel.videoUrl?.includes('muslim_weddin2')) ? 'rotate(-90deg) scale(1.6)' : 'none'
+            }}
             className="h-full w-full object-contain"
           />
         </div>
