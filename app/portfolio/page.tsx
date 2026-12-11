@@ -40,7 +40,7 @@ const PORTFOLIO_PROJECTS = [
   { id: 'e9', title: 'Culture Day', category: 'Events', media_type: 'image' as const, image_path: '/images/eppney2.webp', alt_text: 'Extended coverage of event with attendees and entertainment', is_published: true, sort_order: 18, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'e10', title: 'ACSIS HAILE GRAND RECAP', category: 'Events', media_type: 'video' as const, media_path: '/videos/ACSIS _HAILE_GRAND_RECAP.mp4', image_path: '/images/event2.webp', video_poster_path: '/images/event2.webp', alt_text: 'ACSIS Haile Grand corporate event with large audience', is_published: true, sort_order: 19, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   
-  // EVENT PHOTOS FROM /public/images/Events/
+  // EVENTS And party PHOTOS 
   { id: 'evt-dsc-1', title: 'Event Moment', category: 'Events', media_type: 'image' as const, image_path: '/images/Events/DSC00119.jpg', alt_text: 'Professional event photography with attendees and decorations', is_published: true, sort_order: 20, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'evt-dsc-2', title: 'Event Moment', category: 'Events', media_type: 'image' as const, image_path: '/images/Events/DSC00332.jpg', alt_text: 'Candid moment from professional event coverage', is_published: true, sort_order: 21, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'evt-dsc-3', title: 'Event Moment', category: 'Events', media_type: 'image' as const, image_path: '/images/Events/DSC00892.jpg', alt_text: 'Professional event documentation with stage and audience', is_published: true, sort_order: 22, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
@@ -60,7 +60,7 @@ const PORTFOLIO_PROJECTS = [
   { id: 'evt-12', title: 'Event Moment', category: 'Events', media_type: 'image' as const, image_path: '/images/Events/event12.jpg', alt_text: 'Event coverage showing detailed decorations and setting', is_published: true, sort_order: 36, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'evt-13', title: 'Event Moment', category: 'Events', media_type: 'image' as const, image_path: '/images/Events/event13.jpg', alt_text: 'Event documentation with audience and stage elements', is_published: true, sort_order: 37, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   
-  // TIER 5: CULTURAL
+  // TIER 5: CULTURAL Heritages
   { id: 'c1', title: 'Ashenda Celebration', category: 'Cultural', media_type: 'video' as const, media_path: '/videos/ashenda.mp4', image_path: '/images/ashenda.jpg', video_poster_path: '/images/ashenda.jpg', alt_text: 'Ashenda traditional Ethiopian celebration with dancers in colorful attire', is_published: true, sort_order: 60, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'c2', title: 'Ashenda Celebration', category: 'Cultural', media_type: 'image' as const, image_path: '/images/ashenda2.jpg', alt_text: 'Extended Ashenda cultural celebration documentation', is_published: true, sort_order: 61, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'c3', title: 'Melse Ceremony', category: 'Cultural', media_type: 'video' as const, media_path: '/videos/Melse.mp4', image_path: '/images/mels_cover.webp', video_poster_path: '/images/mels_cover.webp', alt_text: 'Melse traditional Ethiopian ceremony with ceremonial preparations', is_published: true, sort_order: 62, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
@@ -101,13 +101,90 @@ export default function PortfolioPage() {
   const categories = Array.from(new Set(PORTFOLIO_PROJECTS.map(item => item.category))).sort();
     return (
     <PageLayout>
-      {/* Hero Section */}
-      <section className="relative py-8 md:py-10  overflow-hidden">
+      {/* MOBILE HERO - Full Screen Image Background with Text Overlay */}
+      <section className="md:hidden relative w-full h-screen overflow-hidden bg-background">
+        {/* Background Image */}
+        <Image
+          src="/images/casualphoto.jpg"
+          alt="OneRod Creatives Portfolio Showcase"
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
+        />
+        
+        {/* Dark Gradient Overlay - for text readability using theme colors */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/60 to-background/20" />
+
+        {/* Content Overlay - positioned at bottom */}
+        <div className="absolute inset-0 flex flex-col justify-end px-6 pb-20 z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-6"
+          >
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="h1-hero text-white leading-tight"
+              style={{ color: 'rgb(245, 241, 232)' }}
+            >
+              Turning Moments Into <span className="text-primary italic">Timeless</span> Stories
+            </motion.h1>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="body-text text-white/85 leading-relaxed max-w-sm"
+            >
+              Every story deserves to be told beautifully. We capture life's most meaningful moments with creativity, passion, and an eye for every detail.
+            </motion.p>
+
+            {/* Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="flex flex-col gap-3 pt-4"
+            >
+              <Button
+                asChild
+                size="lg"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 text-xs font-bold uppercase tracking-wider w-full"
+              >
+                <Link href="#gallery" className="inline-flex items-center justify-center gap-2">
+                  <span>Explore Our Work</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/40 text-white hover:bg-white/10 h-12 px-8 text-xs font-bold uppercase tracking-wider w-full"
+              >
+                <Link href="/videos" className="inline-flex items-center justify-center gap-2">
+                  <Play className="h-4 w-4" />
+                  <span>Watch Showreel</span>
+                </Link>
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* TABLET & DESKTOP HERO - Two Column Layout */}
+      <section className="hidden md:block relative bg-background overflow-hidden">
         {/* Background gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/30 z-0" />
         
         <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center py-14 md:py-20 lg:py-28 min-h-auto md:min-h-[580px] lg:min-h-screen">
             {/* Left: Text Content */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
@@ -192,8 +269,8 @@ export default function PortfolioPage() {
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
               
-              {/* Overlay gradient for text readability */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl" />
+              {/* Overlay gradient for text readability - using theme background */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent rounded-2xl" />
 
   
             </motion.div>
