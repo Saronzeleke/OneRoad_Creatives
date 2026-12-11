@@ -521,7 +521,8 @@ export default function VideosPage() {
           </motion.div>
 
           {/* Filters */}
-          <div className="mb-14 flex flex-wrap gap-2">
+          {/* Desktop: Inline flex layout */}
+          <div className="hidden md:flex md:flex-wrap md:mb-14 md:gap-2">
             <button
               onClick={() => setSelectedCategory(null)}
               className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
@@ -549,6 +550,49 @@ export default function VideosPage() {
                 <cat.icon className="h-3.5 w-3.5" aria-hidden="true" />
                 {cat.category}
               </button>
+            ))}
+          </div>
+
+          {/* Mobile: 2-column grid layout (premium) */}
+          <div className="md:hidden mb-14 grid grid-cols-2 gap-3 sm:gap-4">
+            <motion.button
+              initial={{ opacity: 0, scale: 0.9, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => setSelectedCategory(null)}
+              className={`w-full px-5 py-4 rounded-lg font-semibold uppercase tracking-wider text-xs transition-all duration-300 border ${
+                selectedCategory === null
+                  ? 'bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/30'
+                  : 'bg-secondary/70 text-muted-foreground border-border/50 hover:border-primary/40 hover:text-foreground hover:bg-secondary/90'
+              }`}
+              aria-label="Show all video categories"
+              aria-pressed={selectedCategory === null}
+            >
+              All
+            </motion.button>
+
+            {VIDEO_CATEGORIES.map((cat, idx) => (
+              <motion.button
+                key={cat.category}
+                initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: (idx + 1) * 0.08 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setSelectedCategory(cat.category)}
+                className={`w-full px-5 py-4 rounded-lg font-semibold uppercase tracking-wider text-xs transition-all duration-300 border flex items-center justify-center gap-2 ${
+                  selectedCategory === cat.category
+                    ? 'bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/30'
+                    : 'bg-secondary/70 text-muted-foreground border-border/50 hover:border-primary/40 hover:text-foreground hover:bg-secondary/90'
+                }`}
+                aria-label={`Filter videos by ${cat.category}`}
+                aria-pressed={selectedCategory === cat.category}
+              >
+                <cat.icon className="h-4 w-4" aria-hidden="true" />
+                <span>{cat.category}</span>
+              </motion.button>
             ))}
           </div>
 
