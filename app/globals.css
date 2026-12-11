@@ -5,7 +5,9 @@
 :root {
   /*  DARK THEME (Default)  */
   --background: #050505;
+  --background-rgb: 5, 5, 5;
   --foreground: #F5F5F5;
+  --foreground-rgb: 245, 245, 245;
   --card: #141414;
   --card-foreground: #FFFFFF;
 
@@ -33,7 +35,9 @@
 .light {
   /* LIGHT THEME */
   --background: #FAF9F6;
+  --background-rgb: 250, 249, 246;
   --foreground: #121212;
+  --foreground-rgb: 18, 18, 18;
   --card: #FFFFFF;
   --card-foreground: #121212;
 
