@@ -10,7 +10,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { ArrowRight, CheckCircle, Mail, Headphones, Calendar, Play, Heart, Share2, Share } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookingFormSchema, validateBookingForm } from '@/lib/utils/validation';
+import { COUNTRIES } from '@/lib/constants/countries';
+import { validateBookingForm } from '@/lib/utils/validation';
 
 interface FormErrors {
   [key: string]: string;
@@ -29,6 +30,8 @@ export default function BookPage() {
   const [submittedEmail, setSubmittedEmail] = useState('');
   const [submittedName, setSubmittedName] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [bookingReference, setBookingReference] = useState('');
+  const [showToast, setShowToast] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [csrfToken, setCsrfToken] = useState('');
@@ -41,6 +44,7 @@ export default function BookPage() {
     name: '',
     email: '',
     phone: '',
+    countryCode: 'ET',
     message: '',
     eventDate: '',
     budget: '',
@@ -294,15 +298,20 @@ export default function BookPage() {
                     pkg.id as 'starter' | 'professional' | 'premium'
                   )
                 }
-                className={`
-                  h-10 w-full rounded-md font-bold uppercase tracking-wider
-                  transition-all duration-300 text-sm
-                  ${
-                    pkg.featured
-                      ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/15'
-                      : 'border border-primary/60 bg-transparent text-primary hover:bg-primary hover:text-primary-foreground'
-                  }
-                `}
+                style={{
+                  background: pkg.featured ? 'var(--primary)' : 'transparent',
+                  color: pkg.featured ? 'var(--primary-foreground)' : 'var(--primary)',
+                  border: '2px solid var(--primary)',
+                  fontWeight: 'bold',
+                  textTransform: 'uppercase',
+                  letterSpacing: 'wider',
+                  padding: '10px',
+                  borderRadius: '6px',
+                  fontSize: '14px',
+                  transition: 'all 300ms',
+                  cursor: 'pointer',
+                }}
+                className="h-10 w-full rounded-md"
               >
                 Select Package
                 <ArrowRight className="ml-2 h-3.5 w-3.5" />
@@ -312,6 +321,22 @@ export default function BookPage() {
         </Card>
       </div>
     );
+  };
+
+  const getPhoneFormatHint = (countryCode: string): string => {
+    const hints: Record<string, string> = {
+      'ET': 'Format: 9 digits (e.g., 912345678)',
+      'US': 'Format: 10 digits (e.g., 2025551234)',
+      'GB': 'Format: 10 digits (e.g., 2071838750)',
+      'CA': 'Format: 10 digits',
+      'AU': 'Format: 9 digits',
+      'DE': 'Format: 11 digits',
+      'FR': 'Format: 9 digits',
+      'IN': 'Format: 10 digits',
+      'BR': 'Format: 11 digits',
+      'MX': 'Format: 10 digits',
+    };
+    return hints[countryCode] || 'Enter without country code';
   };
 
   const validateStep = (step: number): boolean => {
@@ -384,9 +409,9 @@ export default function BookPage() {
   };
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (formErrors[name]) {
       setFormErrors((prev) => {
@@ -446,6 +471,7 @@ export default function BookPage() {
     const submitData = {
       name: formData.name,
       email: formData.email,
+      countryCode: formData.countryCode || 'ET',
       phone: formData.phone,
       message: formData.message,
       package: selectedPackage,
@@ -478,7 +504,14 @@ export default function BookPage() {
       setSubmitStatus('success');
       setSubmittedEmail(formData.email);
       setSubmittedName(formData.name);
-      setFormData({ name: '', email: '', phone: '', message: '', eventDate: '', budget: '' });
+      
+      // Generate and show booking reference
+      const ref = `BR${Date.now().toString().slice(-6)}`;
+      setBookingReference(ref);
+      setShowToast(true);
+      setTimeout(() => setShowToast(false), 5000);
+      
+      setFormData({ name: '', email: '', phone: '', countryCode: 'ET', message: '', eventDate: '', budget: '' });
       setSelectedPackage(null);
       setCurrentStep(1);
       setFormErrors({});
@@ -693,60 +726,102 @@ export default function BookPage() {
 
   return (
     <PageLayout>
-      {/* RUTHLESSLY TIGHT PROFESSIONAL HERO */}
-      <section className="relative bg-black text-white overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-7xl mx-auto min-h-screen">
-          {/* LEFT: Text - Tight, responsive, professional */}
-          <div className="flex flex-col justify-center px-6 py-14 sm:px-8 md:py-12 lg:px-12">
+      {/* MOBILE HERO */}
+       {/* MOBILE HERO */}
+      <section 
+        className="md:hidden relative w-full h-[calc(100svh-4.5rem)] overflow-hidden flex flex-col justify-end" 
+        style={{ background: 'var(--background)' }}
+      >
+        {/* Background Image Container */}
+        <div className="absolute inset-x-0 top-0 h-[58%] w-full">
+          <Image
+            src="/images/wedding.jpg"
+            alt="Capture your perfect moment - wedding photography"
+            fill
+            className="object-cover object-top"
+            priority
+            sizes="100vw"
+            quality={85}
+          />
+          
+          {/* Smooth Gradient Fade into Solid Background */}
+          <div 
+            className="absolute inset-0 w-full h-full" 
+            style={{ 
+              backgroundImage: `linear-gradient(to top, var(--background) 8%, rgba(0, 0, 0, 0.35) 55%, transparent 100%)` 
+            }} 
+          />
+        </div>
+
+        {/* Content Overlay */}
+        <div className="relative z-10 w-full px-6 pb-4 pt-2">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-2.5"
+          >
             {/* Label */}
             <motion.span
               initial={{ opacity: 0, x: -15 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.05 }}
-              className="label-eyebrow mb-3"
+              className="label-eyebrow block text-[11px]"
+              style={{ color: 'var(--foreground)', opacity: 0.9 }}
             >
               Book Your Shoot
             </motion.span>
 
             {/* Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="h1-hero mb-4 leading-[1.05]"
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="h1-hero text-3xl leading-[1.12]"
+              style={{ color: 'var(--foreground)' }}
             >
               Capture Your <span className="text-primary italic">Perfect</span> Moment
             </motion.h1>
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="body-text text-white/70 max-w-sm mb-6"
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="body-text text-xs leading-relaxed max-w-sm"
+              style={{ color: 'var(--foreground)', opacity: 0.85 }}
             >
               Professional photography and videography for weddings, events, and commercial projects.
             </motion.p>
 
-            {/* CTAs */}
+            {/* Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex flex-col sm:flex-row gap-2 mb-5"
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="flex flex-col gap-2 pt-1"
             >
               <Button
                 asChild
-                className="h-10 rounded-md bg-primary px-6 text-xs font-bold uppercase tracking-widest hover:bg-primary/90"
+                size="lg"
+                className="h-10 px-6 text-xs font-bold uppercase tracking-wider w-full"
+                style={{ background: 'var(--primary)', color: 'var(--primary-foreground)' }}
               >
-                <a href="#packages">Explore Packages</a>
+                <a href="#packages" className="inline-flex items-center justify-center gap-2">
+                  <span>Explore Packages</span>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
               </Button>
               <Button
                 asChild
+                size="lg"
                 variant="outline"
-                className="h-10 rounded-md border-white/25 px-6 text-xs font-bold uppercase tracking-widest hover:bg-white/5"
+                className="h-10 px-6 text-xs font-bold uppercase tracking-wider w-full"
+                style={{ background: 'transparent', color: 'var(--foreground)', borderColor: 'var(--border)', borderWidth: '1px' }}
               >
-                <a href="/portfolio">Portfolio</a>
+                <a href="/portfolio" className="inline-flex items-center justify-center gap-2">
+                  <span>View Portfolio</span>
+                </a>
               </Button>
             </motion.div>
 
@@ -754,36 +829,123 @@ export default function BookPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.25 }}
-              className="text-xs uppercase tracking-[0.15em] text-white/40 flex items-center gap-2"
+              transition={{ duration: 0.4, delay: 0.4 }}
+              className="text-[11px] uppercase tracking-[0.15em] flex items-center gap-2 pt-1"
+              style={{ color: 'var(--muted-foreground)' }}
             >
               <span>Photography</span>
-              <span className="h-0.5 w-2 bg-primary/30" />
+              <span className="h-0.5 w-2" style={{ background: 'var(--primary)', opacity: 0.3 }} />
               <span>Film</span>
-              <span className="h-0.5 w-2 bg-primary/30" />
+              <span className="h-0.5 w-2" style={{ background: 'var(--primary)', opacity: 0.3 }} />
               <span>Events</span>
             </motion.div>
-          </div>
-
-          {/* RIGHT: Image - Full, clean, no decoration */}
-          <motion.div
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.08 }}
-            className="relative hidden md:block min-h-screen"
-          >
-            <Image
-              src="/images/wedding.jpg"
-              alt="Wedding photography"
-              fill
-              priority
-              sizes="50vw"
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent" />
           </motion.div>
         </div>
       </section>
+
+
+      {/* DESKTOP HERO */}
+      <section className="hidden md:flex items-center relative overflow-hidden h-screen" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
+        <div className="container mx-auto max-w-7xl px-6 lg:px-10 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+            
+            {/* LEFT: Text */}
+            <div className="lg:col-span-6 flex flex-col justify-center px-6 md:px-8 lg:px-10 py-12 md:py-16 lg:py-20">
+              {/* Label */}
+              <motion.span
+                initial={{ opacity: 0, x: -15 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: 0.05 }}
+                className="label-eyebrow mb-2"
+              >
+                Book Your Shoot
+              </motion.span>
+
+              {/* Headline */}
+              <motion.h1
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="h1-hero mb-3"
+                style={{ fontSize: 'clamp(2.2rem, 3.5vw, 3.5rem)', lineHeight: 1.0 }}
+              >
+                Capture Your <span className="text-primary italic">Perfect</span> Moment
+              </motion.h1>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.15 }}
+                className="body-text max-w-md mb-5"
+                style={{ color: 'var(--muted-foreground)' }}
+              >
+                Professional photography and videography for weddings, events, and commercial projects.
+              </motion.p>
+
+              {/* CTAs */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="flex flex-wrap items-center gap-2 mb-4"
+              >
+                <Button
+                  asChild
+                  className="h-10 rounded-md px-6 text-xs font-bold uppercase tracking-widest"
+                  style={{ background: 'var(--primary)', color: 'var(--primary-foreground)' }}
+                >
+                  <a href="#packages">Explore Packages</a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-10 rounded-md px-6 text-xs font-bold uppercase tracking-widest"
+                  style={{ background: 'transparent', color: 'var(--foreground)', borderWidth: '1px', borderColor: 'var(--border)', borderStyle: 'solid' }}
+                >
+                  <a href="/portfolio">Portfolio</a>
+                </Button>
+              </motion.div>
+
+              {/* Services */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.25 }}
+                className="text-xs uppercase tracking-[0.15em] flex items-center gap-2"
+                style={{ color: 'var(--muted-foreground)' }}
+              >
+                <span>Photography</span>
+                <span className="h-0.5 w-2" style={{ background: 'var(--primary)', opacity: 0.3 }} />
+                <span>Film</span>
+                <span className="h-0.5 w-2" style={{ background: 'var(--primary)', opacity: 0.3 }} />
+                <span>Events</span>
+              </motion.div>
+            </div>
+
+            {/* RIGHT: Image */}
+            <motion.div
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.08 }}
+              className="lg:col-span-6 relative h-screen"
+            >
+              <Image
+                src="/images/wedding.jpg"
+                alt="Wedding photography"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={85}
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(to right, rgba(var(--background-rgb), 0.4), transparent, transparent)' }} />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* OLD STRUCTURE TO REMOVE - DELETED */}
 
       {/* Pricing Packages */}
       {!selectedPackage ? (
@@ -820,7 +982,7 @@ export default function BookPage() {
                   {renderPackageCard(packages[0], 0)}
                 </motion.div>
 
-                {/* Premium - Featured Center */}
+                {/* Premium */}
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -1020,32 +1182,85 @@ export default function BookPage() {
                                 </p>
                               )}
                             </div>
+
+                            {/* Country & Phone Fields */}
+                            <div className="space-y-2">
+                              <Label htmlFor="countryCode" className="font-semibold text-white text-sm">
+                                Country <span className="text-primary">*</span>
+                              </Label>
+                              <select
+                                id="countryCode"
+                                name="countryCode"
+                                value={formData.countryCode}
+                                onChange={handleInputChange}
+                                disabled={isSubmitting}
+                                style={{
+                                  background: 'var(--input)',
+                                  color: 'var(--foreground)',
+                                  border: '2px solid var(--border)',
+                                  borderRadius: '6px',
+                                  padding: '10px',
+                                  fontSize: '14px',
+                                  cursor: 'pointer',
+                                }}
+                                className="w-full h-10"
+                              >
+                                <option value="ET">🇪🇹 Ethiopia (+251)</option>
+                                <option value="US">🇺🇸 United States (+1)</option>
+                                <option value="GB">🇬🇧 United Kingdom (+44)</option>
+                                <option value="CA">🇨🇦 Canada (+1)</option>
+                                <option value="AU">🇦🇺 Australia (+61)</option>
+                                <option value="DE">🇩🇪 Germany (+49)</option>
+                                <option value="FR">🇫🇷 France (+33)</option>
+                                <option value="IN">🇮🇳 India (+91)</option>
+                                <option value="BR">🇧🇷 Brazil (+55)</option>
+                                <option value="MX">🇲🇽 Mexico (+52)</option>
+                              </select>
+                            </div>
                           </div>
 
                           <div className="space-y-2">
-                            <Label htmlFor="phone" className="font-semibold text-foreground text-sm">
-                              Phone <span className="text-primary">*</span>
+                            <Label htmlFor="phone" className="font-semibold text-white text-sm">
+                              Phone Number <span className="text-primary">*</span>
                             </Label>
-                            <Input
-                              id="phone"
-                              name="phone"
-                              type="tel"
-                              required
-                              aria-required="true"
-                              aria-describedby={formErrors.phone ? 'phone-error' : undefined}
-                              placeholder="+251 9XX XXX XXXX"
-                              value={formData.phone}
-                              onChange={handleInputChange}
-                              disabled={isSubmitting}
-                              className={`border-border bg-input text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary/30 ${
-                                formErrors.phone ? 'border-destructive focus:ring-destructive/30 focus:border-destructive' : ''
-                              }`}
-                            />
+                            <div className="flex gap-0 items-center">
+                              <div style={{
+                                background: 'var(--muted)',
+                                color: 'var(--muted-foreground)',
+                                border: '2px solid var(--border)',
+                                borderRadius: '6px 0 0 6px',
+                                padding: '10px 12px',
+                                fontWeight: '500',
+                                fontSize: '14px',
+                                whiteSpace: 'nowrap',
+                              }}>
+                                {COUNTRIES.find((c) => c.code === formData.countryCode)?.prefix || '+'}
+                              </div>
+                              <Input
+                                id="phone"
+                                name="phone"
+                                type="tel"
+                                required
+                                aria-required="true"
+                                aria-describedby={formErrors.phone ? 'phone-error' : undefined}
+                                placeholder="Enter phone number"
+                                value={formData.phone}
+                                onChange={handleInputChange}
+                                disabled={isSubmitting}
+                                style={{ borderRadius: '0 6px 6px 0' }}
+                                className={`flex-1 border-2 bg-input text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/40 ${
+                                  formErrors.phone ? 'border-destructive focus:ring-destructive/40 focus:border-destructive' : 'border-border'
+                                }`}
+                              />
+                            </div>
                             {formErrors.phone && (
                               <p id="phone-error" className="text-xs text-destructive font-medium">
                                 {formErrors.phone}
                               </p>
                             )}
+                            <p className="text-xs text-muted-foreground">
+                              {getPhoneFormatHint(formData.countryCode)}
+                            </p>
                           </div>
                         </motion.div>
                       )}

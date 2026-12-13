@@ -9,12 +9,8 @@ import { motion } from 'framer-motion';
 import { Play, X, ZoomIn, AlertCircle, Film, Star, ArrowRight } from 'lucide-react';
 
 const PORTFOLIO_PROJECTS = [
-  // TIER 1: COMMERCIAL & PRODUCT
-  { id: 'b1', title: 'Chef Portrait', category: 'Commercial', media_type: 'image' as const, image_path: '/images/chef.jpg', alt_text: 'Professional chef portrait in commercial kitchen setting', is_published: true, sort_order: 0, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-  { id: 'b2', title: 'Product Showcase', category: 'Commercial', media_type: 'image' as const, image_path: '/images/lidna.webp', alt_text: 'Premium product photography showcase with professional lighting', is_published: true, sort_order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-    { id: 'b3', title: 'Yango Brand Ambasader', category: 'Commercial', media_type: 'image' as const, image_path: '/images/yango.jpg', alt_text: 'Brand Ambasaders photography showcase with professional lighting', is_published: true, sort_order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
 
-  // TIER 2: WEDDINGS
+  // TIER 1: WEDDINGS
   { id: 'w1', title: 'Wedding ', category: 'Weddings', media_type: 'video' as const, media_path: '/videos/wedd.mp4', image_path: '/images/Ortodox_wedding.webp', video_poster_path: '/images/Ortodox_wedding.webp', alt_text: 'Orthodox wedding ceremony with decorated altar and bride and groom', is_published: true, sort_order: 50, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'w3', title: 'Islamic Wedding', category: 'Weddings', media_type: 'image' as const, image_path: '/images/musilm_wedding.jpg', alt_text: 'Traditional musilm wedding celebration with cultural ceremonies', is_published: true, sort_order: 51, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'w4', title: 'Islamic Wedding', category: 'Weddings', media_type: 'video' as const, media_path: '/videos/musilm_wedding.mp4', image_path: '/images/musilm_wedding.jpg', video_poster_path: '/images/musilm_wedding.jpg', alt_text: 'Muslim wedding celebration with bride and groom in traditional attire', is_published: true, sort_order: 52, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
@@ -25,10 +21,15 @@ const PORTFOLIO_PROJECTS = [
   { id: 'w9', title: 'Pre-Wedding Portrait', category: 'Weddings', media_type: 'image' as const, image_path: '/images/engement3.jpg', alt_text: 'Engagement session showing emotional connection between couple', is_published: true, sort_order: 57, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'w10', title: 'Orthodox wedding', category: 'Weddings', media_type: 'image' as const, image_path: '/images/ortodox_wedding2.webp', alt_text: 'Traditional Orthodox wedding with candlelit ceremony', is_published: true, sort_order: 58, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'w11', title: 'Bridal Cinema', category: 'Weddings', media_type: 'video' as const, media_path: '/videos/back.mp4', image_path: '', video_poster_path: '/videos/SOCIAL MEDIAL VIDEOS/wedding.png', alt_text: 'video production content', is_published: true, sort_order: 92, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-
-  // TIER 3: GRADUATION
+  
+  // TIER 2: GRADUATION
   { id: 'e1', title: 'Graduation Celebration', category: 'Graduation', media_type: 'video' as const, media_path: '/videos/graduation.mp4', image_path: '/images/graduate.webp', video_poster_path: '/images/graduate.webp', alt_text: 'Happy graduate in cap and gown celebrating academic achievement', is_published: true, sort_order: 10, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   
+  // TIER 3: COMMERCIAL & PRODUCT
+  { id: 'b1', title: 'Chef Portrait', category: 'Commercial', media_type: 'image' as const, image_path: '/images/chef.jpg', alt_text: 'Professional chef portrait in commercial kitchen setting', is_published: true, sort_order: 0, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+  { id: 'b2', title: 'Product Showcase', category: 'Commercial', media_type: 'image' as const, image_path: '/images/lidna.webp', alt_text: 'Premium product photography showcase with professional lighting', is_published: true, sort_order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'b3', title: 'Yango Brand Ambasader', category: 'Commercial', media_type: 'image' as const, image_path: '/images/yango.jpg', alt_text: 'Brand Ambasaders photography showcase with professional lighting', is_published: true, sort_order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+
   // TIER 4: EVENTS & CELEBRATIONS
   { id: 'e2', title: 'Guma Award Events', category: 'Events', media_type: 'image' as const, image_path: '/images/GUMA AWARD 20171.jpg', alt_text: 'GUMA Awards ceremony with stage lighting and audience', is_published: true, sort_order: 11, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   { id: 'e3', title: 'Guma Award Events', category: 'Events', media_type: 'image' as const, image_path: '/images/GUMA AWARD 20172.jpg', alt_text: 'Award winners on stage accepting recognition at GUMA ceremony', is_published: true, sort_order: 12, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
@@ -178,106 +179,97 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* TABLET & DESKTOP HERO - Two Column Layout */}
-      <section className="hidden md:block relative bg-background overflow-hidden">
-        {/* Background gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/30 z-0" />
-        
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center py-14 md:py-20 lg:py-28 min-h-auto md:min-h-[580px] lg:min-h-screen">
-            {/* Left: Text Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-5"
-            >
-
-              {/* Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.15 }}
-                className="h1-hero leading-[1.05]"
-              >
-                Turning Moments Into <span className="text-primary italic">Timeless</span> Stories
-              </motion.h1>
-
-              {/* Description */}
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="body-text text-muted-foreground max-w-lg"
-              >
-                Every story deserves to be told beautifully. We capture life's most meaningful moments with creativity, passion, and an eye for every detail.
-              </motion.p>
-
-              {/* CTA Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.25 }}
-                className="flex flex-col sm:flex-row gap-4 pt-0"
-              >
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-8 text-sm font-bold uppercase tracking-widest transition-all duration-300"
-                >
-                  <Link href="#gallery" className="inline-flex items-center gap-2">
-                    <span>Explore Our Work</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="h-14 px-8 text-sm font-bold uppercase tracking-widest border-primary/30 text-foreground hover:bg-primary/10 transition-all duration-300"
-                >
-                  <Link href="/videos" className="inline-flex items-center gap-2">
-                    <Play className="h-4 w-4" />
-                    <span>Watch Showreel</span>
-                  </Link>
-                </Button>
-              </motion.div>
-
-    
-            </motion.div>
-
-            {/* Right: Visual Showcase */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="relative h-[500px] md:h-[600px] rounded-2xl overflow-hidden"
-            >
-              {/* Featured image showcase */}
-              <Image
-                src="/images/casualphoto.jpg"
-                alt="OneRod Creatives Portfolio Showcase"
-                fill
-                className="object-cover rounded-2xl"
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              
-              {/* Overlay gradient for text readability - using theme background */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent rounded-2xl" />
-
+{/* TABLET & DESKTOP HERO - Two Column Layout */}
+<section className="hidden md:flex items-center relative bg-background overflow-hidden min-h-[calc(100dvh-80px)] lg:h-[calc(100dvh-80px)] py-6 lg:py-0">
+  {/* Background gradient overlay */}
+  <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/30 z-0" />
   
-            </motion.div>
-          </div>
-        </div>
+  <div className="container mx-auto px-6 lg:px-10 relative z-10 h-full flex items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+      
+      {/* Left: Text Content (7 columns for better breathing room) */}
+      <motion.div
+        initial={{ opacity: 0, x: -40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="lg:col-span-7 space-y-4 xl:space-y-6"
+      >
+        {/* Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="h1-hero text-4xl lg:text-5xl xl:text-6xl leading-[1.08] tracking-tight text-balance"
+        >
+          Turning Moments Into <span className="text-primary italic">Timeless</span> Stories
+        </motion.h1>
 
-      </section>
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="body-text text-base lg:text-lg text-muted-foreground max-w-xl leading-relaxed"
+        >
+          Every story deserves to be told beautifully. We capture life's most meaningful moments with creativity, passion, and an eye for every detail.
+        </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="flex flex-wrap items-center gap-4 pt-2"
+        >
+          <Button
+            asChild
+            size="lg"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-7 text-xs font-bold uppercase tracking-widest transition-all duration-300"
+          >
+            <Link href="#gallery" className="inline-flex items-center gap-2">
+              <span>Explore Our Work</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+          
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="h-12 px-7 text-xs font-bold uppercase tracking-widest border-primary/30 text-foreground hover:bg-primary/10 transition-all duration-300"
+          >
+            <Link href="/videos" className="inline-flex items-center gap-2">
+              <Play className="h-4 w-4" />
+              <span>Watch Showreel</span>
+            </Link>
+          </Button>
+        </motion.div>
+      </motion.div>
+
+      {/* Right: Visual Showcase (5 columns, responsive viewport height) */}
+      <motion.div
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="lg:col-span-5 relative w-full h-[380px] lg:h-[68vh] max-h-[600px] rounded-2xl overflow-hidden shadow-2xl border border-primary/10"
+      >
+        <Image
+          src="/images/casualphoto.jpg"
+          alt="OneRod Creatives Portfolio Showcase"
+          fill
+          className="object-cover object-center rounded-2xl"
+          priority
+          sizes="(max-width: 1024px) 100vw, 45vw"
+        />
+        
+        {/* Subtle bottom vignette */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent rounded-2xl pointer-events-none" />
+      </motion.div>
+
+    </div>
+  </div>
+</section>
+
 
       {/* Gallery Section */}
       <section className="py-16 relative" id="gallery">

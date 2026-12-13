@@ -1,4 +1,6 @@
 import { z } from 'zod';
+// @ts-ignore - libphonenumber-js type definitions issue with package exports
+import { parsePhoneNumberFromString, isValidPhoneNumber } from 'libphonenumber-js/max';
 
 /**
  * ENTERPRISE-GRADE VALIDATION SCHEMAS
@@ -7,9 +9,6 @@ import { z } from 'zod';
 
 // Email validation using RFC 5322 compliant pattern
 const emailRegex = /^[^\s@]{1,64}@[^\s@]{1,255}\.[a-zA-Z]{2,}$/;
-
-// Phone validation - supports international formats
-const phoneRegex = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/;
 
 /**
  * Helper function to validate that a date is not in the past
@@ -24,6 +23,25 @@ function isNotPastDate(dateString: string): boolean {
   inputDate.setHours(0, 0, 0, 0);
   
   return inputDate >= today;
+}
+
+/**
+ * Professional phone validation using libphonenumber-js
+ * Validates international phone numbers against country codes
+ * Returns true only if phone number is valid for the specified country
+ */
+function validateInternationalPhone(phone: string, countryCode: string): boolean {
+  if (!phone || !countryCode) return false;
+  
+  try {
+    // Parse phone number with country code
+    const parsed = parsePhoneNumberFromString(phone, countryCode as any);
+    
+    // Check if number is valid for the specified country
+    return parsed ? isValidPhoneNumber(phone, countryCode as any) : false;
+  } catch (error) {
+    return false;
+  }
 }
 
 export const ContactFormSchema = z.object({
@@ -41,7 +59,7 @@ export const ContactFormSchema = z.object({
     .string()
     .optional()
     .refine(
-      (val) => !val || phoneRegex.test(val),
+      (val) => !val || val.length >= 5,
       'Invalid phone number format'
     ),
   message: z
@@ -88,10 +106,14 @@ export const BookingFormSchema = z.object({
     .email('Invalid email address')
     .regex(emailRegex, 'Email format not recognized')
     .max(254, 'Email is too long'),
+  countryCode: z
+    .string()
+    .min(2, 'Please select a country')
+    .max(2, 'Invalid country code')
+    .regex(/^[A-Z]{2}$/, 'Invalid country code format'),
   phone: z
     .string()
-    .min(5, 'Phone number is required and must be valid')
-    .regex(phoneRegex, 'Invalid phone number format'),
+    .min(5, 'Phone number is required and must be valid'),
   message: z
     .string()
     .min(10, 'Please provide details about your project (minimum 10 characters)')
@@ -121,7 +143,13 @@ export const BookingFormSchema = z.object({
       (val) => !val || val.length <= 100,
       'Budget string is too long'
     ),
-});
+}).refine(
+  (data) => validateInternationalPhone(data.phone, data.countryCode),
+  {
+    message: 'Invalid phone number for the selected country',
+    path: ['phone'], // Show error on phone field
+  }
+);
 
 export type BookingFormData = z.infer<typeof BookingFormSchema>;
 

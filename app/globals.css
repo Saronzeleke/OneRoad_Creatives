@@ -8,11 +8,13 @@
   --background-rgb: 5, 5, 5;
   --foreground: #F5F5F5;
   --foreground-rgb: 245, 245, 245;
-  --card: #141414;
+  --card: #1A1A1A;
+  --card-rgb: 26, 26, 26;
   --card-foreground: #FFFFFF;
 
   --primary: #F5A623;
   --primary-foreground: #000000;
+  --primary-rgb: 245, 166, 35;
 
   --secondary: #1F1F1F;
   --secondary-foreground: #B0B0B0;
@@ -24,12 +26,13 @@
   --accent-foreground: #000000;
 
   --border: #2A2A2A;
-  --input: #1F1F1F;
+  --input: #252525;
   --ring: #F5A623;
 
   --radius: 0.5rem;
   --surface-elevated: #1A1A1A;
   --surface-highlight: #222222;
+  --surface-highlight-rgb: 34, 34, 34;
 }
 
 .light {
@@ -39,10 +42,12 @@
   --foreground: #121212;
   --foreground-rgb: 18, 18, 18;
   --card: #FFFFFF;
+  --card-rgb: 255, 255, 255;
   --card-foreground: #121212;
 
   --primary: #D48A00;
   --primary-foreground: #FFFFFF;
+  --primary-rgb: 212, 138, 0;
 
   --secondary: #F0EEE9;
   --secondary-foreground: #3A3A37;
@@ -59,6 +64,7 @@
 
   --surface-elevated: #FFFFFF;
   --surface-highlight: #F4F2ED;
+  --surface-highlight-rgb: 244, 242, 237;
 }
 
 /*Base*/

@@ -405,105 +405,110 @@ export default function VideosPage() {
       </section>
 
       {/* DESKTOP HERO - Two Column Layout (1024px+) */}
-      <section className="hidden lg:block relative bg-background overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-background/30" />
+<section className="hidden lg:flex items-center relative bg-background overflow-hidden lg:h-[calc(100dvh-76px)]">
+  <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-background/30 pointer-events-none" />
 
-        <div className="relative z-10">
-          <div className="container mx-auto px-6 py-14 md:py-20 lg:py-28 min-h-[auto] md:min-h-[580px] lg:min-h-screen flex items-center">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center w-full">
-              
-              {/* Left Content */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="flex flex-col justify-center"
-              >
-                <h1 className="h1-hero mb-5">
-                  Stories in Motion. <br />
-                  Creativity in <span className="text-primary">Every Frame</span>.
-                </h1>
+  <div className="container mx-auto px-6 lg:px-10 relative z-10 w-full">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+      
+      {/* Left Content (6 columns) */}
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7, delay: 0.15 }}
+        className="lg:col-span-6 flex flex-col justify-center"
+      >
+        {/* Inline fluid fontSize overrides h1-hero cascade so it stays 2-3 clean lines */}
+        <h1
+          className="h1-hero mb-4"
+          style={{ fontSize: 'clamp(2.4rem, 3.6vw, 3.5rem)', lineHeight: 1.08 }}
+        >
+          Stories in Motion. <br />
+          Creativity in <span className="text-primary">Every Frame</span>.
+        </h1>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.35 }}
-                  className="body-text text-muted-foreground mb-8 max-w-lg"
-                >
-                  Intimate celebrations and flagship brand films, crafted with cinema-grade precision and quiet elegance.                </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.35 }}
+          className="body-text text-muted-foreground mb-7 max-w-lg"
+        >
+          Intimate celebrations and flagship brand films, crafted with cinema-grade precision and quiet elegance.
+        </motion.p>
 
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Button
-                    size="lg"
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-7 text-xs font-bold uppercase tracking-wider"
-                    onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
-                  >
-                    <Play className="h-4 w-4 mr-2" />
-                    Watch Showreel
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-border/60 text-foreground hover:bg-muted h-12 px-7 text-xs font-bold uppercase tracking-wider"
-                    onClick={() => {
-                      document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                  >
-                    View All Films
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Button>
-                </div>
-              </motion.div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            size="lg"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-7 text-xs font-bold uppercase tracking-wider"
+            onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
+          >
+            <Play className="h-4 w-4 mr-2" />
+            Watch Showreel
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="border-border/60 text-foreground hover:bg-muted h-12 px-7 text-xs font-bold uppercase tracking-wider"
+            onClick={() => {
+              document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            View All Films
+            <ArrowRight className="h-4 w-4 ml-2" />
+          </Button>
+        </div>
+      </motion.div>
 
-              {/* Right Featured Video */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
-                className="w-full"
-              >
-                <div
-                  onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
-                  className="group relative w-full aspect-video rounded-xl overflow-hidden cursor-pointer shadow-2xl"
-                  aria-label="Featured video preview"
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      setSelectedVideo(FEATURED_FILMS[0]);
-                    }
-                  }}
-                >
-                  {/* Video plays automatically */}
-                  <video
-                    src={FEATURED_FILMS[0].videoPath}
-                    muted
-                    playsInline
-                    preload="metadata"
-                    autoPlay
-                    loop
-                    poster={FEATURED_FILMS[0].posterPath}
-                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
-                    aria-hidden="true"
-                  />
+      {/* Right Featured Video (6 columns, clean 16:9 cinema aspect ratio) */}
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7, delay: 0.3 }}
+        className="lg:col-span-6 w-full"
+      >
+        <div
+          onClick={() => setSelectedVideo(FEATURED_FILMS[0])}
+          className="group relative w-full aspect-video rounded-xl overflow-hidden cursor-pointer shadow-2xl border border-white/10"
+          aria-label="Featured video preview"
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              setSelectedVideo(FEATURED_FILMS[0]);
+            }
+          }}
+        >
+          {/* Video plays automatically */}
+          <video
+            src={FEATURED_FILMS[0].videoPath}
+            muted
+            playsInline
+            preload="metadata"
+            autoPlay
+            loop
+            poster={FEATURED_FILMS[0].posterPath}
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+            aria-hidden="true"
+          />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
 
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-full bg-primary/95 shadow-xl group-hover:scale-110 transition-transform duration-300">
-                      <Play className="h-7 w-7 md:h-8 md:w-8 text-primary-foreground fill-primary-foreground ml-1" />
-                    </div>
-                  </div>
-
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="h4-sans mb-1">{FEATURED_FILMS[0].title}</h3>
-                  </div>
-                </div>
-              </motion.div>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-full bg-primary/95 shadow-xl group-hover:scale-110 transition-transform duration-300">
+              <Play className="h-7 w-7 md:h-8 md:w-8 text-primary-foreground fill-primary-foreground ml-1" />
             </div>
           </div>
+
+          <div className="absolute bottom-0 left-0 right-0 p-5">
+            <h3 className="h4-sans mb-1">{FEATURED_FILMS[0].title}</h3>
+          </div>
         </div>
-      </section>
+      </motion.div>
+
+    </div>
+  </div>
+</section>
+
 
       {/* GALLERY */}
       <section className="py-20 md:py-28 bg-background" id="gallery">
