@@ -33,6 +33,12 @@ yarn-error.log*
 # keep .env.example
 !.env.example
 
+# testing results
+
+test-results
+playwright-report
+__tests__\lib\utils
+
 # vercel
 .vercel
 

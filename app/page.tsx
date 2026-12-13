@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { getFeaturedVideos } from '@/lib/video/video-manager';
 import { getFeaturedTestimonials } from '@/lib/testimonials/testimonials-manager';
 import type { Testimonial } from '@/lib/testimonials/testimonials-manager';
+import { getImageAltText } from '@/lib/utils/image-alt-text';
 
 const fadeUp: any = {
   hidden: { opacity: 0, y: 30 },
@@ -90,6 +91,31 @@ export default function Home() {
 
   return (
     <PageLayout>
+      {/* JSON-LD Structured Data for SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            name: 'OneRod Creatives',
+            description:
+              'Professional photography and videography services for weddings, events, and commercial projects',
+            image: 'https://oneroadcreatives.com/images/oneroad-logo.PNG',
+            url: 'https://oneroadcreatives.com',
+            telephone: '+251913115381',
+            email: 'oneroadfilms1@gmail.com',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'Addis Ababa',
+              addressCountry: 'ET',
+            },
+            areaServed: ['ET', 'US', 'GB', 'AU', 'IN', 'DE', 'FR', 'BR', 'MX', 'AE'],
+            contactType: 'Customer Service',
+          }),
+        }}
+      />
+
       {/*Hero */}
       <section className="relative flex min-h-[100vh] items-center justify-center overflow-hidden">
         {/* Background Video */}
@@ -172,7 +198,7 @@ export default function Home() {
       </section>
 
       {/*Trust Strip */}
-      <section className="relative py-8 bg-background border-b border-border/30">
+      <section className="relative py-8 bg-background border-b border-border/30" style={{ backgroundColor: 'var(--background)' }}>
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -195,7 +221,7 @@ export default function Home() {
       </section>
 
       {/*The Standard (Why Choose Us) */}
-      <section className="py-32 bg-muted relative overflow-hidden">
+      <section className="py-32 bg-muted relative overflow-hidden" style={{ backgroundColor: 'var(--muted)' }}>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">
@@ -259,7 +285,7 @@ export default function Home() {
       </section>
 
       {/* Services Preview */}
-      <section className="py-32 relative overflow-hidden bg-background">
+      <section className="py-32 relative overflow-hidden bg-background" style={{ backgroundColor: 'var(--background)' }}>
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-background pointer-events-none" />
         
         <div className="container mx-auto px-6 relative z-10">
@@ -343,10 +369,11 @@ export default function Home() {
               >
                 <Image
                   src={service.image}
-                  alt={service.title}
+                  alt={getImageAltText(service.image)}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                   priority={index < 2}
+                  loading={index >= 2 ? 'lazy' : 'eager'}
                   className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                 />
                 
@@ -383,7 +410,7 @@ export default function Home() {
       <ProductShowcase />
 
       {/*  Featured Event Gallery  */}
-      <section className="py-32 relative overflow-hidden bg-background">
+      <section className="py-32 relative overflow-hidden bg-background" style={{ backgroundColor: 'var(--background)' }}>
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -429,6 +456,7 @@ export default function Home() {
                   alt={item.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  loading="lazy"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
@@ -443,7 +471,7 @@ export default function Home() {
         </div>
       </section>
       {/*  Featured Reels */}
-      <section className="py-32 relative overflow-hidden bg-muted">
+      <section className="py-32 relative overflow-hidden bg-muted" style={{ backgroundColor: 'var(--muted)' }}>
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -465,7 +493,7 @@ export default function Home() {
         </div>
       </section>
       {/* Video Feature */}
-      <section className="py-32 bg-background relative overflow-hidden">
+      <section className="py-32 bg-background relative overflow-hidden" style={{ backgroundColor: 'var(--background)' }}>
         <div className="absolute inset-0 noise-texture opacity-30 pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">

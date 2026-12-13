@@ -73,8 +73,8 @@ export async function POST(request: NextRequest) {
     const validation = validateBookingForm(formData);
     if (!validation.success) {
       console.warn('[BOOKINGS] Validation failed:', {
-        ip: clientIp,
-        errors: validation.errors,
+        errorCount: Object.keys(validation.errors || {}).length,
+        timestamp: new Date().toISOString(),
       });
       return NextResponse.json(
         { 
@@ -120,12 +120,9 @@ export async function POST(request: NextRequest) {
       console.error('[BOOKINGS] Failed to send confirmation email:', confirmationEmail.error);
     }
 
-    // STEP 7: Log successful submission
-    console.log('[BOOKINGS] ✓ Booking submitted successfully:', {
-      name: data?.name,
-      email: data?.email,
+    // STEP 7: Log successful submission (NO PII)
+    console.log('[BOOKINGS] ✓ Submission processed', {
       package: data?.packageName,
-      eventDate: data?.eventDate,
       timestamp: new Date().toISOString(),
       inquiryEmailSent: inquiryEmail.success,
       confirmationEmailSent: confirmationEmail.success,

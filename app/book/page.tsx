@@ -7,11 +7,16 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowRight, CheckCircle, Mail, Headphones, Calendar, Play, Heart, Share2, Share } from 'lucide-react';
+import { ArrowRight, CheckCircle, Mail, Headphones, Calendar } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { COUNTRIES } from '@/lib/constants/countries';
 import { validateBookingForm } from '@/lib/utils/validation';
+import { useBookingForm } from '@/lib/hooks/useBookingForm';
+import { BookingStep1 } from '@/components/booking/booking-step-1';
+import { BookingStep2 } from '@/components/booking/booking-step-2';
+import { BookingStep3 } from '@/components/booking/booking-step-3';
+import { PackageSelector } from '@/components/booking/package-selector';
 
 interface FormErrors {
   [key: string]: string;

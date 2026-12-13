@@ -47,3 +47,10 @@ export function getCountryByCode(code: string) {
 export function getCountriesList() {
   return COUNTRIES.sort((a, b) => a.name.localeCompare(b.name));
 }
+
+/**
+ * Validate country code is in supported list
+ */
+export function isValidCountryCode(code: string): boolean {
+  return COUNTRY_MAP.hasOwnProperty(code);
+}

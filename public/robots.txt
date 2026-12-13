@@ -1,14 +1,42 @@
-# OneRod Creatives - robots.txt
-# Allow all search engines to crawl and index
+# OneRoad Creatives - SEO & Bot Management Policy
+# This file controls how search engines and bots interact with the site
 
+# Default rules apply to all bots
 User-agent: *
+# Allow all public pages
 Allow: /
-
-# Disallow admin routes
+# Block admin pages (sensitive - protected by authentication middleware)
 Disallow: /admin/
+# Block API routes from search indexing
+Disallow: /api/
 
-# Sitemap location
-Sitemap: https://onerodcreatives.com/sitemap.xml
-
-# Specific crawl delays to be respectful
+# Specific rules for Bing (respects Crawl-delay)
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
 Crawl-delay: 1
+
+# Block aggressive bots (scrapers)
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# Sitemap reference for search engines
+Sitemap: https://oneroadcreatives.com/sitemap.xml
+
+# IMPORTANT SECURITY NOTES:
+# 1. robots.txt only prevents search engine crawling—it does NOT protect /admin/
+# 2. /admin/ MUST be protected by real authentication middleware and session checks
+# 3. Attackers read robots.txt to find admin URLs—use proper access control, not just robots.txt
+# 4. Use noindex headers on /admin/ as an additional layer of protection
+# 5. Google ignores Crawl-delay and Request-rate (non-standard directives removed)
+# 6. Bing respects Crawl-delay, kept for compatibility
