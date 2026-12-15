@@ -107,7 +107,7 @@ export default function PortfolioPage() {
         {/* Background Image */}
         <Image
           src="/images/casualphoto.jpg"
-          alt="OneRod Creatives Portfolio Showcase"
+          alt="OneRoad Creatives Portfolio Showcase"
           fill
           className="object-cover"
           priority
@@ -255,7 +255,7 @@ export default function PortfolioPage() {
       >
         <Image
           src="/images/casualphoto.jpg"
-          alt="OneRod Creatives Portfolio Showcase"
+          alt="OneRoad Creatives Portfolio Showcase"
           fill
           className="object-cover object-center rounded-2xl"
           priority

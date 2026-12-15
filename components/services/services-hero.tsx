@@ -36,7 +36,7 @@ export function ServicesHero() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/Events/event6.jpg"
-          alt="Premium production - OneRod Creatives"
+          alt="Premium production - OneRoad Creatives"
           fill
           className="object-cover object-center w-full h-full"
           priority

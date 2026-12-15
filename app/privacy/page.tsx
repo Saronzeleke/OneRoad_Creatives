@@ -32,9 +32,9 @@ export default function PrivacyPage() {
             <div>
               <h2 className="h2-serif mb-4">1. Introduction</h2>
               <p className="body-text text-muted-foreground leading-relaxed">
-                OneRod Creatives ("we," "us," "our," or "Company") is committed to protecting your privacy. This Privacy
+                OneRoad Creatives ("we," "us," "our," or "Company") is committed to protecting your privacy. This Privacy
                 Policy explains how we collect, use, disclose, and safeguard your information when you visit our website
-                onerodcreatives.com (the "Site") and use our services.
+                and use our services.
               </p>
             </div>
 
@@ -131,8 +131,8 @@ export default function PrivacyPage() {
                 For questions about this Privacy Policy or to exercise your privacy rights, please contact us at:
               </p>
               <div className="mt-4 p-4 bg-muted rounded-lg border border-border/30">
-                <p className="font-semibold text-foreground">OneRod Creatives</p>
-                <p className="text-muted-foreground">Email: info@onerodcreatives.com</p>
+                <p className="font-semibold text-foreground">OneRoad Creatives</p>
+                <p className="text-muted-foreground">Email: info@oneroadcreatives.com</p>
                 <p className="text-muted-foreground">Location: Addis Ababa, Ethiopia</p>
               </div>
             </div>
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
             <div className="pt-4 border-t border-border/30">
               <p className="text-xs text-muted-foreground">
                 This Privacy Policy is effective as of November 2026 and applies to all users and visitors of the
-                onerodcreatives.com website.
+                oneroadcreatives.com website.
               </p>
             </div>
           </motion.div>

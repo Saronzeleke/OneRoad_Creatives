@@ -26,10 +26,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://onerodcreatives.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://oneroadcreatives.com"),
   title: {
-    default: "OneRod Creatives | Professional Photography & Videography",
-    template: "%s | OneRod Creatives",
+    default: "OneRoad Creatives | Professional Photography & Videography",
+    template: "%s | OneRoad Creatives",
   },
   description:
     "Professional photography and videography for weddings, events, portraits, and commercial work. Award-winning creative team in Ethiopia.",
@@ -44,18 +44,18 @@ export const metadata: Metadata = {
   ],
   authors: [
     {
-      name: "OneRod Creatives",
-      url: "https://onerodcreatives.com",
+      name: "OneRoad Creatives",
+      url: "https://oneroadcreatives.com",
     },
   ],
-  creator: "OneRod Creatives",
-  publisher: "OneRod Creatives",
+  creator: "OneRoad Creatives",
+  publisher: "OneRoad Creatives",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://onerodcreatives.com",
-    siteName: "OneRod Creatives",
-    title: "OneRod Creatives | Professional Photography & Videography",
+    url: "https://oneroadcreatives.com",
+    siteName: "OneRoad Creatives",
+    title: "OneRoad Creatives | Professional Photography & Videography",
     description:
       "Professional photography and videography for weddings, events, portraits, and commercial work.",
     images: [
@@ -63,14 +63,14 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "OneRod Creatives",
+        alt: "OneRoad Creatives",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@onerodcreatives",
-    title: "OneRod Creatives",
+    site: "@oneroadcreatives",
+    title: "OneRoad Creatives",
     description: "Professional photography and videography",
     images: ["/og-image.jpg"],
   },
@@ -86,7 +86,7 @@ export default function RootLayout({
       <head>
         <meta charSet="utf-8" />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href="https://onerodcreatives.com" />
+        <link rel="canonical" href="https://oneroadcreatives.com" />
       </head>
       <body className={manrope.className}>
         <ThemeProvider>

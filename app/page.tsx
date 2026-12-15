@@ -98,7 +98,7 @@ export default function Home() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
-            name: 'OneRod Creatives',
+            name: 'OneRoad Creatives',
             description:
               'Professional photography and videography services for weddings, events, and commercial projects',
             image: 'https://oneroadcreatives.com/images/oneroad-logo.PNG',

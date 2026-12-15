@@ -17,7 +17,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 z-0">
             {/* <Image
               src="/images/teamphoto.jpg"
-              alt="OneRod Creatives - Every story deserves to be remembered"
+              alt="OneRoad Creatives - Every story deserves to be remembered"
               fill
               className="object-contain"
               priority
@@ -37,7 +37,7 @@ export default function AboutPage() {
 {/* Original photograph remains uncropped */}
 <Image
   src="/images/teamphoto.jpg"
-  alt="OneRod Creatives team"
+  alt="OneRoad Creatives team"
   fill
   priority
   quality={100}
@@ -64,7 +64,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <span className="label-eyebrow inline-block text-primary drop-shadow-md">
-                  About OneRod Creatives
+                  About OneRoad Creatives
                 </span>
               </motion.div>
 
@@ -87,7 +87,7 @@ export default function AboutPage() {
                 className="text-xs md:text-sm max-w-2xl mx-auto leading-relaxed"
                 style={{ color: `rgb(var(--foreground-rgb) / 0.85)` }}
               >
-                We are OneRod Creatives, a photography and video production studio capturing meaningful moments and transforming them into timeless visual stories.
+                We are OneRoad Creatives, a photography and video production studio capturing meaningful moments and transforming them into timeless visual stories.
               </motion.p>
 
               {/* CTA */}
@@ -150,7 +150,7 @@ export default function AboutPage() {
            <div className="relative h-[min(72vh,640px)] w-full overflow-hidden bg-neutral-900">
   <Image
     src="/images/teamphoto.jpg"
-    alt="OneRod Creatives team"
+    alt="OneRoad Creatives team"
     fill
     priority
     quality={100}
@@ -179,7 +179,7 @@ className="relative w-[46%] flex flex-col items-start justify-center pl-12 lg:pl
                   className="label-eyebrow uppercase tracking-widest text-xs font-semibold"
                   style={{ color: `rgb(var(--primary))` }}
                 >
-                  About OneRod Creatives
+                  About OneRoad Creatives
                 </span>
               </motion.div>
 
@@ -202,7 +202,7 @@ className="relative w-[46%] flex flex-col items-start justify-center pl-12 lg:pl
                 className="body-text leading-relaxed"
                 style={{ color: `rgb(var(--foreground-rgb) / 0.8)` }}
               >
-                We are OneRod Creatives, a photography and video production studio capturing meaningful moments and transforming them into timeless visual stories.
+                We are OneRoad Creatives, a photography and video production studio capturing meaningful moments and transforming them into timeless visual stories.
               </motion.p>
 
               {/* CTA Button */}
@@ -569,7 +569,7 @@ className="relative w-[46%] flex flex-col items-start justify-center pl-12 lg:pl
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/ashenda.jpg"
-            alt="Rooted in Ethiopia - OneRod Creatives"
+            alt="Rooted in Ethiopia - OneRoad Creatives"
             fill
             sizes="100vw"
             className="object-cover object-top"

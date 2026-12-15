@@ -139,7 +139,7 @@ export function TeamUploadForm() {
           </label>
           <Input
             type="email"
-            placeholder="e.g., nathan@onerod.com"
+            placeholder="e.g., nathan@oneroad.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={isLoading}

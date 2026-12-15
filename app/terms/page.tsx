@@ -32,7 +32,7 @@ export default function TermsPage() {
             <div>
               <h2 className="h2-serif mb-4">1. Agreement to Terms</h2>
               <p className="body-text text-muted-foreground leading-relaxed">
-                By accessing and using the onerodcreatives.com website ("Site") and booking our services, you agree to
+                By accessing and using the oneroadcreatives.com website ("Site") and booking our services, you agree to
                 these Terms of Service. If you do not agree with any part of these terms, you may not use our services.
               </p>
             </div>
@@ -40,7 +40,7 @@ export default function TermsPage() {
             <div>
               <h2 className="h2-serif mb-4">2. Service Description</h2>
               <p className="body-text text-muted-foreground leading-relaxed">
-                OneRod Creatives provides professional photography and videography services for weddings, events,
+                OneRoad Creatives provides professional photography and videography services for weddings, events,
                 portraits, corporate functions, and commercial projects. All service descriptions, pricing, and
                 deliverables are detailed on our website and confirmed in booking agreements.
               </p>
@@ -96,7 +96,7 @@ export default function TermsPage() {
                 </div>
 
                 <div>
-                  <h3 className="h3-serif mb-2">4.3 Cancellation by OneRod Creatives</h3>
+                  <h3 className="h3-serif mb-2">4.3 Cancellation by OneRoad Creatives</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     In the unlikely event we must cancel due to circumstances beyond our control (illness, emergency,
                     natural disaster), we will provide full refund or reschedule your event at no additional cost.
@@ -120,12 +120,12 @@ export default function TermsPage() {
               <h2 className="h2-serif mb-4">6. Intellectual Property Rights</h2>
               <div className="space-y-4">
                 <p className="body-text text-muted-foreground leading-relaxed mb-3">
-                  All photographs and video content created by OneRod Creatives remain our intellectual property unless
+                  All photographs and video content created by OneRoad Creatives remain our intellectual property unless
                   otherwise stated in your booking agreement. You receive a license to use the images for personal,
                   non-commercial purposes.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Commercial usage rights, resale rights, or unlimited licenses are available as add-on services. OneRod
+                  Commercial usage rights, resale rights, or unlimited licenses are available as add-on services. OneRoad
                   Creatives retains the right to use images for portfolio, marketing, and promotional purposes.
                 </p>
               </div>
@@ -145,7 +145,7 @@ export default function TermsPage() {
             <div>
               <h2 className="h2-serif mb-4">8. Limitation of Liability</h2>
               <p className="body-text text-muted-foreground leading-relaxed">
-                OneRod Creatives is not liable for loss or damage to personal property, failure to attend the event due
+                OneRoad Creatives is not liable for loss or damage to personal property, failure to attend the event due
                 to circumstances beyond our control, or dissatisfaction with creative choices made during the session.
                 Our liability is limited to the total amount paid for services.
               </p>
@@ -186,16 +186,15 @@ export default function TermsPage() {
                 For questions about these Terms of Service or our booking policies:
               </p>
               <div className="p-4 bg-muted rounded-lg border border-border/30">
-                <p className="font-semibold text-foreground">OneRod Creatives</p>
-                <p className="text-muted-foreground">Email: info@onerodcreatives.com</p>
+                <p className="font-semibold text-foreground">OneRoad Creatives</p>
+                <p className="text-muted-foreground">Email: info@oneroadcreatives.com</p>
                 <p className="text-muted-foreground">Location: Addis Ababa, Ethiopia</p>
               </div>
             </div>
 
             <div className="pt-4 border-t border-border/30">
               <p className="text-xs text-muted-foreground">
-                These Terms of Service are effective as of November 2026 and govern all bookings and service
-                engagements with OneRod Creatives.
+                These Terms of Service are effective as of November 2026 and govern all bookings and service engagements with OneRoad Creatives.
               </p>
             </div>
           </motion.div>

@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'Admin Dashboard | OneRod Studio',
+  title: 'Admin Dashboard | OneRoad Studio',
 };
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
