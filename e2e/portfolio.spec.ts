@@ -8,7 +8,9 @@ import { test, expect } from '@playwright/test';
 test.describe('Portfolio Gallery', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/portfolio');
-    await page.waitForLoadState('networkidle');
+    // Wait for images to load instead of networkidle
+    await expect(page.locator('img').first()).toBeVisible({ timeout: 10000 });
+    await page.waitForTimeout(300);
   });
 
   test('should load portfolio page with images', async ({ page }) => {

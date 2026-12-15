@@ -8,7 +8,9 @@ import { test, expect } from '@playwright/test';
 test.describe('Contact Form', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/contact');
-    await page.waitForLoadState('networkidle');
+    // Wait for form to render instead of networkidle
+    await expect(page.locator('input[type="email"]')).toBeVisible({ timeout: 10000 });
+    await page.waitForTimeout(300);
   });
 
   test('should load contact page', async ({ page }) => {

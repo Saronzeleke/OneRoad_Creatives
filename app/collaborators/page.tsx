@@ -241,7 +241,7 @@ export default function CollaboratorsPage() {
               className="text-center mb-10 md:mb-12"
             >
               <h2 className="h2-serif mb-3">
-                Why Brands Choose <span className="text-primary">OneRod</span>
+                Why Brands Choose <span className="text-primary">OneRodCreatives</span>
               </h2>
               <p className="body-text text-muted-foreground max-w-2xl mx-auto">
                 Strategic partnerships built on excellence, innovation, and results.

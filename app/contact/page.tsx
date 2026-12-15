@@ -49,13 +49,7 @@ export default function ContactPage() {
       href: 'tel:+251931153813',
       description: 'Quick consultations for urgent inquiries.',
     },
-    {
-      icon: MapPin,
-      title: 'Studio Location',
-      value: 'Addis Ababa, Ethiopia',
-      href: null,
-      description: 'In-person consultations and studio visits.',
-    },
+  
     {
       icon: Clock,
       title: 'Business Hours',
@@ -163,7 +157,7 @@ export default function ContactPage() {
                         <Input
                           id="name"
                           name="name"
-                          placeholder="Amanuel Endashaw"
+                          placeholder="Ashenafi Difabachw"
                           value={formData.name}
                           onChange={handleInputChange}
                           required

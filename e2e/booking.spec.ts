@@ -19,8 +19,10 @@ test.describe('Booking Page - User Journey', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to booking page before each test
     await page.goto('/book');
-    // Wait for page to fully load
-    await page.waitForLoadState('networkidle');
+    // Wait for critical UI elements to render (more reliable than networkidle)
+    await expect(page.locator('h1').first()).toBeVisible({ timeout: 10000 });
+    // Allow time for form components to hydrate
+    await page.waitForTimeout(500);
   });
 
   // TEST 1: Page loads and hero is visible

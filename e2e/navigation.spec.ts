@@ -19,7 +19,8 @@ test.describe('Site Navigation', () => {
 
     for (const route of routes) {
       await page.goto(route.path);
-      await page.waitForLoadState('networkidle');
+      // Wait for heading instead of networkidle
+      await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
       
       // Check page loads without 404
       expect(page.url()).not.toContain('404');
@@ -28,13 +29,15 @@ test.describe('Site Navigation', () => {
 
   test('should navigate via header links', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
 
     // Click navigation links in header
     const portfolioLink = page.locator('a:has-text("Portfolio")').first();
     
     if (await portfolioLink.isVisible()) {
       await portfolioLink.click();
-      await page.waitForLoadState('networkidle');
+      // Wait for portfolio page to load
+      await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
 
       expect(page.url()).toContain('/portfolio');
     }
@@ -42,6 +45,7 @@ test.describe('Site Navigation', () => {
 
   test('should navigate via footer links', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
 
     // Scroll to footer
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -51,7 +55,8 @@ test.describe('Site Navigation', () => {
     
     if (await servicesLink.isVisible()) {
       await servicesLink.click();
-      await page.waitForLoadState('networkidle');
+      // Wait for services page to load
+      await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
 
       expect(page.url()).toContain('/services');
     }
@@ -70,6 +75,7 @@ test.describe('Site Navigation', () => {
 
   test('should maintain state across navigation', async ({ page }) => {
     await page.goto('/book');
+    await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
 
     // Select a package
     await page.locator('[role="option"]').first().click();
@@ -82,7 +88,7 @@ test.describe('Site Navigation', () => {
     await page.goBack(); // Use goBack instead of go(-1)
 
     // Form state should be preserved or reset appropriately
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
   });
 });
 
@@ -135,7 +141,8 @@ test.describe('Error Handling', () => {
     });
 
     await page.goto('/');
-    await page.waitForLoadState('networkidle');
+    // Wait for page to render instead of networkidle
+    await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
 
     // Page should not have uncaught errors
     // Note: This depends on proper error boundary implementation
@@ -178,7 +185,8 @@ test.describe('Responsive Design', () => {
       await page.setViewportSize({ width: size.width, height: size.height });
       
       await page.goto('/');
-      await page.waitForLoadState('networkidle');
+      // Wait for primary navigation to render
+      await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
 
       // Check main content is visible
       const main = page.locator('main');

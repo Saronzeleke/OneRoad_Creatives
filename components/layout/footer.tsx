@@ -11,6 +11,7 @@ export function Footer() {
     { href: '/', label: 'Home' },
     { href: '/portfolio', label: 'Portfolio' },
     { href: '/services', label: 'Services' },
+    { href: '/videos', label: 'Videos' },
     { href: '/collaborators', label: 'Collaborators' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
