@@ -54,7 +54,7 @@ export function Header() {
             If you use the black-background version, the transparent background of your PNG will blend seamlessly.
           */}
           <Image
-            src="/images/oneroad-logo.png"
+            src="/images/oneroad-logo.PNG"
             alt="ONEROAD CREATIVES Logo"
             width={180}
             height={60}
