@@ -98,10 +98,10 @@ export default function ContactPage() {
   return (
     <PageLayout>
       {/* Hero Section */}
-      <section className="relative py-32 overflow-hidden">
+      <section className="relative py-16 sm:py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-background to-background pointer-events-none" />
         
-        <div className="container mx-auto px-6 relative z-10 text-center max-w-3xl mx-auto">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -119,8 +119,8 @@ export default function ContactPage() {
       </section>
 
       {/* Main Content */}
-      <section className="py-32 bg-muted">
-        <div className="container mx-auto px-6">
+      <section className="py-16 sm:py-24 md:py-32 bg-muted">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="grid gap-8 lg:gap-16 lg:grid-cols-2">
             {/* Contact Form - Simplified */}
             <motion.div
@@ -135,7 +135,7 @@ export default function ContactPage() {
               </div>
 
               <Card className="border-border bg-card">
-                <CardContent className="p-6 md:p-8">
+                <CardContent className="p-4 sm:p-6 md:p-8">
                   {submitStatus === 'success' ? (
                     <motion.div
                       initial={{ opacity: 0, scale: 0.95 }}
@@ -157,7 +157,7 @@ export default function ContactPage() {
                         <Input
                           id="name"
                           name="name"
-                          placeholder="Ashenafi Difabachw"
+                          placeholder="Your name"
                           value={formData.name}
                           onChange={handleInputChange}
                           required
@@ -174,7 +174,7 @@ export default function ContactPage() {
                           id="email"
                           name="email"
                           type="email"
-                          placeholder="hello@addisababa.com"
+                          placeholder="your@email.com"
                           value={formData.email}
                           onChange={handleInputChange}
                           required
@@ -277,8 +277,8 @@ export default function ContactPage() {
       </section>
 
       {/* Closing CTA */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-6 text-center max-w-2xl mx-auto">
+      <section className="py-16 sm:py-20 md:py-24 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 text-center max-w-2xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
