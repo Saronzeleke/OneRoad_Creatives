@@ -67,6 +67,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  verification: {
+          google: 'Dz21jTKhmwL_oRJrDLAeAtRNh355j8lCO9y56XGhQbs'
+          },
   twitter: {
     card: "summary_large_image",
     site: "@oneroadcreatives",
@@ -85,6 +88,7 @@ export default function RootLayout({
     <html lang="en" className={`${manrope.variable} ${cormorantGaramond.variable}`} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+
         <link rel="icon" href="/favicon.ico" />
         <link rel="canonical" href="https://oneroadcreatives.com" />
       </head>
